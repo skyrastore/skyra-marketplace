@@ -1,4 +1,4 @@
-import { LegalPage } from "@/components/legal-page";
+import { LegalPage, SupportChannels } from "@/components/legal-page";
 
 export const metadata = {
   title: "Website Terms and Conditions · Skyra Store",
@@ -109,10 +109,11 @@ export default function TermsPage() {
         Nothing in these Website Terms limits any mandatory consumer-protection, privacy, data-protection or other statutory rights that cannot be excluded under applicable law.
       </p>
 
-      <h2>Contact</h2>
+      <h2>Customer Support</h2>
       <p>
-        If you have any questions about these Website Terms, please contact us at <a href="mailto:support@skyra.id">support@skyra.id</a> or via WhatsApp at <a href="https://wa.me/6285183346300">+62 851-8334-6300</a>.
+        For questions about these Website Terms, reach us through any of the channels below.
       </p>
+      <SupportChannels />
     </LegalPage>
   );
 }

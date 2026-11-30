@@ -2,7 +2,22 @@
 
 import { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
+
+function IgSvg() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+const SUPPORT_EMAIL = "support@skyra.id";
+const ADMIN_WA = "6285183346300";
+const ADMIN_WA_DISPLAY = "+62 851-8334-6300";
+const INSTAGRAM_HANDLE = "skyra_store2";
 
 export function LegalPage({
   title,
@@ -32,5 +47,60 @@ export function LegalPage({
         </div>
       </div>
     </main>
+  );
+}
+
+/**
+ * Three clickable channel cards (email, Instagram, WhatsApp).
+ * Drop into any legal page's Contact / Customer Support section.
+ * Each whole card is a link (icon + label + value).
+ */
+export function SupportChannels() {
+  return (
+    <div className="legal-support">
+      <a
+        href={`mailto:${SUPPORT_EMAIL}`}
+        className="legal-support-card"
+        aria-label={`Email ${SUPPORT_EMAIL}`}
+      >
+        <span className="legal-support-icon" data-kind="mail">
+          <Mail size={22} />
+        </span>
+        <span className="legal-support-text">
+          <span className="legal-support-label">Email</span>
+          <span className="legal-support-value">{SUPPORT_EMAIL}</span>
+        </span>
+      </a>
+      <a
+        href={`https://instagram.com/${INSTAGRAM_HANDLE}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="legal-support-card"
+        aria-label={`Instagram @${INSTAGRAM_HANDLE}`}
+      >
+        <span className="legal-support-icon" data-kind="ig">
+          <IgSvg />
+        </span>
+        <span className="legal-support-text">
+          <span className="legal-support-label">Instagram</span>
+          <span className="legal-support-value">@{INSTAGRAM_HANDLE}</span>
+        </span>
+      </a>
+      <a
+        href={`https://wa.me/${ADMIN_WA}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="legal-support-card"
+        aria-label={`WhatsApp ${ADMIN_WA_DISPLAY}`}
+      >
+        <span className="legal-support-icon" data-kind="wa">
+          <MessageCircle size={22} />
+        </span>
+        <span className="legal-support-text">
+          <span className="legal-support-label">WhatsApp</span>
+          <span className="legal-support-value">{ADMIN_WA_DISPLAY}</span>
+        </span>
+      </a>
+    </div>
   );
 }

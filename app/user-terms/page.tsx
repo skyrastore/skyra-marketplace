@@ -1,4 +1,4 @@
-import { LegalPage } from "@/components/legal-page";
+import { LegalPage, SupportChannels } from "@/components/legal-page";
 
 export const metadata = {
   title: "User Terms & Conditions · Skyra Store",
@@ -129,8 +129,9 @@ export default function UserTermsPage() {
 
       <h2>Customer Support, Complaints &amp; Transaction Enquiries</h2>
       <p>
-        If you have any questions, complaints or support requests relating to your Account, purchase, payment, delivery, redemption, refund request, unauthorised transaction, suspected fraud, misuse, illegal activity or use of Skyra Products, please contact us at <a href="mailto:support@skyra.id">support@skyra.id</a> or via WhatsApp at <a href="https://wa.me/6285183346300">+62 851-8334-6300</a>.
+        For suggestions, questions, complaints or reports relating to your Account, purchase, payment, delivery, redemption, refund request, unauthorised transaction, suspected fraud, misuse, illegal activity or use of Skyra Products, reach us through any of the channels below.
       </p>
+      <SupportChannels />
       <p>
         You may report suspected illegal activity, fraud, misuse, unauthorised transactions, prohibited content or abuse of the Platform through the same channels. We will review reports, may request supporting information, and may take appropriate action, including suspending transactions, restricting Accounts, removing content, escalating to the relevant payment channel, service partner, publisher, authority or law-enforcement agency, or taking other remediation steps where required by applicable law or our internal compliance policies.
       </p>

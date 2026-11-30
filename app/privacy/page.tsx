@@ -1,4 +1,4 @@
-import { LegalPage } from "@/components/legal-page";
+import { LegalPage, SupportChannels } from "@/components/legal-page";
 
 export const metadata = {
   title: "Privacy Policy · Skyra Store",
@@ -158,10 +158,11 @@ export default function PrivacyPage() {
         The Platform may contain links to third-party websites, applications, platforms, payment channels, publisher platforms or other external services that are not operated or controlled by Skyra. This Privacy Policy does not apply to the privacy practices of those third parties. We encourage you to review the applicable privacy policy and terms of any third-party service before providing any Personal Information. Skyra is not responsible for the content or privacy practices of third-party services.
       </p>
 
-      <h2>Contact Information</h2>
+      <h2>Customer Support</h2>
       <p>
-        For any questions, concerns or requests to exercise your rights under this Privacy Policy, please contact us by email at <a href="mailto:support@skyra.id">support@skyra.id</a> or via WhatsApp at <a href="https://wa.me/6285183346300">+62 851-8334-6300</a>.
+        For any questions, concerns or requests to exercise your rights under this Privacy Policy, reach us through any of the channels below.
       </p>
+      <SupportChannels />
 
       <h2>Changes to This Privacy Policy</h2>
       <p>
