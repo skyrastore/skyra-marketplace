@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase, fmtIDR, type Game, type Promo } from "@/lib/supabase";
@@ -226,7 +226,18 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
   );
 }
 
-export default function Home() {
+// Wrap the Home client component in a Suspense boundary — Next 15 refuses
+// to statically prerender a page whose tree calls useSearchParams, so the
+// boundary tells it to bail out cleanly to CSR for that subtree.
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <Home />
+    </Suspense>
+  );
+}
+
+function Home() {
   const [splashHide, setSplashHide] = useState(false);
   const [isReturning, setIsReturning] = useState(false);
   const [slide, setSlide] = useState(0);
