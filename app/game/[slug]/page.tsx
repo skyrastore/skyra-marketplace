@@ -795,14 +795,14 @@ export default function GameDetailPage() {
                             style={{
                               padding: "12px 14px",
                               borderRadius: 12,
-                              border: isSelected ? "2px solid #f59e0b" : "1px solid #e2e8ff",
-                              background: isSelected ? "linear-gradient(135deg,#fff7ed,#fffbeb)" : "#f8fafc",
+                              border: isSelected ? "2px solid #2272dc" : "1px solid #e2e8ff",
+                              background: isSelected ? "linear-gradient(135deg,#eff6ff,#dbeafe)" : "#f8fafc",
                               color: "#0f172a",
                               cursor: "pointer",
                               fontFamily: "inherit",
                               textAlign: "left",
                               transition: ".15s",
-                              boxShadow: isSelected ? "0 0 0 3px rgba(245,158,11,.15)" : "none",
+                              boxShadow: isSelected ? "0 0 0 3px rgba(34,114,220,.18)" : "none",
                               position: "relative",
                               display: "flex",
                               alignItems: "center",
@@ -833,7 +833,7 @@ export default function GameDetailPage() {
                                 flexShrink: 0,
                                 borderRadius: 10,
                                 background: isSelected
-                                  ? "linear-gradient(135deg,#fbbf24,#f59e0b)"
+                                  ? "linear-gradient(135deg,#2970ff,#1a52b8)"
                                   : "linear-gradient(135deg,#e0eefe,#f0e7fd)",
                                 display: "flex",
                                 alignItems: "center",
