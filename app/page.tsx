@@ -332,8 +332,11 @@ export default function Home() {
       {/* ═══════════ SPLASH SCREEN ═══════════ */}
       {!splashHide && (
         <div className="splash">
+          <div className="splash-grid" aria-hidden />
           <div className="splash-logo">
-            <img src={LOGO_URL} alt="Skyra Store" />
+            <div className="splash-logo-inner">
+              <img src={LOGO_URL} alt="Skyra Store" />
+            </div>
           </div>
           <div className="splash-title">{t("splash.title")}</div>
           <div className="splash-sub">
