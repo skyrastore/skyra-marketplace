@@ -764,8 +764,8 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .foot-bottom{padding-top:22px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center}
 .foot-copy{color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:10px}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
-.foot-legal a{color:#f97316;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:2px 0}
-.foot-legal a:hover{color:#fb923c;text-decoration:underline}
+.foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:2px 0}
+.foot-legal a:hover{color:#a78bfa;text-decoration:underline}
 
 /* ═══════════ LEGAL PAGES (Terms / Privacy) ═══════════ */
 .legal-page{min-height:100vh;padding:48px 20px 72px;color:rgba(255,255,255,.9);background:linear-gradient(180deg,#0b1430 0%,#0f172a 100%)}
