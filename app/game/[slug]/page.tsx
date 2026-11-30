@@ -96,6 +96,9 @@ export default function GameDetailPage() {
   const [claimedVouchers, setClaimedVouchers] = useState<ClaimedVoucher[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet">("doku");
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
+  // Inline validation flip: stays false until the first Pay attempt, then
+  // powers red borders + "Required" labels until the user fills everything.
+  const [showErrors, setShowErrors] = useState(false);
   // Derived string for display + API + WA fallback
   const phoneString = contact.kind === "phone" ? toPhoneString(contact) : "";
   const emailString = contact.kind === "email" ? contact.email : "";
@@ -303,9 +306,8 @@ export default function GameDetailPage() {
     return null;
   };
 
-  // Inline validation: nothing shown until the first Pay attempt. Per-field
-  // errors clear automatically as the user fills things in.
-  const [showErrors, setShowErrors] = useState(false);
+  // Inline validation helpers: nothing shown until the first Pay attempt.
+  // Per-field errors clear automatically as the user fills things in.
   const fieldError = (f: InputField): string | null => {
     if (!showErrors) return null;
     return f.required && !formData[f.key]?.trim() ? "Required" : null;
@@ -958,7 +960,14 @@ export default function GameDetailPage() {
             )}
 
             {/* Contact: WhatsApp (w/ country code) or Email */}
-            <ContactInput value={contact} onChange={setContact} />
+            <div style={contactError ? { border: "1.5px solid #ef4444", borderRadius: 16, padding: 2 } : undefined}>
+              <ContactInput value={contact} onChange={setContact} />
+            </div>
+            {contactError && (
+              <div style={{ marginTop: 6, fontSize: ".78rem", color: "#dc2626", fontWeight: 700 }}>
+                {contactError}
+              </div>
+            )}
 
             {/* Voucher Code */}
             <div
