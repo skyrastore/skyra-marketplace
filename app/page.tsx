@@ -190,7 +190,11 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
           {multi && <div className="sp-desc">Choose from {group.variants.length} top-up methods.</div>}
         </div>
         <div className="sp-btn">
-          {multi ? "CHOOSE METHOD" : display.external_url ? t("card.order_now") : t("card.topup_now")}
+          {multi
+            ? "CHOOSE METHOD"
+            : display.external_url || display.category === "joki"
+            ? t("card.order_now")
+            : t("card.topup_now")}
         </div>
       </div>
     </>
