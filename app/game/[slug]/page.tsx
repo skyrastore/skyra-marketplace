@@ -35,11 +35,6 @@ type ClaimedVoucher = {
 };
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
-const SNAP_JS_URL =
-  (process.env.NEXT_PUBLIC_MIDTRANS_ENV || "sandbox") === "production"
-    ? "https://app.midtrans.com/snap/snap.js"
-    : "https://app.sandbox.midtrans.com/snap/snap.js";
-const MIDTRANS_CLIENT_KEY = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || "";
 
 type InputField = { key: string; label: string; type: string; placeholder?: string; required?: boolean; hint?: string; inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"; options?: string[] };
 
@@ -86,21 +81,6 @@ function categorizeProduct(name: string, dbCategory?: string | null): { key: str
   return { key: "topup", Icon: Gem };
 }
 
-// Snap.js is loaded from CDN — minimal typing so TS doesn't complain
-type SnapWindow = Window & {
-  snap?: {
-    pay: (
-      token: string,
-      opts?: {
-        onSuccess?: (result: unknown) => void;
-        onPending?: (result: unknown) => void;
-        onError?: (err: unknown) => void;
-        onClose?: () => void;
-      }
-    ) => void;
-  };
-};
-
 export default function GameDetailPage() {
   const params = useParams<{ slug: string }>();
   const router = useRouter();
@@ -114,7 +94,7 @@ export default function GameDetailPage() {
   const [notes, setNotes] = useState("");
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [claimedVouchers, setClaimedVouchers] = useState<ClaimedVoucher[]>([]);
-  const [paymentMethod, setPaymentMethod] = useState<"midtrans" | "wallet">("midtrans");
+  const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet">("doku");
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
   // Derived string for display + API + WA fallback
   const phoneString = contact.kind === "phone" ? toPhoneString(contact) : "";
@@ -141,17 +121,6 @@ export default function GameDetailPage() {
   const [showPass, setShowPass] = useState<Record<string, boolean>>({});
 
   const ADMIN_WA = "6285183346300";
-
-  // ─── Load Midtrans Snap.js ───
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (document.getElementById("midtrans-snap")) return;
-    const s = document.createElement("script");
-    s.id = "midtrans-snap";
-    s.src = SNAP_JS_URL;
-    s.setAttribute("data-client-key", MIDTRANS_CLIENT_KEY);
-    document.body.appendChild(s);
-  }, []);
 
   // ─── Fetch wallet balance + claimed vouchers for signed-in user ───
   useEffect(() => {
@@ -341,7 +310,7 @@ export default function GameDetailPage() {
     return null;
   };
 
-  // ─── Primary checkout: Midtrans Snap OR Wallet ───
+  // ─── Primary checkout: DOKU Checkout OR Wallet ───
   const handlePayNow = async () => {
     const err = validateInputs();
     if (err) { toast.warning(err); return; }
@@ -394,33 +363,15 @@ export default function GameDetailPage() {
         return;
       }
 
-      // ─── Midtrans branch ───
-      if (!data.snapToken) {
+      // ─── DOKU Checkout branch — redirect to DOKU-hosted payment page.
+      // DOKU handles the entire payment UI; auto_redirect: true brings the
+      // user back to our callback URL (/order/<code>) after they finish or
+      // abandon. The notification webhook carries the final status.
+      if (!data.paymentUrl) {
         toast.error(t("toast.order_create_fail_t"), { description: data.error || t("toast.order_create_fail_d") });
         return;
       }
-
-      const snap = (window as SnapWindow).snap;
-      if (!snap) {
-        toast.error(t("toast.payment_not_ready_t"), { description: t("toast.payment_not_ready_d") });
-        return;
-      }
-
-      snap.pay(data.snapToken, {
-        onSuccess: () => {
-          toast.success(t("toast.payment_success"));
-          window.location.href = `/order/${data.orderCode}?status=success`;
-        },
-        onPending: () => {
-          toast.info(t("toast.payment_pending"));
-          window.location.href = `/order/${data.orderCode}?status=pending`;
-        },
-        onError: (e) => {
-          console.error("Snap error:", e);
-          toast.error(t("toast.payment_fail_t"), { description: t("toast.payment_fail_d") });
-        },
-        onClose: () => { /* user closed popup — order tetap pending */ },
-      });
+      window.location.href = data.paymentUrl;
     } catch (e) {
       console.error(e);
       toast.dismiss(loadingToast);
@@ -1229,12 +1180,12 @@ export default function GameDetailPage() {
                 <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                   <button
                     type="button"
-                    onClick={() => setPaymentMethod("midtrans")}
+                    onClick={() => setPaymentMethod("doku")}
                     style={{
                       padding: "11px 10px",
                       borderRadius: 10,
-                      border: paymentMethod === "midtrans" ? "2px solid #2272dc" : "1.5px solid #e2e8ff",
-                      background: paymentMethod === "midtrans" ? "#eff6ff" : "#fff",
+                      border: paymentMethod === "doku" ? "2px solid #2272dc" : "1.5px solid #e2e8ff",
+                      background: paymentMethod === "doku" ? "#eff6ff" : "#fff",
                       cursor: "pointer",
                       textAlign: "left",
                       fontFamily: "inherit",
@@ -1270,7 +1221,7 @@ export default function GameDetailPage() {
                 </div>
               )}
 
-              {/* Primary: pay button (Midtrans or Wallet) */}
+              {/* Primary: pay button (DOKU Checkout or Wallet) */}
               <button
                 onClick={handlePayNow}
                 disabled={paying || !selected}

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
-import { createSnapTransaction } from "@/lib/midtrans";
+import { createCheckoutSession } from "@/lib/doku";
 import { env } from "@/lib/env";
 
 export const runtime = "edge";
@@ -28,14 +28,15 @@ export async function POST(req: Request) {
   const { data: u } = await userClient.auth.getUser();
   if (!u?.user) return NextResponse.json({ error: "invalid_token" }, { status: 401 });
 
-  // Build Midtrans order_id: WLT-<short>-<ts>. Short random so not guessable.
+  // Build DOKU invoice_number: WLT-<short>-<ts>. Short random so not guessable.
+  // (wallet_topups.midtrans_order_id column reused for DOKU invoice_number.)
   const nonce = crypto.randomUUID().replace(/-/g, "").slice(0, 10);
-  const midtransOrderId = `WLT-${nonce}-${Date.now().toString(36)}`;
+  const invoiceNumber = `WLT-${nonce}-${Date.now().toString(36)}`;
 
   // Pre-register the topup so webhook can trust the amount / user binding.
   const admin = getSupabaseAdmin();
   const { error: insErr } = await admin.from("wallet_topups").insert({
-    midtrans_order_id: midtransOrderId,
+    midtrans_order_id: invoiceNumber,
     user_id: u.user.id,
     amount_idr: amount,
     status: "pending",
@@ -46,17 +47,18 @@ export async function POST(req: Request) {
   const name = (u.user.user_metadata?.full_name as string | undefined) || email.split("@")[0];
 
   try {
-    const snap = await createSnapTransaction({
-      orderCode: midtransOrderId,
+    const origin = new URL(req.url).origin;
+    const checkout = await createCheckoutSession({
+      orderCode: invoiceNumber,
       grossAmount: amount,
       itemName: `Topup Saldo Skyra Rp${amount.toLocaleString("id-ID")}`,
-      itemId: "wallet-topup",
-      customerPhone: "08000000000",
       customerName: name,
       customerEmail: email,
       expiryMinutes: 60,
+      callbackUrl: `${origin}/saldo`,
+      notificationUrlOverride: `${origin}/api/doku/notification`,
     });
-    return NextResponse.json({ token: snap.token, redirect_url: snap.redirect_url, order_id: midtransOrderId });
+    return NextResponse.json({ paymentUrl: checkout.paymentUrl, order_id: invoiceNumber });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: msg }, { status: 500 });

@@ -2,17 +2,12 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import Script from "next/script";
 import { toast } from "sonner";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { useAuth } from "@/components/auth-provider";
 import { supabase } from "@/lib/supabase";
 import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw } from "lucide-react";
-
-const SNAP_JS_URL = (process.env.NEXT_PUBLIC_MIDTRANS_ENV || "sandbox") === "production"
-  ? "https://app.midtrans.com/snap/snap.js"
-  : "https://app.sandbox.midtrans.com/snap/snap.js";
 
 export const runtime = "edge";
 
@@ -25,18 +20,9 @@ type Tx = {
   created_at: string;
 };
 
-declare global {
-  interface Window {
-    snap?: {
-      pay: (token: string, callbacks: { onSuccess?: () => void; onPending?: () => void; onError?: (e: unknown) => void; onClose?: () => void }) => void;
-    };
-  }
-}
-
 const TOPUP_OPTIONS = [10_000, 25_000, 50_000, 100_000, 200_000, 500_000];
 const CUSTOM_MIN = 10_000;
 const CUSTOM_MAX = 10_000_000;
-const MIDTRANS_CLIENT_KEY = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY;
 
 export default function SaldoPage() {
   const router = useRouter();
@@ -77,30 +63,22 @@ export default function SaldoPage() {
     });
     const data = await res.json();
     setTopupLoading(false);
-    if (!res.ok || !data.token) {
+    if (!res.ok || !data.paymentUrl) {
       toast.error("Gagal memulai topup", { description: data.error || "Coba lagi dalam beberapa saat." });
       return;
     }
 
-    if (!window.snap) {
-      toast.error("Payment belum siap", { description: "Refresh halaman & coba lagi." });
-      return;
-    }
-
     setSheetOpen(false);
-    window.snap.pay(data.token, {
-      onSuccess: () => { toast.success("Pembayaran berhasil!", { description: "Saldo akan masuk dalam beberapa detik" }); setTimeout(fetchWallet, 1500); },
-      onPending: () => { toast.message("Pembayaran pending", { description: "Tunggu konfirmasi, saldo masuk otomatis saat berhasil" }); },
-      onError: () => { toast.error("Pembayaran gagal"); },
-      onClose: () => { fetchWallet(); },
-    });
+    // DOKU Checkout → full-page redirect. callback_url (set server-side)
+    // sends the user back to /saldo after payment; the webhook credits
+    // the wallet before that redirect completes in practice.
+    window.location.href = data.paymentUrl;
   };
 
   if (authLoading || !user) return null;
 
   return (
     <>
-      {MIDTRANS_CLIENT_KEY && <Script src={SNAP_JS_URL} data-client-key={MIDTRANS_CLIENT_KEY} strategy="afterInteractive" />}
       <SiteNav />
       <main style={{ minHeight: "calc(100dvh - 62px)", padding: "28px 16px 80px", background: "#f8fafc" }}>
         <div style={{ maxWidth: 680, margin: "0 auto" }}>

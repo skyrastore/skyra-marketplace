@@ -116,7 +116,7 @@
 ## 5. Web (dikerjakan Claude Code)
 
 - Stack: Next.js (`skyra-marketplace`), Supabase (`xyqgopojgnimiisitfvw`), Cloudflare Pages, poller VPS `skyra-sync` (tiap 5 menit, sumber data dari Apps Script `pricelist`).
-- Midtrans: menunggu approval, sekarang masih sandbox. **Jangan kirim order sandbox ke sheet.**
+- Payment gateway: **DOKU Checkout** (Built-in Payment Page). Midtrans rejected, sudah di-rip 2026-11-30. Dev pakai sandbox (`sandbox.doku.com`, env `NEXT_PUBLIC_DOKU_ENV=sandbox`). **Jangan kirim order sandbox ke sheet** — `sheet-sync.js` gate di `DOKU_IS_PRODUCTION`.
 - `Sync Web.gs` versi `upsertOrder` → ORDER WEB sudah di-deploy.
 - Bersih-bersih produk sampah di tabel `products` (is_available = false): `46337 Robux`, `46352 Robux` ×2, `Rate /$ (auto dari tabel bawah) Robux`.
 

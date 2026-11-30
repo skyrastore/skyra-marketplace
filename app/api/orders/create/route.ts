@@ -2,14 +2,14 @@
 // POST /api/orders/create
 // Body: { gameSlug, productId, phone?, email?, customData, notes?,
 //         voucherCode?, qty?, useWallet? }
-// Response (midtrans): { orderCode, snapToken, totalIdr, voucherDiscount }
-// Response (wallet):   { orderCode, totalIdr, voucherDiscount, paid: true, newBalance }
+// Response (doku):   { orderCode, paymentUrl, totalIdr, voucherDiscount }
+// Response (wallet): { orderCode, totalIdr, voucherDiscount, paid: true, newBalance }
 // ═══════════════════════════════════════════════════════════
 
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
-import { createSnapTransaction } from "@/lib/midtrans";
+import { createCheckoutSession } from "@/lib/doku";
 import { env } from "@/lib/env";
 
 export const runtime = "edge";
@@ -239,27 +239,34 @@ export async function POST(req: Request) {
       return NextResponse.json({ orderCode, totalIdr: total, voucherDiscount, paid: true, newBalance, isVip: isVipOrder });
     }
 
-    // ═══ BRANCH B: Midtrans Snap ═══
-    let snapToken: string | null = null;
+    // ═══ BRANCH B: DOKU Checkout ═══
+    let paymentUrl: string | null = null;
     try {
-      const qtySuffix = qty > 1 ? ` ×${qty}` : "";
-      const snap = await createSnapTransaction({
+      // Keep itemName ASCII-safe for DOKU's allow-list (em-dash and "×" are
+      // rejected upstream; lib/doku.ts sanitizeDokuText also strips, but we
+      // emit clean chars so the fallback is a safety net, not a crutch).
+      const qtySuffix = qty > 1 ? ` x${qty}` : "";
+      const origin = new URL(req.url).origin;
+      const checkout = await createCheckoutSession({
         orderCode,
         grossAmount: total,
-        itemName: `${game.name} — ${product.name}${qtySuffix}`,
-        itemId: product.id,
-        customerPhone: phoneValid ? cleanPhone : "0000000000",
+        itemName: `${game.name} - ${product.name}${qtySuffix}`,
+        customerPhone: phoneValid ? cleanPhone : undefined,
         customerEmail: emailValid ? cleanEmail : undefined,
+        callbackUrl: `${origin}/order/${orderCode}`,
+        notificationUrlOverride: `${origin}/api/doku/notification`,
       });
-      snapToken = snap.token;
+      paymentUrl = checkout.paymentUrl;
     } catch (err) {
-      console.error("Midtrans snap error:", err);
+      console.error("DOKU checkout error:", err);
       return NextResponse.json({ error: "Gagal membuat sesi pembayaran. Coba beberapa saat lagi." }, { status: 502 });
     }
 
+    // midtrans_snap_token column reused for DOKU payment URL (schema kept stable
+    // during the gateway swap; rename to generic payment_url in a later migration).
     const { data: orderRow, error: insertErr } = await supabaseAdmin
       .from("orders")
-      .insert({ ...baseOrder, payment_method: "midtrans", midtrans_snap_token: snapToken, status: "pending_payment" })
+      .insert({ ...baseOrder, payment_method: "doku", midtrans_snap_token: paymentUrl, status: "pending_payment" })
       .select("id")
       .single();
 
@@ -269,12 +276,12 @@ export async function POST(req: Request) {
     }
 
     // Reserve the voucher now (set used_at) so it can't be picked twice in
-    // overlapping Snap sessions. VIP vouchers skip this — unlimited use.
+    // overlapping checkout sessions. VIP vouchers skip this — unlimited use.
     if (voucherCode && userId && !isVipOrder) {
       await markVoucherUsed(userId, voucherCode, orderRow.id);
     }
 
-    return NextResponse.json({ orderCode, snapToken, totalIdr: total, voucherDiscount, isVip: isVipOrder });
+    return NextResponse.json({ orderCode, paymentUrl, totalIdr: total, voucherDiscount, isVip: isVipOrder });
   } catch (err) {
     console.error("Order create error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
