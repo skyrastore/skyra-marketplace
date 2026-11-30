@@ -8,8 +8,8 @@ import { I18nProvider } from "@/components/i18n-provider";
 import { AuthProvider } from "@/components/auth-provider";
 
 export const metadata: Metadata = {
-  title: "Skyra Store — Top Up Game Termurah & Terpercaya",
-  description: "Top up game favoritmu dengan harga paling murah. QRIS, PayPal, Wise. Proses instant, refund guaranteed.",
+  title: "Skyra Store — Cheapest & Most Trusted Game Top-Up",
+  description: "Top up your favorite games at the lowest prices. QRIS, PayPal, Wise. Instant processing, guaranteed refunds.",
   // Favicons from /public (app/icon.png would become a route and the
   // Cloudflare Pages build rejects non-edge routes).
   icons: {
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   openGraph: {
-    title: "Skyra Store — Top Up Game Termurah",
-    description: "Heart Service · Run Service · Top Up Game — cepat, aman, murah.",
+    title: "Skyra Store — Cheapest Game Top-Up",
+    description: "Heart Service · Run Service · Game Top-Up — fast, secure, affordable.",
     images: ["https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu"],
   },
 };

@@ -61,7 +61,7 @@ export function PaginatedGrid<T>({
               e.currentTarget.style.transform = "translateY(0)";
             }}
           >
-            Lihat {Math.min(pageSize, remaining)} game lagi
+            See {Math.min(pageSize, remaining)} more games
             <ChevronDown size={16} strokeWidth={2.5} />
           </button>
         </div>
