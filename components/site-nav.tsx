@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu, X, LogOut, User as UserIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { Menu, X, LogOut, User as UserIcon, Search as SearchIcon } from "lucide-react";
 import { useI18n } from "./i18n-provider";
 import { useAuth } from "./auth-provider";
 
@@ -11,15 +12,41 @@ const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNx
 export function SiteNav() {
   const { t } = useI18n();
   const { user, signOut } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
+  const [navSearch, setNavSearch] = useState(() => searchParams.get("q") || "");
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const isAuthed = !!user;
+
+  // Reflect URL ?q= back into the nav input so the typed query survives
+  // route changes and refreshes.
+  useEffect(() => {
+    setNavSearch(searchParams.get("q") || "");
+  }, [searchParams]);
+
+  // Submit nav search: on the home page, just scroll + set via query string
+  // (the home page picks up ?q= and primes its own search state). On any
+  // other page, navigate home with the query.
+  const submitSearch = (value: string) => {
+    const q = value.trim();
+    if (!q) return;
+    const target = `/?q=${encodeURIComponent(q)}`;
+    if (pathname === "/") {
+      router.replace(target);
+    } else {
+      router.push(target);
+    }
+    setMobileSearchOpen(false);
+  };
 
   const items: { href: string; label: string }[] = [
     { href: "/", label: t("nav.home") },
     { href: "/lacak", label: t("nav.track") },
     ...(isAuthed
       ? [
-          { href: "/riwayat", label: "Riwayat Pesanan" },
+          { href: "/riwayat", label: "Order History" },
           { href: "/kupon", label: t("nav.vouchers") },
           { href: "/saldo", label: t("nav.balance") },
         ]
@@ -36,6 +63,31 @@ export function SiteNav() {
           <img src={LOGO_URL} alt="Skyra" />
           <span className="brand">SKYRA STORE</span>
         </Link>
+
+        {/* Inline search — full input on desktop, icon-triggered drawer on
+            mobile so the nav bar doesn't overflow next to the burger. */}
+        <form
+          className="nav-search"
+          onSubmit={(e) => { e.preventDefault(); submitSearch(navSearch); }}
+        >
+          <input
+            type="search"
+            placeholder={t("search.placeholder")}
+            value={navSearch}
+            onChange={(e) => setNavSearch(e.target.value)}
+            aria-label={t("search.placeholder")}
+          />
+        </form>
+
+        <button
+          className="nav-search-icon"
+          type="button"
+          aria-label={t("search.placeholder")}
+          onClick={() => setMobileSearchOpen((o) => !o)}
+        >
+          <SearchIcon size={18} />
+        </button>
+
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
           {isAuthed ? (
             <button
@@ -65,6 +117,25 @@ export function SiteNav() {
           </button>
         </div>
       </div>
+
+      {mobileSearchOpen && (
+        <form
+          className="nav-mobile-search"
+          onSubmit={(e) => { e.preventDefault(); submitSearch(navSearch); }}
+        >
+          <SearchIcon size={16} />
+          <input
+            type="search"
+            placeholder={t("search.placeholder")}
+            value={navSearch}
+            onChange={(e) => setNavSearch(e.target.value)}
+            autoFocus
+          />
+          <button type="button" onClick={() => setMobileSearchOpen(false)} aria-label="Close">
+            <X size={16} />
+          </button>
+        </form>
+      )}
 
       {open && (
         <div className="nav-drawer">
@@ -98,7 +169,7 @@ export function SiteNav() {
                 cursor: "pointer", opacity: .8,
               }}
             >
-              <LogOut size={14} /> Keluar
+              <LogOut size={14} /> Sign Out
             </button>
           )}
         </div>

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { supabase, fmtIDR, type Game, type Promo } from "@/lib/supabase";
 import { useI18n } from "@/components/i18n-provider";
@@ -75,12 +76,19 @@ const VOUCHER_GROUPS: { key: string; tKey: string; Icon: LucideIcon; slugs: stri
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
-const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon }[] = [
-  { key: "all", tKey: "cat.all", Icon: Gamepad2 },
-  { key: "mobile", tKey: "cat.mobile", Icon: Smartphone },
-  { key: "voucher", tKey: "cat.voucher", Icon: Ticket },
-  { key: "ppob", tKey: "cat.ppob", Icon: Zap },
-  { key: "joki", tKey: "cat.joki", Icon: Swords },
+// Category pills on the catalog. Two filter modes:
+//  - category: filter by games.category column (mobile / joki)
+//  - slugs:    filter by an explicit slug list (voucher sub-groups —
+//              PC / In-Game / Platform / Apps don't have their own DB
+//              category, they're bucket-defined above in VOUCHER_GROUPS).
+const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon; category?: string; slugs?: string[] }[] = [
+  { key: "all",        tKey: "cat.all",      Icon: Gamepad2 },
+  { key: "mobile",     tKey: "cat.mobile",   Icon: Smartphone, category: "mobile" },
+  { key: "pc_games",   tKey: "cat.pc_games", Icon: Monitor,    slugs: VOUCHER_GROUPS[0].slugs },
+  { key: "service",    tKey: "cat.service",  Icon: Swords,     category: "joki" },
+  { key: "vouchers",   tKey: "cat.voucher",  Icon: Ticket,     slugs: VOUCHER_GROUPS[1].slugs },
+  { key: "platform",   tKey: "cat.platform", Icon: CreditCard, slugs: VOUCHER_GROUPS[2].slugs },
+  { key: "apps",       tKey: "cat.apps",     Icon: PlayCircle, slugs: VOUCHER_GROUPS[3].slugs },
 ];
 
 // Helper: card component (handles external_url redirect)
@@ -223,7 +231,16 @@ export default function Home() {
   const [isReturning, setIsReturning] = useState(false);
   const [slide, setSlide] = useState(0);
   const [cat, setCat] = useState<string>("all");
-  const [search, setSearch] = useState<string>("");
+  // Seed search from the ?q= query param so the nav bar's compact search
+  // forwards here cleanly. useSearchParams rerenders whenever the URL
+  // updates, keeping both inputs in sync.
+  const searchParams = useSearchParams();
+  const initialQ = searchParams.get("q") || "";
+  const [search, setSearch] = useState<string>(initialQ);
+  useEffect(() => {
+    const q = searchParams.get("q") || "";
+    setSearch(q);
+  }, [searchParams]);
   const [searchFocus, setSearchFocus] = useState(false);
   const { t } = useI18n();
   const [promos, setPromos] = useState<Promo[]>([]);
@@ -314,8 +331,18 @@ export default function Home() {
   // name/publisher/slug surfaces the group card; the modal then lets the user
   // drill into the specific method they wanted.
   const q = search.trim().toLowerCase();
+  const catMeta = CATEGORIES.find((c) => c.key === cat);
   const filteredGroups = groupedGames.filter((group) => {
-    if (cat !== "all" && group.display.category !== cat) return false;
+    if (cat !== "all" && catMeta) {
+      if (catMeta.slugs) {
+        // Slug-based pill (voucher sub-groups): group passes if ANY variant
+        // slug is in the bucket. Variant grouping is so flat here (single
+        // standalone games) that this is effectively a direct slug check.
+        if (!group.variants.some((v) => catMeta.slugs!.includes(v.slug))) return false;
+      } else if (catMeta.category) {
+        if (group.display.category !== catMeta.category) return false;
+      }
+    }
     if (!q) return true;
     return group.variants.some(
       (g) =>
@@ -567,8 +594,8 @@ export default function Home() {
               </div>
             )}
 
-          {/* ═══════════ JOKI SECTION (show when 'all' or 'joki') ═══════════ */}
-          {(cat === "all" || cat === "joki") &&
+          {/* ═══════════ SERVICE SECTION (show when 'all' or 'service') ═══════════ */}
+          {(cat === "all" || cat === "service") &&
             groupedGames.filter((gr) => gr.display.category === "joki").length > 0 && (
               <div className="section">
                 <div className="sec-head">
@@ -623,8 +650,8 @@ export default function Home() {
                 );
               })}
             </>
-          ) : cat !== "joki" ? (
-            /* Specific category (mobile / voucher / ppob) - flat grid */
+          ) : cat !== "service" ? (
+            /* Specific category (mobile / pc_games / vouchers / platform / apps) - flat grid */
             <div className="section">
               <div className="sec-head">
                 <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>

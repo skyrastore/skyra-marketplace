@@ -416,6 +416,49 @@ body{
 }
 .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(34,114,220,.45)}
 
+/* Mobile-only search icon in nav; the inline form input is hidden on mobile
+   to avoid crowding beside the burger + login button. Tapping the icon
+   expands .nav-mobile-search as a drawer under the nav bar. */
+.nav-search-icon{
+  display:none;
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.18);
+  color:#fff;cursor:pointer;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+  transition:.2s;
+  margin-left:auto;
+}
+.nav-search-icon:hover{background:rgba(255,255,255,.22)}
+.nav-mobile-search{
+  display:none;align-items:center;gap:10px;
+  padding:10px 14px;
+  background:rgba(9,24,64,.72);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(255,255,255,.08);
+  animation:fadeInUp .2s ease;
+  color:rgba(255,255,255,.8);
+}
+.nav-mobile-search input{
+  flex:1;padding:8px 12px;border-radius:10px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-family:inherit;font-size:.9rem;font-weight:600;
+  outline:none;
+}
+.nav-mobile-search input::placeholder{color:rgba(255,255,255,.55)}
+.nav-mobile-search button{
+  width:34px;height:34px;border-radius:9px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+@media(max-width:860px){
+  .nav-search{display:none !important}
+  .nav-search-icon{display:flex}
+  .nav-mobile-search{display:flex}
+}
+
 /* ─── MOBILE NAV: hamburger button + drawer ─── */
 .nav-burger{
   display:flex;

@@ -23,7 +23,7 @@ const T: Record<string, string> = {
   // ─── Section Headers ───
   "sec.special_offer": "Special Offer",
   "sec.handled_by_skyra": "Handled by Skyra",
-  "sec.joki_skyra": "Boosting Services",
+  "sec.joki_skyra": "Service",
   "sec.personal_service": "Personal Service",
   "sec.all_mobile": "All Mobile Games",
   "sec.voucher_pc": "Vouchers & PC Games",
@@ -46,9 +46,13 @@ const T: Record<string, string> = {
   // ─── Categories ───
   "cat.all": "All",
   "cat.mobile": "Mobile Games",
+  "cat.pc_games": "PC Games",
+  "cat.service": "Service",
   "cat.voucher": "Vouchers",
+  "cat.platform": "Platform & Wallet",
+  "cat.apps": "Apps & Streaming",
   "cat.ppob": "Bills & Credits",
-  "cat.joki": "Boosting",
+  "cat.joki": "Service",
 
   // ─── Game Card CTA ───
   "card.topup_now": "TOP UP NOW",
