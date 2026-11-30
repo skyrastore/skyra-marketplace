@@ -186,8 +186,6 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
       <div className="sp-info">
         <div>
           <div className="sp-name">{display.name}</div>
-          {display.instructions && !multi && <div className="sp-desc">{display.instructions}</div>}
-          {multi && <div className="sp-desc">Choose from {group.variants.length} top-up methods.</div>}
         </div>
         <div className="sp-btn">
           {multi

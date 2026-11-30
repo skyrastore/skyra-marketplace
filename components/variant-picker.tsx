@@ -46,7 +46,10 @@ export function VariantPicker({
         alignItems: "center",
         justifyContent: "center",
         padding: 20,
-        overflowY: "auto",
+        // Overlay itself stays fixed — only the panel inside scrolls. Keeps
+        // scroll gestures from bubbling to the locked body and the backdrop
+        // doesn't move when a tall picker (8 MLBB variants) overflows.
+        overflow: "hidden",
       }}
     >
       {/* Decorative orbs for extra depth — purely cosmetic, pointer-events none */}
@@ -62,6 +65,8 @@ export function VariantPicker({
           maxWidth: 760,
           maxHeight: "92vh",
           overflowY: "auto",
+          overscrollBehavior: "contain",
+          WebkitOverflowScrolling: "touch",
           padding: "28px 24px 24px",
         }}
       >
@@ -224,14 +229,9 @@ function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayNa
           flex: 1,
         }}
       >
-        <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: ".9rem", color: "#0f172a", lineHeight: 1.25 }}>
+        <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: ".9rem", color: "#0f172a", lineHeight: 1.25, flex: 1 }}>
           {g.name}
         </div>
-        {g.instructions && (
-          <div style={{ fontSize: ".7rem", color: "#64748b", fontWeight: 500, lineHeight: 1.4, flex: 1 }}>
-            {g.instructions.length > 70 ? g.instructions.slice(0, 67) + "…" : g.instructions}
-          </div>
-        )}
         <div
           style={{
             marginTop: 8,
