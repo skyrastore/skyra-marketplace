@@ -761,6 +761,40 @@ footer .col p{font-size:.78rem;color:rgba(255,255,255,.72);line-height:1.6;margi
 footer .col a{display:block;color:rgba(255,255,255,.72);font-size:.78rem;padding:4px 0;text-decoration:none;font-weight:600;transition:.2s}
 footer .col a:hover{color:#7bc3ff;padding-left:4px}
 footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center;color:rgba(255,255,255,.5);font-size:.78rem;font-weight:600}
+.foot-bottom{padding-top:22px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center}
+.foot-copy{color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:10px}
+.foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
+.foot-legal a{color:#f97316;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:2px 0}
+.foot-legal a:hover{color:#fb923c;text-decoration:underline}
+
+/* ═══════════ LEGAL PAGES (Terms / Privacy) ═══════════ */
+.legal-page{min-height:100vh;padding:48px 20px 72px;color:rgba(255,255,255,.9);background:linear-gradient(180deg,#0b1430 0%,#0f172a 100%)}
+.legal-container{max-width:880px;margin:0 auto}
+.legal-back{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:.82rem;text-decoration:none;margin-bottom:28px;font-weight:600;transition:.2s}
+.legal-back:hover{color:#7bc3ff}
+.legal-title{font-family:'Fredoka',system-ui,sans-serif;font-size:2rem;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-.3px;line-height:1.2}
+.legal-updated{font-size:.88rem;color:rgba(255,255,255,.55);font-weight:500;margin-bottom:20px}
+.legal-divider{border:0;border-top:1px solid rgba(255,255,255,.12);margin:0 0 36px}
+.legal-body{font-size:.96rem;line-height:1.75;color:rgba(255,255,255,.82);font-weight:400}
+.legal-body h2{font-family:'Fredoka',system-ui,sans-serif;font-size:1.2rem;font-weight:700;color:#fff;margin:40px 0 14px;letter-spacing:.1px;line-height:1.3}
+.legal-body h3{font-size:1rem;font-weight:700;color:rgba(255,255,255,.95);margin:28px 0 10px}
+.legal-body p{margin-bottom:16px}
+.legal-body a{color:#7bc3ff;text-decoration:none;font-weight:600}
+.legal-body a:hover{text-decoration:underline}
+.legal-body ul,.legal-body ol{margin:0 0 16px 22px;padding:0}
+.legal-body li{margin-bottom:8px}
+.legal-body strong{color:#fff;font-weight:700}
+.legal-body code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;font-size:.88em}
+.legal-foot-nav{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-size:.82rem}
+.legal-foot-nav a{color:rgba(255,255,255,.7);text-decoration:none;font-weight:600}
+.legal-foot-nav a:hover{color:#7bc3ff}
+.legal-foot-nav span{color:rgba(255,255,255,.3)}
+@media(max-width:640px){
+  .legal-page{padding:32px 16px 56px}
+  .legal-title{font-size:1.6rem}
+  .legal-body{font-size:.92rem;line-height:1.7}
+  .legal-body h2{font-size:1.08rem;margin:32px 0 12px}
+}
 
 @layer base {
   .theme {--font-heading:var(--font-sans);--font-sans:var(--font-sans)}

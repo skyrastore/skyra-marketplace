@@ -40,8 +40,6 @@ export function SiteFooter() {
 
   return (
     <>
-      {/* ── Everything below lives on the footer's dark gradient so the
-             component works self-contained on both light & dark pages ── */}
       <footer>
         {/* Trust badges strip */}
         <div
@@ -66,7 +64,7 @@ export function SiteFooter() {
         </div>
 
         {/* Payment methods strip */}
-        <div style={{ maxWidth: 1280, margin: "0 auto 32px" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto 36px" }}>
           <div style={{ fontSize: ".7rem", fontWeight: 800, color: "rgba(255,255,255,.55)", letterSpacing: ".15em", marginBottom: 10, textAlign: "center" }}>
             PAYMENT METHODS
           </div>
@@ -98,90 +96,89 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="cols">
-          <div className="col">
-            <div className="brand-row">
-              <img src={LOGO_URL} alt="Skyra" />
-              <span>SKYRA STORE</span>
-            </div>
-            <p>{t("foot.desc")}</p>
-            <div style={{ display: "flex", gap: 10, marginTop: 14 }}>
-              <SocialIcon
-                href="https://instagram.com/skyra_store2"
-                label="Instagram @skyra_store2"
-                bg="linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4)"
-                shadow="rgba(221,42,123,.4)"
-              >
-                <IgSvg />
-              </SocialIcon>
-              <SocialIcon
-                href={`https://wa.me/${ADMIN_WA}`}
-                label="WhatsApp Admin"
-                bg="linear-gradient(135deg,#25D366,#128C7E)"
-                shadow="rgba(37,211,102,.4)"
-              >
-                <MessageCircle size={20} />
-              </SocialIcon>
-              <SocialIcon
-                href={`mailto:${SUPPORT_EMAIL}`}
-                label={SUPPORT_EMAIL}
-                bg="linear-gradient(135deg,#2970ff,#1a52b8)"
-                shadow="rgba(41,112,255,.4)"
-              >
-                <Mail size={20} />
-              </SocialIcon>
-            </div>
+        {/* Centered brand + description + contact block */}
+        <div
+          style={{
+            maxWidth: 820,
+            margin: "0 auto 32px",
+            textAlign: "center",
+            padding: "0 16px",
+          }}
+        >
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
+            <img src={LOGO_URL} alt="Skyra" style={{ width: 42, height: 42, borderRadius: 11, objectFit: "cover" }} />
+            <span style={{ fontFamily: "'Fredoka',system-ui,sans-serif", fontWeight: 700, fontSize: "1.35rem", letterSpacing: 2, color: "#fff" }}>
+              SKYRA STORE
+            </span>
+          </div>
+          <p style={{ fontSize: ".84rem", color: "rgba(255,255,255,.72)", lineHeight: 1.7, fontWeight: 500, marginBottom: 20 }}>
+            {t("foot.desc")}
+          </p>
 
-            {/* Contact box — gives support@ + WA visibility beyond just an icon */}
-            <div
-              style={{
-                marginTop: 18,
-                padding: "12px 14px",
-                background: "rgba(255,255,255,.05)",
-                border: "1px solid rgba(255,255,255,.1)",
-                borderRadius: 12,
-              }}
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 22 }}>
+            <SocialIcon
+              href="https://instagram.com/skyra_store2"
+              label="Instagram @skyra_store2"
+              bg="linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4)"
+              shadow="rgba(221,42,123,.4)"
             >
-              <div style={{ fontSize: ".65rem", fontWeight: 800, letterSpacing: ".12em", color: "rgba(255,255,255,.55)", marginBottom: 6 }}>
-                BUSINESS CONTACT
-              </div>
-              <div style={{ fontSize: ".76rem", color: "rgba(255,255,255,.85)", fontWeight: 600, lineHeight: 1.7 }}>
-                <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "rgba(255,255,255,.85)", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
-                  <Mail size={13} /> {SUPPORT_EMAIL}
-                </a>
-                <a href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noopener noreferrer" style={{ color: "rgba(255,255,255,.85)", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
-                  <MessageCircle size={13} /> +62 851-8334-6300
-                </a>
-                <div style={{ display: "flex", alignItems: "center", gap: 6, opacity: .7 }}>
-                  <Clock size={13} /> Online 24/7
-                </div>
-              </div>
-            </div>
+              <IgSvg />
+            </SocialIcon>
+            <SocialIcon
+              href={`https://wa.me/${ADMIN_WA}`}
+              label="WhatsApp Admin"
+              bg="linear-gradient(135deg,#25D366,#128C7E)"
+              shadow="rgba(37,211,102,.4)"
+            >
+              <MessageCircle size={20} />
+            </SocialIcon>
+            <SocialIcon
+              href={`mailto:${SUPPORT_EMAIL}`}
+              label={SUPPORT_EMAIL}
+              bg="linear-gradient(135deg,#2970ff,#1a52b8)"
+              shadow="rgba(41,112,255,.4)"
+            >
+              <Mail size={20} />
+            </SocialIcon>
           </div>
 
-          <div className="col">
-            <h3>{t("foot.col_service")}</h3>
-            <Link href="/">{t("foot.topup")}</Link>
-            <Link href="/">{t("foot.heart")}</Link>
-            <Link href="/">{t("foot.run")}</Link>
-            <Link href="/">{t("foot.voucher")}</Link>
-          </div>
-          <div className="col">
-            <h3>{t("foot.col_help")}</h3>
-            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I'd like to ask how to order")}`}>{t("foot.cara_order")}</a>
-            <Link href="/lacak">{t("foot.lacak")}</Link>
-            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I'd like to ask about refunds")}`}>{t("foot.refund")}</a>
-            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I have a question")}`}>{t("foot.faq")}</a>
-          </div>
-          <div className="col">
-            <h3>{t("foot.col_about")}</h3>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("About Skyra Store")}`}>{t("foot.about")}</a>
-            <a href="https://instagram.com/skyra_store2" target="_blank" rel="noopener noreferrer">{t("foot.blog")}</a>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Terms of Service")}`}>{t("foot.tos")}</a>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Privacy Policy")}`}>{t("foot.privacy")}</a>
+          {/* Compact contact block */}
+          <div
+            style={{
+              display: "inline-flex",
+              flexWrap: "wrap",
+              gap: "8px 20px",
+              justifyContent: "center",
+              padding: "12px 20px",
+              background: "rgba(255,255,255,.05)",
+              border: "1px solid rgba(255,255,255,.1)",
+              borderRadius: 12,
+              fontSize: ".78rem",
+              fontWeight: 600,
+              color: "rgba(255,255,255,.82)",
+            }}
+          >
+            <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "inherit", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Mail size={13} /> {SUPPORT_EMAIL}
+            </a>
+            <a href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <MessageCircle size={13} /> +62 851-8334-6300
+            </a>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, opacity: .7 }}>
+              <Clock size={13} /> Online 24/7
+            </span>
           </div>
         </div>
-        <div className="copy">{t("foot.copy")}</div>
+
+        {/* Bottom strip — copyright + legal links (matches reference) */}
+        <div className="foot-bottom">
+          <div className="foot-copy">© 2026 Skyra Store. All Rights Reserved.</div>
+          <div className="foot-legal">
+            <Link href="/terms">Website Terms and Conditions</Link>
+            <Link href="/user-terms">User Terms &amp; Conditions</Link>
+            <Link href="/privacy">Privacy Policy</Link>
+          </div>
+        </div>
       </footer>
 
       <style jsx>{`
