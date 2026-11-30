@@ -251,17 +251,20 @@ body{
   z-index:0;
 }
 .login-aurora-a{
-  top:-20%;left:-15%;
-  width:520px;height:520px;
-  background:radial-gradient(circle,#2272dc 0%,#7b2cff 45%,transparent 70%);
-  opacity:.5;
+  top:-45%;left:-25%;
+  width:620px;height:620px;
+  background:radial-gradient(circle,#2272dc 0%,#7b2cff 40%,transparent 68%);
+  opacity:.45;
   animation:loginAuroraA 16s ease-in-out infinite;
 }
 .login-aurora-b{
-  bottom:-25%;right:-18%;
-  width:620px;height:620px;
-  background:radial-gradient(circle,#06b6d4 0%,#ec4899 55%,transparent 72%);
-  opacity:.4;
+  /* Pushed well below the overflow-hidden boundary so only the diffuse outer
+     glow bleeds up into the page — the saturated pink core stays off-screen
+     instead of getting clipped into a hard pink strip above the footer. */
+  bottom:-55%;right:-25%;
+  width:720px;height:720px;
+  background:radial-gradient(circle,#06b6d4 0%,#8b5cf6 45%,transparent 72%);
+  opacity:.38;
   animation:loginAuroraB 18s ease-in-out infinite;
 }
 .login-stars{
