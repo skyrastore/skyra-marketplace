@@ -120,8 +120,11 @@ function GameCard({ g, onPickVariant }: { g: Game | GameGroup; onPickVariant?: (
     </>
   );
   if (multi && onPickVariant) {
+    // width:100% because a bare <button> defaults to intrinsic content width
+    // even with display:block, which shrank multi-variant cards to roughly
+    // 3/4 the size of their anchor-based siblings in the same grid column.
     return (
-      <button type="button" onClick={() => onPickVariant(group)} className="gg-card" style={{ textAlign: "left", border: 0, cursor: "pointer", font: "inherit" }}>
+      <button type="button" onClick={() => onPickVariant(group)} className="gg-card" style={{ textAlign: "left", border: 0, cursor: "pointer", font: "inherit", width: "100%", padding: 0 }}>
         {content}
       </button>
     );
