@@ -25,6 +25,11 @@ export type Game = {
   is_special_offer: boolean;
   external_url: string | null;
   sort_order: number;
+  // Non-null when this game is a variant of a larger group (Sky Via Login/ID/Gift,
+  // MLBB regions, PUBG editions, …). Catalog renders one card per group and
+  // opens a variant picker modal on click. See also group_slug backfill in the
+  // add_group_slug_to_games migration.
+  group_slug: string | null;
 };
 
 export type Product = {

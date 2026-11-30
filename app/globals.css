@@ -439,6 +439,7 @@ body{
 .gg-badge.hot{background:linear-gradient(135deg,#ef4444,#f59e0b)}
 .gg-badge.new{background:linear-gradient(135deg,var(--success),#059669)}
 .gg-badge.pop{background:linear-gradient(135deg,var(--brand-purple),var(--brand-pink))}
+.gg-badge.variants{background:linear-gradient(135deg,#6366f1,#8b5cf6);top:auto;bottom:8px;right:8px}
 .gg-info{padding:11px 13px 14px;background:#fff;border-top:1px solid #f1f5f9}
 .gg-name{font-size:.86rem;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gg-pub{font-size:.66rem;color:var(--text-dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

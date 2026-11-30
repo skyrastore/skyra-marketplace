@@ -1,11 +1,13 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { supabase, fmtIDR, type Game, type Promo } from "@/lib/supabase";
 import { useI18n } from "@/components/i18n-provider";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PaginatedGrid } from "@/components/paginated-grid";
+import { VariantPicker } from "@/components/variant-picker";
+import { groupGames, type GameGroup } from "@/lib/gameGroups";
 import {
   Gamepad2, Smartphone, Ticket, Zap, Swords, Sparkles, Star, Flame, Target,
   Wallet, ShieldCheck, Clock, ArrowUpRight, Search as SearchIcon,
@@ -82,52 +84,80 @@ const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon }[] = [
 ];
 
 // Helper: card component (handles external_url redirect)
-function GameCard({ g }: { g: Game }) {
+// Accepts either a bare Game (callers that still pass variants directly) or a
+// GameGroup so a multi-variant group opens the picker modal instead of
+// routing straight through to one variant's page.
+function GameCard({ g, onPickVariant }: { g: Game | GameGroup; onPickVariant?: (group: GameGroup) => void }) {
   const { t } = useI18n();
+  const isGroup = (g as GameGroup).variants !== undefined;
+  const group: GameGroup = isGroup ? (g as GameGroup) : { display: g as Game, variants: [g as Game], groupSlug: (g as Game).group_slug };
+  const display = group.display;
+  const multi = group.variants.length > 1;
+
   const content = (
     <>
       <div
-        className={g.image_url ? "gg-ic" : "gg-ic gg-ic-fallback"}
-        style={g.image_url ? { backgroundImage: `url(${g.image_url})` } : {}}
+        className={display.image_url ? "gg-ic" : "gg-ic gg-ic-fallback"}
+        style={display.image_url ? { backgroundImage: `url(${display.image_url})` } : {}}
       >
-        {!g.image_url && <span>{g.icon_emoji}</span>}
-        {g.is_featured && <span className="gg-badge hot">HOT</span>}
+        {!display.image_url && <span>{display.icon_emoji}</span>}
+        {display.is_featured && <span className="gg-badge hot">HOT</span>}
+        {multi && <span className="gg-badge variants">{group.variants.length} METHODS</span>}
       </div>
       <div className="gg-info">
-        <div className="gg-name">{g.name}</div>
-        <div className="gg-pub">{g.publisher || "—"}</div>
+        <div className="gg-name">{display.name}</div>
+        <div className="gg-pub">{display.publisher || "—"}</div>
       </div>
     </>
   );
-  if (g.external_url) {
+  if (multi && onPickVariant) {
     return (
-      <a href={g.external_url} target="_blank" rel="noopener noreferrer" className="gg-card">
+      <button type="button" onClick={() => onPickVariant(group)} className="gg-card" style={{ textAlign: "left", border: 0, cursor: "pointer", font: "inherit" }}>
+        {content}
+      </button>
+    );
+  }
+  if (display.external_url) {
+    return (
+      <a href={display.external_url} target="_blank" rel="noopener noreferrer" className="gg-card">
         {content}
       </a>
     );
   }
   return (
-    <Link href={`/game/${g.slug}`} className="gg-card">
+    <Link href={`/game/${display.slug}`} className="gg-card">
       {content}
     </Link>
   );
 }
 
-// Helper: portrait special/joki card
-function SpecialCard({ g, badge }: { g: Game; badge?: "SPECIAL" | "JOKI" }) {
+// Helper: portrait special/joki card. Accepts a Game or GameGroup. When a
+// multi-variant group is passed and onPickVariant is provided, the card
+// opens the picker modal instead of deep-linking to a single variant.
+function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?: "SPECIAL" | "JOKI"; onPickVariant?: (group: GameGroup) => void }) {
   const { t } = useI18n();
-  // Derive method variant from slug suffix so split-method games
-  // (roblox-login vs roblox-username, sky-via-id vs sky-via-login vs sky-via-gift)
-  // are visually distinguishable even when sharing cover art.
-  const m = g.slug.match(/-via-(\w+)$|-(login|username)$/i);
+  const isGroup = (g as GameGroup).variants !== undefined;
+  const group: GameGroup = isGroup ? (g as GameGroup) : { display: g as Game, variants: [g as Game], groupSlug: (g as Game).group_slug };
+  const display = group.display;
+  const multi = group.variants.length > 1;
+
+  // Single-variant deep-link: preserve the old method badge (Via Login / Gift
+  // etc). For grouped cards we show a "N METHODS" count instead — the picker
+  // modal makes the detail obvious.
+  const m = !multi ? display.slug.match(/-via-(\w+)$|-(login|username)$/i) : null;
   const rawVariant = (m?.[1] || m?.[2] || "").toLowerCase();
   const variant = rawVariant ? rawVariant.charAt(0).toUpperCase() + rawVariant.slice(1) : "";
 
   const content = (
     <>
-      {g.external_url && <span className="sp-ext-badge">EXTERNAL</span>}
-      {badge === "SPECIAL" && !variant && <span className="sp-hot-badge">FLASHSALE</span>}
+      {display.external_url && <span className="sp-ext-badge">EXTERNAL</span>}
+      {badge === "SPECIAL" && !variant && !multi && <span className="sp-hot-badge">FLASHSALE</span>}
       {badge === "JOKI" && <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#a855f7,#ec4899)" }}>JOKI</span>}
+      {multi && (
+        <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
+          {group.variants.length} METHODS
+        </span>
+      )}
       {variant && (
         <span
           className="sp-hot-badge"
@@ -148,31 +178,39 @@ function SpecialCard({ g, badge }: { g: Game; badge?: "SPECIAL" | "JOKI" }) {
         </span>
       )}
       <img
-        src={g.image_url || "https://via.placeholder.com/300x400/1a52b8/ffffff?text=" + encodeURIComponent(g.name)}
-        alt={g.name}
+        src={display.image_url || "https://via.placeholder.com/300x400/1a52b8/ffffff?text=" + encodeURIComponent(display.name)}
+        alt={display.name}
         className="sp-img"
         loading="lazy"
       />
       <div className="sp-info">
         <div>
-          <div className="sp-name">{g.name}</div>
-          {g.instructions && <div className="sp-desc">{g.instructions}</div>}
+          <div className="sp-name">{display.name}</div>
+          {display.instructions && !multi && <div className="sp-desc">{display.instructions}</div>}
+          {multi && <div className="sp-desc">Choose from {group.variants.length} top-up methods.</div>}
         </div>
         <div className="sp-btn">
-          {g.external_url ? t("card.order_now") : t("card.topup_now")}
+          {multi ? "CHOOSE METHOD" : display.external_url ? t("card.order_now") : t("card.topup_now")}
         </div>
       </div>
     </>
   );
-  if (g.external_url) {
+  if (multi && onPickVariant) {
     return (
-      <a href={g.external_url} target="_blank" rel="noopener noreferrer" className="sp-card">
+      <button type="button" onClick={() => onPickVariant(group)} className="sp-card" style={{ textAlign: "left", border: 0, cursor: "pointer", font: "inherit", width: "100%", padding: 0 }}>
+        {content}
+      </button>
+    );
+  }
+  if (display.external_url) {
+    return (
+      <a href={display.external_url} target="_blank" rel="noopener noreferrer" className="sp-card">
         {content}
       </a>
     );
   }
   return (
-    <Link href={`/game/${g.slug}`} className="sp-card">
+    <Link href={`/game/${display.slug}`} className="sp-card">
       {content}
     </Link>
   );
@@ -265,14 +303,23 @@ export default function Home() {
   const slideCount = promos.length || 1; // 1 fallback for default slide
   const changeSlide = (dir: number) => setSlide((s) => (s + dir + slideCount) % slideCount);
 
+  // Pre-compute variant groupings once per games[] change — every catalog
+  // section below iterates over groups, not raw games.
+  const groupedGames = useMemo(() => groupGames(games), [games]);
+  const [pickerGroup, setPickerGroup] = useState<GameGroup | null>(null);
+
+  // Search/category filter runs on the grouped list. A hit on ANY variant's
+  // name/publisher/slug surfaces the group card; the modal then lets the user
+  // drill into the specific method they wanted.
   const q = search.trim().toLowerCase();
-  const filteredGames = games.filter((g) => {
-    if (cat !== "all" && g.category !== cat) return false;
+  const filteredGroups = groupedGames.filter((group) => {
+    if (cat !== "all" && group.display.category !== cat) return false;
     if (!q) return true;
-    return (
-      g.name.toLowerCase().includes(q) ||
-      (g.publisher || "").toLowerCase().includes(q) ||
-      g.slug.toLowerCase().includes(q)
+    return group.variants.some(
+      (g) =>
+        g.name.toLowerCase().includes(q) ||
+        (g.publisher || "").toLowerCase().includes(q) ||
+        g.slug.toLowerCase().includes(q)
     );
   });
 
@@ -320,29 +367,44 @@ export default function Home() {
               ×
             </button>
           )}
-          {search && searchFocus && filteredGames.length > 0 && (
+          {search && searchFocus && filteredGroups.length > 0 && (
             <div className="search-dropdown" onMouseDown={(e) => e.preventDefault()}>
-              {filteredGames.slice(0, 8).map((g) => {
+              {filteredGroups.slice(0, 8).map((gr) => {
+                const d = gr.display;
+                const multi = gr.variants.length > 1;
                 const inner = (
                   <>
                     <div
                       className="sd-thumb"
-                      style={g.image_url ? { backgroundImage: `url(${g.image_url})` } : {}}
+                      style={d.image_url ? { backgroundImage: `url(${d.image_url})` } : {}}
                     >
-                      {!g.image_url && <span style={{ fontSize: "1.5rem" }}>{g.icon_emoji}</span>}
+                      {!d.image_url && <span style={{ fontSize: "1.5rem" }}>{d.icon_emoji}</span>}
                     </div>
                     <div className="sd-info">
-                      <div className="sd-name">{g.name}</div>
+                      <div className="sd-name">{d.name}</div>
                       <div className="sd-tag">
-                        {g.external_url ? t("card.external") : t("card.instant")}
+                        {multi ? `${gr.variants.length} methods` : d.external_url ? t("card.external") : t("card.instant")}
                       </div>
                     </div>
                   </>
                 );
-                return g.external_url ? (
+                if (multi) {
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      className="sd-row"
+                      style={{ background: "transparent", border: 0, textAlign: "left", width: "100%", font: "inherit", cursor: "pointer" }}
+                      onClick={() => { setSearch(""); setPickerGroup(gr); }}
+                    >
+                      {inner}
+                    </button>
+                  );
+                }
+                return d.external_url ? (
                   <a
-                    key={g.id}
-                    href={g.external_url}
+                    key={d.id}
+                    href={d.external_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="sd-row"
@@ -352,8 +414,8 @@ export default function Home() {
                   </a>
                 ) : (
                   <Link
-                    key={g.id}
-                    href={`/game/${g.slug}`}
+                    key={d.id}
+                    href={`/game/${d.slug}`}
                     className="sd-row"
                     onClick={() => setSearch("")}
                   >
@@ -361,14 +423,14 @@ export default function Home() {
                   </Link>
                 );
               })}
-              {filteredGames.length > 8 && (
-                <div className="sd-more">+{filteredGames.length - 8} {t("search.more")} ↓</div>
+              {filteredGroups.length > 8 && (
+                <div className="sd-more">+{filteredGroups.length - 8} {t("search.more")} ↓</div>
               )}
             </div>
           )}
-          {search && searchFocus && filteredGames.length === 0 && (
+          {search && searchFocus && filteredGroups.length === 0 && (
             <div className="search-dropdown" onMouseDown={(e) => e.preventDefault()}>
-              <div className="sd-empty">📭 Ga ada hasil untuk &quot;{search}&quot;</div>
+              <div className="sd-empty">📭 No results for &quot;{search}&quot;</div>
             </div>
           )}
         </div>
@@ -463,19 +525,19 @@ export default function Home() {
         <div className="section">
           <div className="sec-head">
             <h2>
-              <span className="ic">🔍</span> Hasil pencarian: &quot;{search}&quot;
+              <span className="ic">🔍</span> Search results: &quot;{search}&quot;
             </h2>
-            <div className="meta">{filteredGames.length} {t("sec.game_count")}</div>
+            <div className="meta">{filteredGroups.length} {t("sec.game_count")}</div>
           </div>
-          {filteredGames.length === 0 ? (
+          {filteredGroups.length === 0 ? (
             <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>
-              📭 Ga ada game yang cocok dengan &quot;{search}&quot;. Coba kata lain ya.
+              📭 No games match &quot;{search}&quot;. Try another keyword.
             </div>
           ) : (
             <PaginatedGrid
-              items={filteredGames}
-              keyFn={(g) => g.id}
-              renderItem={(g) => <GameCard g={g} />}
+              items={filteredGroups}
+              keyFn={(gr) => gr.display.id}
+              renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
             />
           )}
         </div>
@@ -483,7 +545,7 @@ export default function Home() {
         <>
           {/* ═══════════ SPECIAL OFFER (always show when 'all' or 'mobile') ═══════════ */}
           {(cat === "all" || cat === "mobile") &&
-            games.filter((g) => g.is_special_offer).length > 0 && (
+            groupedGames.filter((gr) => gr.variants.some((v) => v.is_special_offer)).length > 0 && (
               <div className="section">
                 <div className="sec-head">
                   <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -491,10 +553,10 @@ export default function Home() {
                   </h2>
                 </div>
                 <div className="special-grid">
-                  {games
-                    .filter((g) => g.is_special_offer)
-                    .map((g) => (
-                      <SpecialCard key={g.id} g={g} badge="SPECIAL" />
+                  {groupedGames
+                    .filter((gr) => gr.variants.some((v) => v.is_special_offer))
+                    .map((gr) => (
+                      <SpecialCard key={gr.display.id} g={gr} badge="SPECIAL" onPickVariant={setPickerGroup} />
                     ))}
                 </div>
               </div>
@@ -502,7 +564,7 @@ export default function Home() {
 
           {/* ═══════════ JOKI SECTION (show when 'all' or 'joki') ═══════════ */}
           {(cat === "all" || cat === "joki") &&
-            games.filter((g) => g.category === "joki").length > 0 && (
+            groupedGames.filter((gr) => gr.display.category === "joki").length > 0 && (
               <div className="section">
                 <div className="sec-head">
                   <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -510,10 +572,10 @@ export default function Home() {
                   </h2>
                 </div>
                 <div className="special-grid">
-                  {games
-                    .filter((g) => g.category === "joki")
-                    .map((g) => (
-                      <SpecialCard key={g.id} g={g} badge="JOKI" />
+                  {groupedGames
+                    .filter((gr) => gr.display.category === "joki")
+                    .map((gr) => (
+                      <SpecialCard key={gr.display.id} g={gr} badge="JOKI" onPickVariant={setPickerGroup} />
                     ))}
                 </div>
               </div>
@@ -530,15 +592,15 @@ export default function Home() {
                   </h2>
                 </div>
                 <PaginatedGrid
-                  items={games.filter((g) => g.category === "mobile" && !g.is_special_offer)}
-                  keyFn={(g) => g.id}
-                  renderItem={(g) => <GameCard g={g} />}
+                  items={groupedGames.filter((gr) => gr.display.category === "mobile" && !gr.variants.some((v) => v.is_special_offer))}
+                  keyFn={(gr) => gr.display.id}
+                  renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
                 />
               </div>
 
               {/* Voucher sub-sections (split 4: PC Games / In-Game / Platform / App) */}
               {VOUCHER_GROUPS.map((group) => {
-                const groupGames = games.filter((g) => group.slugs.includes(g.slug));
+                const groupGames = groupedGames.filter((gr) => group.slugs.includes(gr.display.slug));
                 if (!groupGames.length) return null;
                 return (
                   <div key={group.key} className="section">
@@ -549,8 +611,8 @@ export default function Home() {
                     </div>
                     <PaginatedGrid
                       items={groupGames}
-                      keyFn={(g) => g.id}
-                      renderItem={(g) => <GameCard g={g} />}
+                      keyFn={(gr) => gr.display.id}
+                      renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
                     />
                   </div>
                 );
@@ -567,17 +629,17 @@ export default function Home() {
                   })()}
                   {t(CATEGORIES.find((c) => c.key === cat)?.tKey || "cat.all")}
                 </h2>
-                <div className="meta">{filteredGames.length} {t("sec.game_count")}</div>
+                <div className="meta">{filteredGroups.length} {t("sec.game_count")}</div>
               </div>
-              {filteredGames.length === 0 ? (
+              {filteredGroups.length === 0 ? (
                 <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>
-                  📭 Belum ada game di kategori ini.
+                  📭 No games in this category yet.
                 </div>
               ) : (
                 <PaginatedGrid
-                  items={filteredGames}
-                  keyFn={(g) => g.id}
-                  renderItem={(g) => <GameCard g={g} />}
+                  items={filteredGroups}
+                  keyFn={(gr) => gr.display.id}
+                  renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
                 />
               )}
             </div>
@@ -588,6 +650,8 @@ export default function Home() {
       </main>
 
       <SiteFooter />
+
+      <VariantPicker group={pickerGroup} onClose={() => setPickerGroup(null)} />
     </>
   );
 }
