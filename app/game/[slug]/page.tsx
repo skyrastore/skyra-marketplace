@@ -36,7 +36,7 @@ type ClaimedVoucher = {
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
-type InputField = { key: string; label: string; type: string; placeholder?: string; required?: boolean; hint?: string; inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"; options?: string[] };
+type InputField = { key: string; label: string; type: string; placeholder?: string; required?: boolean; hint?: string; inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"; options?: string[]; locked?: boolean };
 
 // ─────────────────────────────────────────────
 // Product category classifier
@@ -259,6 +259,23 @@ export default function GameDetailPage() {
     }
     load();
   }, [params.slug, router]);
+
+  // Auto-populate locked input fields (e.g. Heartopia's Login Method=Google)
+  // so they pass required-field validation without user interaction. User's
+  // manually-typed values always win if somehow present.
+  useEffect(() => {
+    if (!game) return;
+    const fields: InputField[] = (game as unknown as { input_fields?: InputField[] }).input_fields || [];
+    const defaults: Record<string, string> = {};
+    for (const f of fields) {
+      if (f.locked && f.options && f.options.length > 0) {
+        defaults[f.key] = f.options[0];
+      }
+    }
+    if (Object.keys(defaults).length) {
+      setFormData((prev) => ({ ...prev, ...defaults }));
+    }
+  }, [game]);
 
   if (loading) {
     return <div style={{ textAlign: "center", padding: 80, color: "#0f172a", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
@@ -558,6 +575,13 @@ export default function GameDetailPage() {
                         const isShown = showPass[f.key];
                         const effType = isPassword && isShown ? "text" : (f.type || "text");
                         const hasOptions = Array.isArray(f.options) && f.options.length > 0;
+                        // Locked fields (e.g. Heartopia Login Method = Google
+                        // when Google is the only method) render as a non-
+                        // interactive read-only pill so it's obvious the choice
+                        // is already made, not just an empty dropdown with one
+                        // row to click.
+                        const isLocked = !!f.locked && hasOptions;
+                        const lockedValue = isLocked ? (f.options?.[0] ?? "") : "";
                         const sharedStyle = {
                           width: "100%",
                           padding: isPassword ? "12px 44px 12px 14px" : "12px 14px",
@@ -572,7 +596,24 @@ export default function GameDetailPage() {
                         } as const;
                         return (
                           <div style={{ position: "relative" }}>
-                            {hasOptions ? (
+                            {isLocked ? (
+                              <div
+                                style={{
+                                  ...sharedStyle,
+                                  background: "#eef2ff",
+                                  color: "#334155",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "space-between",
+                                  gap: 10,
+                                  cursor: "not-allowed",
+                                }}
+                                aria-label={`${f.label}: ${lockedValue} (locked)`}
+                              >
+                                <span>{lockedValue}</span>
+                                <Lock size={14} color="#64748b" aria-hidden />
+                              </div>
+                            ) : hasOptions ? (
                               <select
                                 value={formData[f.key] || ""}
                                 onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
