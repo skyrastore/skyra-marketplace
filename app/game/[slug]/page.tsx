@@ -732,11 +732,11 @@ export default function GameDetailPage() {
                             style={{
                               padding: "8px 14px",
                               borderRadius: 99,
-                              border: on ? "1.5px solid #f59e0b" : "1px solid #e2e8ff",
+                              border: on ? "1.5px solid #2272dc" : "1px solid #e2e8ff",
                               background: on
-                                ? "linear-gradient(135deg,rgba(245,158,11,.14),rgba(245,158,11,.06))"
+                                ? "linear-gradient(135deg,rgba(34,114,220,.12),rgba(41,112,255,.05))"
                                 : "#fff",
-                              color: on ? "#b45309" : "#334155",
+                              color: on ? "#1a52b8" : "#334155",
                               fontFamily: "inherit",
                               fontSize: ".82rem",
                               fontWeight: 800,
@@ -867,7 +867,7 @@ export default function GameDetailPage() {
                                 style={{
                                   fontSize: ".95rem",
                                   fontWeight: 800,
-                                  color: "#ea580c",
+                                  color: "#1a52b8",
                                   letterSpacing: "-.01em",
                                   display: "flex",
                                   alignItems: "baseline",
@@ -953,7 +953,7 @@ export default function GameDetailPage() {
                     <Plus size={18} />
                   </button>
                   <div style={{ marginLeft: "auto", fontSize: ".9rem", fontWeight: 700, color: "#64748b" }}>
-                    {qty} × {fmtIDR(selectedPrice)} = <span style={{ color: "#ea580c", fontWeight: 800 }}>{fmtIDR(subtotal)}</span>
+                    {qty} × {fmtIDR(selectedPrice)} = <span style={{ color: "#1a52b8", fontWeight: 800 }}>{fmtIDR(subtotal)}</span>
                   </div>
                 </div>
               </div>

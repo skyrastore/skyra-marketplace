@@ -161,7 +161,7 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
     <>
       {display.external_url && <span className="sp-ext-badge">EXTERNAL</span>}
       {badge === "SPECIAL" && !variant && !multi && <span className="sp-hot-badge">FLASHSALE</span>}
-      {badge === "JOKI" && <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#a855f7,#ec4899)" }}>JOKI</span>}
+      {badge === "JOKI" && <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#a855f7,#ec4899)" }}>SERVICE</span>}
       {multi && (
         <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
           {group.variants.length} METHODS
