@@ -23,24 +23,23 @@ export default function LoginPage() {
   return (
     <>
       <SiteNav />
-      <main
-        style={{
-          minHeight: "calc(100dvh - 62px)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "40px 20px",
-          background: "linear-gradient(180deg,#1a52b8 0%,#2970ff 100%)",
-        }}
-      >
+      <main className="login-main">
+        {/* Animated aurora backdrop — two blurred color blobs drift behind
+            the card to match the splash + variant-picker vibe, plus a sparse
+            star-dot overlay for texture against the navy base. */}
+        <div className="login-aurora-a" aria-hidden />
+        <div className="login-aurora-b" aria-hidden />
+        <div className="login-stars" aria-hidden />
         <div
           style={{
+            position: "relative",
+            zIndex: 1,
             width: "100%",
             maxWidth: 420,
             background: "#fff",
             borderRadius: 20,
             padding: "36px 28px",
-            boxShadow: "0 20px 60px rgba(15,23,42,.3)",
+            boxShadow: "0 30px 80px rgba(2, 10, 32, 0.45), 0 0 0 1px rgba(255,255,255,.08)",
           }}
         >
           <Link

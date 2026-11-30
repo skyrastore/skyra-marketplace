@@ -226,6 +226,63 @@ body{
 @keyframes splashFadeOut{
   to{opacity:0;visibility:hidden}
 }
+
+/* ═══════════ LOGIN PAGE BACKDROP ═══════════
+   Shares the aurora + star vibe with the splash screen and variant-picker
+   modal so the three focal moments feel like the same brand surface. */
+.login-main{
+  position:relative;
+  min-height:calc(100dvh - 62px);
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 20px;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(74, 141, 255, 0.35) 0%, rgba(26, 82, 184, 0) 55%),
+    radial-gradient(900px 500px at 90% 110%, rgba(168, 85, 247, 0.30) 0%, rgba(26, 82, 184, 0) 60%),
+    linear-gradient(145deg, #0b1e42 0%, #1452b4 55%, #1a52b8 100%);
+  overflow:hidden;
+  isolation:isolate;
+}
+.login-aurora-a,
+.login-aurora-b{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  pointer-events:none;
+  z-index:0;
+}
+.login-aurora-a{
+  top:-20%;left:-15%;
+  width:520px;height:520px;
+  background:radial-gradient(circle,#2272dc 0%,#7b2cff 45%,transparent 70%);
+  opacity:.5;
+  animation:loginAuroraA 16s ease-in-out infinite;
+}
+.login-aurora-b{
+  bottom:-25%;right:-18%;
+  width:620px;height:620px;
+  background:radial-gradient(circle,#06b6d4 0%,#ec4899 55%,transparent 72%);
+  opacity:.4;
+  animation:loginAuroraB 18s ease-in-out infinite;
+}
+.login-stars{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(255,255,255,.35) 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.28) 1px, transparent 2px),
+    radial-gradient(circle at 10% 80%, rgba(255,255,255,.3) 1px, transparent 2px),
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.26) 1px, transparent 2px),
+    radial-gradient(circle at 55% 85%, rgba(255,255,255,.22) 1px, transparent 2px);
+  background-size:240px 240px, 300px 300px, 280px 280px, 320px 320px, 260px 260px;
+  animation:splashTwinkle 7s ease-in-out infinite;
+}
+@keyframes loginAuroraA{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(60px,30px) scale(1.12)}
+}
+@keyframes loginAuroraB{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-50px,-40px) scale(1.08)}
+}
 @keyframes fadeInUp{
   from{opacity:0;transform:translateY(20px)}
   to{opacity:1;transform:translateY(0)}
