@@ -428,7 +428,6 @@ body{
   align-items:center;justify-content:center;
   backdrop-filter:blur(8px);
   transition:.2s;
-  margin-left:auto;
 }
 .nav-search-icon:hover{background:rgba(255,255,255,.22)}
 .nav-mobile-search{

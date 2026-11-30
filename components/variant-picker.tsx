@@ -25,34 +25,18 @@ export function VariantPicker({
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
-    // Lock the page scroll while the picker is open. Pin the body in place
-    // instead of just setting overflow:hidden so iOS and the browser's
-    // scrollbar-gutter don't keep the outer scrollbar visible, which looked
-    // like the backdrop was still scrollable from inside the modal.
-    const scrollY = window.scrollY;
-    const prevBody = {
-      position: document.body.style.position,
-      top: document.body.style.top,
-      left: document.body.style.left,
-      right: document.body.style.right,
-      width: document.body.style.width,
-    };
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.left = "0";
-    document.body.style.right = "0";
-    document.body.style.width = "100%";
-    document.documentElement.style.overflow = "hidden";
+    // Why no body position:fixed lock: pinning the body ate trackpad wheel
+    // events on desktop (reported by Hera 2026-11-30). The overlay below
+    // uses overflow:auto + overscroll-behavior:contain, which keeps page
+    // scroll from chaining to the body behind the modal without needing to
+    // freeze the body at all. The visible page behind the modal does not
+    // move because trackpad input lands on the overlay first and stays
+    // there.
+    const prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.position = prevBody.position;
-      document.body.style.top = prevBody.top;
-      document.body.style.left = prevBody.left;
-      document.body.style.right = prevBody.right;
-      document.body.style.width = prevBody.width;
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      window.scrollTo(0, scrollY);
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [group, onClose]);
 
@@ -66,18 +50,11 @@ export function VariantPicker({
         position: "fixed",
         inset: 0,
         zIndex: 2000,
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        padding: "4vh 20px",
-        // Scroll on the OVERLAY so wheel/trackpad gestures land here no
-        // matter where the cursor sits inside the backdrop. Previous build
-        // put overflow on the panel, which trapped scroll only when the
-        // cursor sat directly over the scrollable child and left trackpad
-        // users unable to scroll from the padding area around the panel.
         overflowY: "auto",
         overscrollBehavior: "contain",
         WebkitOverflowScrolling: "touch",
+        touchAction: "pan-y",
+        padding: "4vh 20px",
       }}
     >
       {/* Decorative orbs for extra depth — purely cosmetic, pointer-events none */}
@@ -91,8 +68,8 @@ export function VariantPicker({
           position: "relative",
           width: "100%",
           maxWidth: 760,
+          margin: "0 auto",
           padding: "28px 24px 24px",
-          flexShrink: 0,
         }}
       >
         {/* Header: title + close. No icon chip — the cards below already carry

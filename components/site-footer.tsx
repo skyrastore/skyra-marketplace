@@ -2,21 +2,10 @@
 
 import Link from "next/link";
 import { useI18n } from "./i18n-provider";
-import { Shield, Zap, Undo2, Clock, MessageCircle, Mail } from "lucide-react";
-
-function IgSvg() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-    </svg>
-  );
-}
+import { SupportChannels } from "./legal-page";
+import { Shield, Zap, Undo2, Clock } from "lucide-react";
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
-const ADMIN_WA = "6285183346300";
-const SUPPORT_EMAIL = "support@skyra.id";
 
 // Payment method logos — SVG hosted in /public/payment, sourced from
 // Wikimedia Commons (QRIS, OVO, DANA, BCA, Mandiri, BRI, BNI, Visa,
@@ -96,7 +85,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Centered brand + description + contact block */}
+        {/* Centered brand block */}
         <div
           style={{
             maxWidth: 820,
@@ -111,62 +100,52 @@ export function SiteFooter() {
               SKYRA STORE
             </span>
           </div>
-          <p style={{ fontSize: ".84rem", color: "rgba(255,255,255,.72)", lineHeight: 1.7, fontWeight: 500, marginBottom: 20 }}>
+          <p style={{ fontSize: ".84rem", color: "rgba(255,255,255,.72)", lineHeight: 1.7, fontWeight: 500, marginBottom: 0 }}>
             {t("foot.desc")}
           </p>
+        </div>
 
-          <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 22 }}>
-            <SocialIcon
-              href="https://instagram.com/skyra_store2"
-              label="Instagram @skyra_store2"
-              bg="linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4)"
-              shadow="rgba(221,42,123,.4)"
-            >
-              <IgSvg />
-            </SocialIcon>
-            <SocialIcon
-              href={`https://wa.me/${ADMIN_WA}`}
-              label="WhatsApp Admin"
-              bg="linear-gradient(135deg,#25D366,#128C7E)"
-              shadow="rgba(37,211,102,.4)"
-            >
-              <MessageCircle size={20} />
-            </SocialIcon>
-            <SocialIcon
-              href={`mailto:${SUPPORT_EMAIL}`}
-              label={SUPPORT_EMAIL}
-              bg="linear-gradient(135deg,#2970ff,#1a52b8)"
-              shadow="rgba(41,112,255,.4)"
-            >
-              <Mail size={20} />
-            </SocialIcon>
-          </div>
-
-          {/* Compact contact block */}
+        {/* Customer Support — clickable email / IG / WA cards */}
+        <div style={{ maxWidth: 820, margin: "0 auto 36px", padding: "0 16px" }}>
           <div
             style={{
-              display: "inline-flex",
-              flexWrap: "wrap",
-              gap: "8px 20px",
-              justifyContent: "center",
-              padding: "12px 20px",
-              background: "rgba(255,255,255,.05)",
-              border: "1px solid rgba(255,255,255,.1)",
-              borderRadius: 12,
-              fontSize: ".78rem",
-              fontWeight: 600,
-              color: "rgba(255,255,255,.82)",
+              fontSize: ".7rem",
+              fontWeight: 800,
+              color: "rgba(255,255,255,.55)",
+              letterSpacing: ".15em",
+              marginBottom: 10,
+              textAlign: "center",
             }}
           >
-            <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "inherit", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <Mail size={13} /> {SUPPORT_EMAIL}
-            </a>
-            <a href={`https://wa.me/${ADMIN_WA}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <MessageCircle size={13} /> +62 851-8334-6300
-            </a>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, opacity: .7 }}>
-              <Clock size={13} /> Online 24/7
-            </span>
+            CUSTOMER SUPPORT
+          </div>
+          <p
+            style={{
+              fontSize: ".82rem",
+              color: "rgba(255,255,255,.7)",
+              textAlign: "center",
+              marginBottom: 18,
+              fontWeight: 500,
+              lineHeight: 1.6,
+            }}
+          >
+            For suggestions, questions or complaints, reach us through any of the channels below.
+          </p>
+          <SupportChannels />
+          <div
+            style={{
+              marginTop: 14,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+              width: "100%",
+              justifyContent: "center",
+              fontSize: ".74rem",
+              fontWeight: 600,
+              color: "rgba(255,255,255,.55)",
+            }}
+          >
+            <Clock size={12} /> Online 24/7, response under 5 minutes
           </div>
         </div>
 
@@ -218,42 +197,3 @@ function TrustItem({ Icon, title, sub }: { Icon: React.ElementType; title: strin
   );
 }
 
-function SocialIcon({
-  href,
-  label,
-  bg,
-  shadow,
-  children,
-}: {
-  href: string;
-  label: string;
-  bg: string;
-  shadow: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      style={{
-        width: 40,
-        height: 40,
-        borderRadius: 11,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: bg,
-        color: "#fff",
-        textDecoration: "none",
-        boxShadow: `0 4px 14px ${shadow}`,
-        transition: ".2s",
-      }}
-      onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-2px) scale(1.05)")}
-      onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0) scale(1)")}
-    >
-      {children}
-    </a>
-  );
-}

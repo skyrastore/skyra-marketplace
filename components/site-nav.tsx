@@ -79,16 +79,15 @@ export function SiteNav() {
           />
         </form>
 
-        <button
-          className="nav-search-icon"
-          type="button"
-          aria-label={t("search.placeholder")}
-          onClick={() => setMobileSearchOpen((o) => !o)}
-        >
-          <SearchIcon size={18} />
-        </button>
-
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8 }}>
+          <button
+            className="nav-search-icon"
+            type="button"
+            aria-label={t("search.placeholder")}
+            onClick={() => setMobileSearchOpen((o) => !o)}
+          >
+            <SearchIcon size={18} />
+          </button>
           {isAuthed ? (
             <button
               className="nav-cta"
