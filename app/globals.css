@@ -564,15 +564,18 @@ body{
 .slide-art{position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.55;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
 
 .slider-nav{
-  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;
-  border-radius:50%;cursor:pointer;z-index:5;background:rgba(255,255,255,.9);
+  position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;
+  border-radius:50%;cursor:pointer;z-index:5;background:#fff;
   backdrop-filter:blur(8px);border:1px solid var(--border-strong);color:var(--brand-primary-dark);
   display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;transition:.2s;
-  box-shadow:0 4px 12px rgba(15,23,42,.15);
+  box-shadow:0 6px 18px rgba(15,23,42,.25);
 }
-.slider-nav:hover{background:var(--brand-primary);color:#fff;transform:translateY(-50%) scale(1.1);border-color:var(--brand-primary)}
-.slider-nav.prev{left:20px}
-.slider-nav.next{right:20px}
+.slider-nav:hover{background:var(--brand-primary);color:#fff;transform:translateY(-50%) scale(1.08);border-color:var(--brand-primary);box-shadow:0 8px 22px rgba(34,114,220,.4)}
+/* Shift arrows OUTSIDE the slider so they sit in the hero-wrap's 24px
+   gutter instead of overlapping the slide content. Negative offset is
+   contained by hero-wrap's padding, so no horizontal overflow. */
+.slider-nav.prev{left:-14px}
+.slider-nav.next{right:-14px}
 .slider-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:2px}
 /* Transparent hit area ≥24px (a11y) wrapping a visible 4px bar */
 .dot{width:32px;height:24px;cursor:pointer;background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;position:relative}
@@ -584,9 +587,10 @@ body{
   .slide{padding:0 24px}
   .slide-content{max-width:100%}
   .slide-art{display:none}
-  .slider-nav{width:36px;height:36px;font-size:1rem}
-  .slider-nav.prev{left:10px}
-  .slider-nav.next{right:10px}
+  .slider-nav{width:34px;height:34px;font-size:1rem}
+  /* Keep arrows peeking at the edge on mobile too, not inside the slide */
+  .slider-nav.prev{left:-6px}
+  .slider-nav.next{right:-6px}
 }
 
 /* ═══════════ SECTION ═══════════ */

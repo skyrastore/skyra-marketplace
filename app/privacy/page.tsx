@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { LegalPage, SupportChannels } from "@/components/legal-page";
 
 export const metadata = {
@@ -5,7 +6,17 @@ export const metadata = {
   description: "How Skyra Store collects, uses and protects your personal information.",
 };
 
+// Suspense wrapper: SiteNav inside LegalPage reads useSearchParams, which
+// Next 15 refuses to statically prerender without a boundary.
 export default function PrivacyPage() {
+  return (
+    <Suspense fallback={null}>
+      <PrivacyContent />
+    </Suspense>
+  );
+}
+
+function PrivacyContent() {
   return (
     <LegalPage title="Privacy Policy" updated="2026-11-30">
       <h2>Introduction</h2>

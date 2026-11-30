@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { LegalPage, SupportChannels } from "@/components/legal-page";
 
 export const metadata = {
@@ -5,7 +6,17 @@ export const metadata = {
   description: "The terms that govern your account, purchases and use of Skyra Store products.",
 };
 
+// Suspense wrapper: SiteNav inside LegalPage reads useSearchParams, which
+// Next 15 refuses to statically prerender without a boundary.
 export default function UserTermsPage() {
+  return (
+    <Suspense fallback={null}>
+      <UserTermsContent />
+    </Suspense>
+  );
+}
+
+function UserTermsContent() {
   return (
     <LegalPage title="User Terms & Conditions" updated="2026-11-30">
       <p>
