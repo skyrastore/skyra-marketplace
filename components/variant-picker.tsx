@@ -64,33 +64,15 @@ export function VariantPicker({
           padding: "28px 24px 24px",
         }}
       >
-        {/* Header: title + close */}
+        {/* Header: title + close. No icon chip — the cards below already carry
+            the cover art, repeating it in the header reads as an empty slot
+            (users thought it was a broken placeholder). */}
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 22 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 14,
-              backgroundImage: group.display.image_url ? `url(${group.display.image_url})` : undefined,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              background: group.display.image_url ? undefined : "linear-gradient(135deg,#60a5fa,#a78bfa)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#fff",
-              fontSize: 24,
-              flexShrink: 0,
-              boxShadow: "0 10px 24px rgba(0,0,0,.35), 0 0 0 3px rgba(255,255,255,.14)",
-            }}
-          >
-            {!group.display.image_url && group.display.icon_emoji}
-          </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.3rem", color: "#fff", lineHeight: 1.15, textShadow: "0 2px 12px rgba(0,0,0,.35)" }}>
+            <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.45rem", color: "#fff", lineHeight: 1.15, textShadow: "0 2px 12px rgba(0,0,0,.35)" }}>
               {group.display.name}
             </div>
-            <div style={{ fontSize: ".82rem", color: "rgba(255,255,255,.78)", fontWeight: 600, marginTop: 3 }}>
+            <div style={{ fontSize: ".82rem", color: "rgba(255,255,255,.78)", fontWeight: 600, marginTop: 4 }}>
               Choose your top-up method · {group.variants.length} options
             </div>
           </div>
