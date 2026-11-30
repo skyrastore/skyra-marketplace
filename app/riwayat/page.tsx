@@ -146,7 +146,7 @@ export default function RiwayatPage() {
           ) : filtered.length === 0 ? (
             <EmptyState
               text={filter === "all" ? "No orders yet. Make your first purchase!" : "No orders in this category."}
-              cta={filter === "all" ? { label: "Jelajahi Game", href: "/" } : undefined}
+              cta={filter === "all" ? { label: "Explore Games", href: "/" } : undefined}
             />
           ) : (
             <div style={{ display: "grid", gap: 10 }}>

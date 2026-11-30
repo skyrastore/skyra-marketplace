@@ -240,7 +240,7 @@ export default function OrderStatusPage() {
             [t("status.wa_number"), order!.phone],
             ...(order!.voucher_code ? [[t("detail.voucher_label"), order!.voucher_code]] : []),
             ...(order!.payment_channel ? [[t("status.method"), order!.payment_channel.toUpperCase()]] : []),
-            ...(order!.uniplay_order_id ? [["UniPlay Ref", order!.uniplay_order_id]] : []),
+            ...(order!.uniplay_order_id ? [["Reference ID", order!.uniplay_order_id]] : []),
             [t("detail.price"), fmtIDR(order!.subtotal_idr)],
             ...(order!.voucher_discount_idr ? [[t("status.diskon"), `-${fmtIDR(order!.voucher_discount_idr)}`]] : []),
           ].map(([k, v]) => (

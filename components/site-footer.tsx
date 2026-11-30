@@ -59,8 +59,8 @@ export function SiteFooter() {
           }}
           className="trust-grid"
         >
-          <TrustItem Icon={Zap} title="Instant Delivery" sub="UniPlay auto under 5 minutes" />
-          <TrustItem Icon={Shield} title="Secure Payment" sub="DOKU · SSL Encryption" />
+          <TrustItem Icon={Zap} title="Instant Delivery" sub="Auto-processed in under 5 minutes" />
+          <TrustItem Icon={Shield} title="Secure Payment" sub="Bank-grade SSL encryption" />
           <TrustItem Icon={Undo2} title="100% Refund" sub="Failed order = money back" />
           <TrustItem Icon={Clock} title="24/7 Support" sub="Response in under 5 minutes" />
         </div>

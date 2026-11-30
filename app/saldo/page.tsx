@@ -201,7 +201,7 @@ export default function SaldoPage() {
               </div>
               <button
                 onClick={() => setSheetOpen(false)}
-                aria-label="Tutup"
+                aria-label="Close"
                 style={{ background: "#f1f5f9", border: 0, width: 32, height: 32, borderRadius: 8, color: "#475569", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1 }}
               >
                 ×
