@@ -59,10 +59,10 @@ export function SiteFooter() {
           }}
           className="trust-grid"
         >
-          <TrustItem Icon={Zap} title="Instant Delivery" sub="UniPlay auto <5 menit" />
+          <TrustItem Icon={Zap} title="Instant Delivery" sub="UniPlay auto under 5 minutes" />
           <TrustItem Icon={Shield} title="Secure Payment" sub="DOKU · SSL Encryption" />
           <TrustItem Icon={Undo2} title="100% Refund" sub="Failed order = money back" />
-          <TrustItem Icon={Clock} title="24/7 Support" sub="Response < 5 menit" />
+          <TrustItem Icon={Clock} title="24/7 Support" sub="Response in under 5 minutes" />
         </div>
 
         {/* Payment methods strip */}
@@ -143,7 +143,7 @@ export function SiteFooter() {
               }}
             >
               <div style={{ fontSize: ".65rem", fontWeight: 800, letterSpacing: ".12em", color: "rgba(255,255,255,.55)", marginBottom: 6 }}>
-                KONTAK BISNIS
+                BUSINESS CONTACT
               </div>
               <div style={{ fontSize: ".76rem", color: "rgba(255,255,255,.85)", fontWeight: 600, lineHeight: 1.7 }}>
                 <a href={`mailto:${SUPPORT_EMAIL}`} style={{ color: "rgba(255,255,255,.85)", textDecoration: "none", display: "flex", alignItems: "center", gap: 6 }}>
@@ -168,17 +168,17 @@ export function SiteFooter() {
           </div>
           <div className="col">
             <h3>{t("foot.col_help")}</h3>
-            <a href={`https://wa.me/${ADMIN_WA}?text=Halo%20admin%2C%20saya%20mau%20tanya%20cara%20order`}>{t("foot.cara_order")}</a>
+            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I'd like to ask how to order")}`}>{t("foot.cara_order")}</a>
             <Link href="/lacak">{t("foot.lacak")}</Link>
-            <a href={`https://wa.me/${ADMIN_WA}?text=Halo%20admin%2C%20saya%20mau%20tanya%20tentang%20refund`}>{t("foot.refund")}</a>
-            <a href={`https://wa.me/${ADMIN_WA}?text=Halo%20admin%2C%20saya%20mau%20bertanya`}>{t("foot.faq")}</a>
+            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I'd like to ask about refunds")}`}>{t("foot.refund")}</a>
+            <a href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Hi admin, I have a question")}`}>{t("foot.faq")}</a>
           </div>
           <div className="col">
             <h3>{t("foot.col_about")}</h3>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=Tentang%20Skyra%20Store`}>{t("foot.about")}</a>
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("About Skyra Store")}`}>{t("foot.about")}</a>
             <a href="https://instagram.com/skyra_store2" target="_blank" rel="noopener noreferrer">{t("foot.blog")}</a>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=Syarat%20Layanan`}>{t("foot.tos")}</a>
-            <a href={`mailto:${SUPPORT_EMAIL}?subject=Kebijakan%20Privasi`}>{t("foot.privacy")}</a>
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Terms of Service")}`}>{t("foot.tos")}</a>
+            <a href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Privacy Policy")}`}>{t("foot.privacy")}</a>
           </div>
         </div>
         <div className="copy">{t("foot.copy")}</div>
