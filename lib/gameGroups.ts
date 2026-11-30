@@ -12,20 +12,38 @@ const GROUP_DISPLAY_NAMES: Record<string, string> = {
 };
 
 // Short label for the variant badge shown on the picker modal and tiny chip on
-// the grouped card. Derived from each variant's slug/name — cheap and local so
-// the rule stays visible next to the data, not scattered across tables.
-export function variantLabel(g: Game): string {
+// the grouped card. Prefers reading from the display name ("(Via X)" or
+// everything after the group prefix) so editors can tweak labels directly in
+// the games table without touching code. Falls back to slug-suffix parsing.
+export function variantLabel(g: Game, groupDisplayName?: string): string {
+  // Primary: explicit "(Via X)" in the name, e.g. "Heartopia (Via Login 1)".
+  const parenMatch = g.name.match(/\(Via ([^)]+)\)/i);
+  if (parenMatch) return "Via " + parenMatch[1];
+
+  // Secondary: strip the group display name prefix — the leftover is the
+  // variant's distinguishing suffix ("Mobile Legends: Bang Bang ID" → "ID",
+  // "PUBG Mobile - Lite" → "Lite", etc). Regex-escape the group name so
+  // characters like "." and ":" don't blow up the pattern.
+  if (groupDisplayName) {
+    const escaped = groupDisplayName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const stripped = g.name
+      .replace(new RegExp("^" + escaped + "\\s*[-:·]?\\s*", "i"), "")
+      .trim();
+    if (stripped && stripped !== g.name) return stripped;
+  }
+
+  // Fallback: slug suffix mapping (preserved for games that don't fit the
+  // name conventions above).
   const m = g.slug.match(/-via-([a-z]+)$|-([a-z]+)$/i);
   const raw = (m?.[1] || m?.[2] || "").toLowerCase();
-  if (raw === "id") return "Via ID";
+  if (raw === "id") return "ID";
   if (raw === "login") return "Via Login";
   if (raw === "gift") return "Via Gift";
   if (raw === "username") return "Via Username";
-  if (raw === "adstore") return "Via Adstore";
+  if (raw === "adstore") return "Alt";
   if (raw === "global") return "Global";
   if (raw === "max") return "MAX";
   if (raw === "lite") return "Lite";
-  // Fallback: last word of the name (e.g. "Mobile Legends ... Turkey" → "Turkey").
   const words = g.name.split(/\s+/);
   return words[words.length - 1] || "Variant";
 }

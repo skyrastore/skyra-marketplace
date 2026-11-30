@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { X } from "lucide-react";
 import type { GameGroup } from "@/lib/gameGroups";
+import { variantLabel } from "@/lib/gameGroups";
 import type { Game } from "@/lib/supabase";
 
 // Modal shown when the user taps a multi-variant game card on the catalog.
@@ -116,7 +117,7 @@ export function VariantPicker({
               className="var-picker-card-wrap"
               style={{ animationDelay: `${0.06 + i * 0.06}s` }}
             >
-              <VariantCard g={v} onClick={onClose} />
+              <VariantCard g={v} groupDisplayName={group.display.name} onClick={onClose} />
             </div>
           ))}
         </div>
@@ -159,26 +160,26 @@ export function VariantPicker({
 // Portrait card for a single variant inside the picker. Same cover image
 // and Via-badge language as the catalog's SpecialCard, with a hover lift
 // that reads as "tap me" against the dark modal backdrop.
-function VariantCard({ g, onClick }: { g: Game; onClick?: () => void }) {
-  const m = g.slug.match(/-via-([a-z]+)$|-([a-z]+)$/i);
-  const rawVariant = (m?.[1] || m?.[2] || "").toLowerCase();
-  const variantLabelText = rawVariant
-    ? rawVariant === "id"
-      ? "Via ID"
-      : "Via " + rawVariant.charAt(0).toUpperCase() + rawVariant.slice(1)
-    : "";
-  const badgeBg =
-    rawVariant === "login"
-      ? "linear-gradient(135deg,#f97316,#ef4444)"
-      : rawVariant === "username"
-      ? "linear-gradient(135deg,#10b981,#059669)"
-      : rawVariant === "id"
-      ? "linear-gradient(135deg,#3b82f6,#1d4ed8)"
-      : rawVariant === "gift"
-      ? "linear-gradient(135deg,#ec4899,#a855f7)"
-      : rawVariant === "adstore"
-      ? "linear-gradient(135deg,#f59e0b,#d97706)"
-      : "linear-gradient(135deg,#64748b,#475569)";
+function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayName?: string; onClick?: () => void }) {
+  const variantLabelText = variantLabel(g, groupDisplayName);
+  // Pick badge color from the label's keyword — keeps the gradient pool
+  // small and legible even for unusual labels ("Via Login 2", "Thailand").
+  const labelLower = variantLabelText.toLowerCase();
+  const badgeBg = labelLower.includes("login")
+    ? "linear-gradient(135deg,#f97316,#ef4444)"
+    : labelLower.includes("username")
+    ? "linear-gradient(135deg,#10b981,#059669)"
+    : labelLower.includes("gift")
+    ? "linear-gradient(135deg,#ec4899,#a855f7)"
+    : labelLower === "id" || labelLower === "id 2"
+    ? "linear-gradient(135deg,#3b82f6,#1d4ed8)"
+    : labelLower.includes("global")
+    ? "linear-gradient(135deg,#14b8a6,#0f766e)"
+    : labelLower.includes("max")
+    ? "linear-gradient(135deg,#eab308,#ca8a04)"
+    : labelLower.includes("lite")
+    ? "linear-gradient(135deg,#60a5fa,#3b82f6)"
+    : "linear-gradient(135deg,#6366f1,#8b5cf6)";
 
   const content = (
     <>
