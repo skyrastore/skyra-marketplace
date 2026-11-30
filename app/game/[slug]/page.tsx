@@ -293,30 +293,6 @@ export default function GameDetailPage() {
     ? []
     : ((game as unknown as { input_fields?: InputField[] }).input_fields || []);
 
-  // ─── Build WA fallback message ───
-  const buildWAMessage = () => {
-    const g = game!;
-    const dataLines = inputFields
-      .map((f) => `• ${f.label}: ${formData[f.key] || "-"}`)
-      .join("\n");
-    return (
-      `🛒 *ORDER SKYRA STORE*\n` +
-      `━━━━━━━━━━━━━━━━━\n` +
-      `🎮 Game: *${g.name}*\n` +
-      `💎 Paket: *${selected?.name || "-"}*\n` +
-      (isManualProduct && qty > 1 ? `🔢 Qty: ${qty}×\n` : "") +
-      `💵 Subtotal: ${fmtIDR(subtotal)}\n` +
-      (voucherApplied ? `🎟️ Voucher: *${voucherApplied.code}* (-${fmtIDR(discountAmount)})\n` : "") +
-      `💰 *TOTAL: ${fmtIDR(finalPrice)}*\n` +
-      `📱 Kontak: ${contactDisplay}\n` +
-      `━━━━━━━━━━━━━━━━━\n` +
-      `*Data Akun:*\n${dataLines}\n` +
-      (notes ? `━━━━━━━━━━━━━━━━━\n📝 Catatan: ${notes}\n` : "") +
-      `━━━━━━━━━━━━━━━━━\n` +
-      `Mohon konfirmasi total & info pembayaran ya kak 🙏`
-    );
-  };
-
   // ─── Validate order inputs ───
   const validateInputs = (): string | null => {
     if (!selected) return t("validate.pick_pack");
@@ -327,10 +303,25 @@ export default function GameDetailPage() {
     return null;
   };
 
+  // Inline validation: nothing shown until the first Pay attempt. Per-field
+  // errors clear automatically as the user fills things in.
+  const [showErrors, setShowErrors] = useState(false);
+  const fieldError = (f: InputField): string | null => {
+    if (!showErrors) return null;
+    return f.required && !formData[f.key]?.trim() ? "Required" : null;
+  };
+  const packageError = showErrors && !selected ? "Please select a package" : null;
+  const contactError = showErrors && !contactValid ? "WhatsApp number required (min 9 digits)" : null;
+
   // ─── Primary checkout: DOKU Checkout OR Wallet ───
   const handlePayNow = async () => {
     const err = validateInputs();
-    if (err) { toast.warning(err); return; }
+    if (err) {
+      setShowErrors(true);
+      toast.warning("Please fill in the required fields");
+      return;
+    }
+    setShowErrors(false);
     if (paying) return;
 
     // Wallet-specific guards (only if user chose wallet)
@@ -396,14 +387,6 @@ export default function GameDetailPage() {
     } finally {
       setPaying(false);
     }
-  };
-
-  // ─── Fallback: WhatsApp manual ───
-  const handleWhatsApp = () => {
-    const err = validateInputs();
-    if (err) { toast.warning(err); return; }
-    const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(buildWAMessage())}`;
-    window.open(url, "_blank");
   };
 
   return (
@@ -558,17 +541,14 @@ export default function GameDetailPage() {
                   1. {t("detail.step_input")}
                 </h3>
                 <div style={{ display: "grid", gap: 12 }}>
-                  {inputFields.map((f) => (
+                  {inputFields.map((f) => {
+                    const err = fieldError(f);
+                    return (
                     <div key={f.key}>
                       <label
                         style={{ display: "block", fontSize: ".78rem", fontWeight: 700, marginBottom: 6, color: "#334155" }}
                       >
                         {f.label}
-                        {f.required && (
-                          <span style={{ color: "#dc2626", marginLeft: 6, fontSize: ".68rem", fontWeight: 800 }}>
-                            * wajib
-                          </span>
-                        )}
                       </label>
                       {(() => {
                         const isPassword = f.type === "password";
@@ -586,8 +566,8 @@ export default function GameDetailPage() {
                           width: "100%",
                           padding: isPassword ? "12px 44px 12px 14px" : "12px 14px",
                           borderRadius: 10,
-                          background: "#f8fafc",
-                          border: "1px solid #e2e8ff",
+                          background: err ? "#fff1f2" : "#f8fafc",
+                          border: err ? "1.5px solid #ef4444" : "1px solid #e2e8ff",
                           color: "#0f172a",
                           fontFamily: "inherit",
                           fontSize: ".88rem",
@@ -677,8 +657,14 @@ export default function GameDetailPage() {
                           <span>{f.hint}</span>
                         </div>
                       )}
+                      {err && (
+                        <div style={{ marginTop: 6, fontSize: ".72rem", color: "#dc2626", fontWeight: 700 }}>
+                          {err}
+                        </div>
+                      )}
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -706,7 +692,7 @@ export default function GameDetailPage() {
                   style={{
                     padding: 22,
                     background: "#ffffff",
-                    border: "1px solid #e2e8ff",
+                    border: packageError ? "1.5px solid #ef4444" : "1px solid #e2e8ff",
                     borderRadius: 16,
                     marginBottom: 20,
                     color: "#0f172a",
@@ -715,8 +701,12 @@ export default function GameDetailPage() {
                 >
                   <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}>
                     {inputFields.length > 0 ? "2." : "1."} {t("detail.step_pack")}
-                    <span style={{ color: "#dc2626", fontSize: ".68rem", fontWeight: 800 }}>*wajib</span>
                   </h3>
+                  {packageError && (
+                    <div style={{ marginBottom: 10, fontSize: ".78rem", color: "#dc2626", fontWeight: 700 }}>
+                      {packageError}
+                    </div>
+                  )}
 
                   {/* Category filter pills — only show if 2+ categories */}
                   {catList.length > 1 && (
@@ -1158,11 +1148,11 @@ export default function GameDetailPage() {
             </div>
           </div>
 
-          {/* Summary: appear ONLY after ALL required inputs are valid
-              (selected pack + contact + every required input_field). Prevents
-              premature display with half-filled form + a misleading VIP line. */}
-          {selected && contactValid && inputFields.every((f) => !f.required || formData[f.key]?.trim()) && (
-            <div
+          {/* Summary + pay button: always visible. Empty slots show "—" when
+              the user hasn't picked a package. Inline validation fires on
+              Pay click if required fields are blank, instead of hiding the
+              summary altogether. */}
+          <div
               style={{
                 padding: 22,
                 background: "#ffffff",
@@ -1233,7 +1223,7 @@ export default function GameDetailPage() {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#1a52b8", fontWeight: 800, fontSize: ".8rem" }}>
-                      <CreditCard size={14} /> Pembayaran Otomatis
+                      <CreditCard size={14} /> Automatic Payment
                     </div>
                     <div style={{ fontSize: ".68rem", color: "#64748b", marginTop: 2, fontWeight: 600 }}>QRIS · Bank · E-Wallet · CC</div>
                   </button>
@@ -1253,19 +1243,21 @@ export default function GameDetailPage() {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#059669", fontWeight: 800, fontSize: ".8rem" }}>
-                      <Wallet size={14} /> Saldo Skyra
+                      <Wallet size={14} /> Skyra Balance
                     </div>
                     <div style={{ fontSize: ".68rem", color: walletBalance < finalPrice ? "#ef4444" : "#64748b", marginTop: 2, fontWeight: 600 }}>
-                      {fmtIDR(walletBalance)} {walletBalance < finalPrice && "· kurang"}
+                      {fmtIDR(walletBalance)} {walletBalance < finalPrice && "· insufficient"}
                     </div>
                   </button>
                 </div>
               )}
 
-              {/* Primary: pay button (DOKU Checkout or Wallet) */}
+              {/* Primary: pay button (DOKU Checkout or Wallet). Always
+                  clickable; validateInputs + inline errors handle the
+                  "nothing selected yet" case on click. */}
               <button
                 onClick={handlePayNow}
-                disabled={paying || !selected}
+                disabled={paying}
                 style={{
                   marginTop: 16,
                   width: "100%",
@@ -1291,30 +1283,6 @@ export default function GameDetailPage() {
                 </span>
               </button>
 
-              {/* Secondary: WA fallback */}
-              <button
-                onClick={handleWhatsApp}
-                style={{
-                  marginTop: 10,
-                  width: "100%",
-                  padding: 11,
-                  border: "1.5px solid rgba(37,211,102,.5)",
-                  borderRadius: 12,
-                  background: "rgba(37,211,102,.1)",
-                  color: "#86efac",
-                  fontFamily: "'Fredoka'",
-                  fontSize: ".88rem",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  transition: ".2s",
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                  <MessageCircle size={16} />
-                  {t("detail.wa_fallback")}
-                </span>
-              </button>
-
               <div
                 style={{
                   marginTop: 12,
@@ -1331,7 +1299,6 @@ export default function GameDetailPage() {
                 <Lightbulb size={12} style={{ display: "inline", verticalAlign: "-1px", marginRight: 4 }} /> {t("detail.pay_tip")}
               </div>
             </div>
-          )}
         </div>
       </div>
 
@@ -1343,28 +1310,26 @@ export default function GameDetailPage() {
           via CSS media query; desktop keeps the inline summary panel. Same
           predicate as the full summary so it never appears before the form
           is complete. */}
-      {selected && contactValid && inputFields.every((f) => !f.required || formData[f.key]?.trim()) && (
-        <div className="sticky-pay-bar">
-          <div className="sticky-pay-info">
-            {isVipEligibleGame && (
-              <span className="sticky-pay-vip">
-                <Star size={10} fill="#78350f" /> VIP · Hemat {fmtIDR(vipSaving)}
-              </span>
-            )}
-            <div className="sticky-pay-pack">{selected.name}</div>
-            <div className="sticky-pay-total">{fmtIDR(finalPrice)}</div>
-          </div>
-          <button
-            onClick={handlePayNow}
-            disabled={paying || !selected}
-            className="sticky-pay-btn"
-            aria-label="Bayar sekarang"
-          >
-            {paying ? <Clock size={16} /> : <CreditCard size={16} />}
-            <span>Bayar</span>
-          </button>
+      <div className="sticky-pay-bar">
+        <div className="sticky-pay-info">
+          {isVipEligibleGame && selected && (
+            <span className="sticky-pay-vip">
+              <Star size={10} fill="#78350f" /> VIP · Save {fmtIDR(vipSaving)}
+            </span>
+          )}
+          <div className="sticky-pay-pack">{selected?.name ?? "No package selected"}</div>
+          <div className="sticky-pay-total">{selected ? fmtIDR(finalPrice) : "—"}</div>
         </div>
-      )}
+        <button
+          onClick={handlePayNow}
+          disabled={paying}
+          className="sticky-pay-btn"
+          aria-label="Pay now"
+        >
+          {paying ? <Clock size={16} /> : <CreditCard size={16} />}
+          <span>Pay</span>
+        </button>
+      </div>
 
       <style jsx global>{`
         .sticky-pay-bar {

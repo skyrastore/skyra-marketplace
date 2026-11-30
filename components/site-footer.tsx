@@ -68,7 +68,7 @@ export function SiteFooter() {
         {/* Payment methods strip */}
         <div style={{ maxWidth: 1280, margin: "0 auto 32px" }}>
           <div style={{ fontSize: ".7rem", fontWeight: 800, color: "rgba(255,255,255,.55)", letterSpacing: ".15em", marginBottom: 10, textAlign: "center" }}>
-            METODE PEMBAYARAN
+            PAYMENT METHODS
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", alignItems: "center" }}>
             {PAYMENT_METHODS.map((pm) => (
