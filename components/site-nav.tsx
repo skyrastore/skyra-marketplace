@@ -7,7 +7,7 @@ import { Menu, X, LogOut, User as UserIcon, Search as SearchIcon } from "lucide-
 import { useI18n } from "./i18n-provider";
 import { useAuth } from "./auth-provider";
 import { supabase, type Game } from "@/lib/supabase";
-import { groupGames, type GameGroup } from "@/lib/gameGroups";
+import { groupGames, expandSearchResults, type GameGroup } from "@/lib/gameGroups";
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
@@ -58,20 +58,10 @@ export function SiteNav() {
   // 8 MLBB regions flooding the dropdown).
   const groups: GameGroup[] = useMemo(() => (games ? groupGames(games) : []), [games]);
 
-  const filtered: GameGroup[] = useMemo(() => {
-    const q = navSearch.trim().toLowerCase();
-    if (!q) return [];
-    return groups
-      .filter((g) => {
-        const d = g.display;
-        return (
-          d.name.toLowerCase().includes(q) ||
-          (d.publisher || "").toLowerCase().includes(q) ||
-          d.slug.toLowerCase().includes(q)
-        );
-      })
-      .slice(0, 8);
-  }, [navSearch, groups]);
+  const filtered: GameGroup[] = useMemo(
+    () => expandSearchResults(groups, navSearch).slice(0, 8),
+    [navSearch, groups],
+  );
 
   // Submit nav search: write ?q= to the home URL so the home page's grid
   // filters by the same query. On non-home routes, navigate to home.

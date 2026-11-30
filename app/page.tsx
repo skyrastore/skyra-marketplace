@@ -8,7 +8,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PaginatedGrid } from "@/components/paginated-grid";
 import { VariantPicker } from "@/components/variant-picker";
-import { groupGames, type GameGroup } from "@/lib/gameGroups";
+import { groupGames, expandSearchResults, type GameGroup } from "@/lib/gameGroups";
 import {
   Gamepad2, Smartphone, Ticket, Zap, Swords, Sparkles, Star, Flame, Target,
   Wallet, ShieldCheck, Clock, ArrowUpRight, Search as SearchIcon,
@@ -341,30 +341,28 @@ function Home() {
   const groupedGames = useMemo(() => groupGames(games), [games]);
   const [pickerGroup, setPickerGroup] = useState<GameGroup | null>(null);
 
-  // Search/category filter runs on the grouped list. A hit on ANY variant's
-  // name/publisher/slug surfaces the group card; the modal then lets the user
-  // drill into the specific method they wanted.
+  // Category filter runs on the grouped list (keeps groups intact for drill-
+  // down via the picker modal).
   const q = search.trim().toLowerCase();
   const catMeta = CATEGORIES.find((c) => c.key === cat);
-  const filteredGroups = groupedGames.filter((group) => {
+  const categoryFiltered = groupedGames.filter((group) => {
     if (cat !== "all" && catMeta) {
       if (catMeta.slugs) {
         // Slug-based pill (voucher sub-groups): group passes if ANY variant
-        // slug is in the bucket. Variant grouping is so flat here (single
-        // standalone games) that this is effectively a direct slug check.
+        // slug is in the bucket.
         if (!group.variants.some((v) => catMeta.slugs!.includes(v.slug))) return false;
       } else if (catMeta.category) {
         if (group.display.category !== catMeta.category) return false;
       }
     }
-    if (!q) return true;
-    return group.variants.some(
-      (g) =>
-        g.name.toLowerCase().includes(q) ||
-        (g.publisher || "").toLowerCase().includes(q) ||
-        g.slug.toLowerCase().includes(q)
-    );
+    return true;
   });
+  // Search uses expandSearchResults so variant-specific queries (e.g. "roblox
+  // username") split the group and surface the exact variant row, instead of
+  // forcing the user through the picker when the intent is already specific.
+  const filteredGroups = q
+    ? expandSearchResults(categoryFiltered, q)
+    : categoryFiltered;
 
   return (
     <>

@@ -95,3 +95,52 @@ export function groupGames(games: Game[]): GameGroup[] {
       a.display.name.localeCompare(b.display.name)
   );
 }
+
+// Split multi-variant groups when the query hits a variant-specific keyword.
+// Rule:
+//   - If the query matches the GROUP's display (name/publisher/slug/label),
+//     return the full group — picker modal still lets the user drill in.
+//   - If the query only matches an individual variant (e.g. "roblox username"
+//     hits the Username variant but not the Roblox display), return each
+//     matching variant as its own 1-variant pseudo-group so it surfaces as a
+//     direct deep-link row, no "N methods" picker in the way.
+// Query is tokenised on whitespace; every token must appear somewhere in the
+// candidate's text (AND match, any order).
+export function expandSearchResults(groups: GameGroup[], query: string): GameGroup[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const matches = (text: string | null | undefined): boolean => {
+    if (!text) return false;
+    const low = text.toLowerCase();
+    return tokens.every((t) => low.includes(t));
+  };
+  const variantSearchText = (v: Game, display: Game): string => {
+    // Build a haystack per variant that includes: variant name, publisher,
+    // slug, and its computed label (so "username", "login", "global", "id"
+    // all find their targets even when the DB name is just the game title).
+    return [
+      v.name,
+      v.publisher || "",
+      v.slug,
+      variantLabel(v, display.name),
+    ].join(" ");
+  };
+
+  const result: GameGroup[] = [];
+  for (const g of groups) {
+    const d = g.display;
+    const displayHit =
+      matches(d.name) || matches(d.publisher || "") || matches(d.slug);
+    if (displayHit) {
+      result.push(g);
+      continue;
+    }
+    for (const v of g.variants) {
+      if (matches(variantSearchText(v, d))) {
+        result.push({ display: v, variants: [v], groupSlug: v.group_slug });
+      }
+    }
+  }
+  return result;
+}
