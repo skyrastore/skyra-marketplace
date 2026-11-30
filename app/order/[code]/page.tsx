@@ -282,11 +282,11 @@ export default function OrderStatusPage() {
             }}
           >
             <div style={{ fontSize: ".72rem", fontWeight: 800, color: "#78350f", letterSpacing: ".08em", marginBottom: 6 }}>
-              ⚡ TOKEN PLN KAMU
+              ⚡ YOUR PLN TOKEN
             </div>
             {typeof (order!.custom_data as { pln_customer_name?: string }).pln_customer_name === "string" && (
               <div style={{ fontSize: ".82rem", color: "#78350f", fontWeight: 600, marginBottom: 10 }}>
-                a/n {(order!.custom_data as { pln_customer_name: string }).pln_customer_name}
+                For: {(order!.custom_data as { pln_customer_name: string }).pln_customer_name}
               </div>
             )}
             <div
@@ -311,7 +311,7 @@ export default function OrderStatusPage() {
               onClick={() => {
                 const token = (order!.custom_data as { pln_token: string }).pln_token;
                 navigator.clipboard.writeText(token).then(
-                  () => toast.success("Token PLN disalin ke clipboard"),
+                  () => toast.success("PLN token copied to clipboard"),
                   () => toast.error("Copy failed — please select manually"),
                 );
               }}
@@ -329,10 +329,10 @@ export default function OrderStatusPage() {
                 cursor: "pointer",
               }}
             >
-              📋 Salin Token
+              📋 Copy Token
             </button>
             <div style={{ fontSize: ".72rem", color: "#92400e", marginTop: 10, fontWeight: 600, lineHeight: 1.4 }}>
-              💡 Masukkan token di meter prabayar kamu. Simpan juga token ini sebagai bukti — kami tidak bisa generate ulang.
+              💡 Enter the token on your prepaid meter. Save this token as proof too, we can&apos;t regenerate it.
             </div>
           </div>
         )}
@@ -343,7 +343,7 @@ export default function OrderStatusPage() {
             {existingReview ? (
               <>
                 <div style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 700, marginBottom: 8, letterSpacing: ".04em" }}>
-                  REVIEW KAMU
+                  YOUR REVIEW
                 </div>
                 <ReviewCard review={existingReview} />
               </>
@@ -377,7 +377,7 @@ export default function OrderStatusPage() {
 
           {order!.status === "failed" && (
             <a
-              href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Halo admin, order saya ${order!.order_code} gagal. Mohon bantuannya 🙏`)}`}
+              href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Hi admin, my order ${order!.order_code} failed. I need help 🙏`)}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{

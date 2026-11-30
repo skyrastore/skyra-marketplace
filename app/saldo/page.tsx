@@ -86,10 +86,10 @@ export default function SaldoPage() {
             <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg,#10b981,#059669)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(16,185,129,.3)" }}>
               <Wallet size={22} />
             </div>
-            <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.6rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Saldo Skyra</h1>
+            <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.6rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Skyra Wallet</h1>
           </div>
           <p style={{ fontSize: ".88rem", color: "#64748b", marginBottom: 22, fontWeight: 500 }}>
-            Topup saldo sekali, checkout lebih cepat tanpa bayar ulang.
+            Top up once, then skip the payment step on every checkout.
           </p>
 
           {/* Balance card */}
@@ -107,7 +107,7 @@ export default function SaldoPage() {
           >
             <div style={{ position: "absolute", top: -40, right: -40, width: 180, height: 180, borderRadius: "50%", background: "rgba(255,255,255,.08)" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16, position: "relative" }}>
-              <div style={{ fontSize: ".78rem", opacity: .85, fontWeight: 600, letterSpacing: ".5px" }}>SALDO TERSEDIA</div>
+              <div style={{ fontSize: ".78rem", opacity: .85, fontWeight: 600, letterSpacing: ".5px" }}>AVAILABLE BALANCE</div>
               <button
                 onClick={fetchWallet}
                 aria-label="Refresh"
@@ -137,18 +137,18 @@ export default function SaldoPage() {
                 position: "relative",
               }}
             >
-              <Plus size={16} /> Topup Saldo
+              <Plus size={16} /> Top Up Balance
             </button>
           </div>
 
           {/* History */}
           <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
             <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Transaction History</h2>
-            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 600 }}>({history.length} transaksi)</span>
+            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 600 }}>({history.length} transactions)</span>
           </div>
 
           {loading ? (
-            <EmptyState text="Memuat riwayat..." />
+            <EmptyState text="Loading history..." />
           ) : history.length === 0 ? (
             <EmptyState text="No transactions yet. Make your first top-up!" />
           ) : (
@@ -196,7 +196,7 @@ export default function SaldoPage() {
               <div>
                 <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose Top-Up Amount</h3>
                 <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
-                  QRIS / E-Wallet / Bank · saldo masuk auto
+                  QRIS / E-Wallet / Bank. Balance credits automatically.
                 </p>
               </div>
               <button
@@ -235,7 +235,7 @@ export default function SaldoPage() {
             {/* Custom amount */}
             <div style={{ marginTop: 16, padding: 14, background: "#f8fafc", borderRadius: 12, border: "1.5px dashed #cbd5e1" }}>
               <label style={{ fontSize: ".78rem", color: "#475569", fontWeight: 700, display: "block", marginBottom: 6 }}>
-                Atau nominal custom (Rp {CUSTOM_MIN.toLocaleString("id-ID")} - Rp {CUSTOM_MAX.toLocaleString("id-ID")})
+                Or custom amount (Rp {CUSTOM_MIN.toLocaleString("id-ID")} to Rp {CUSTOM_MAX.toLocaleString("id-ID")})
               </label>
               <div style={{ display: "flex", gap: 8 }}>
                 <div style={{ flex: 1, display: "flex", alignItems: "center", background: "#fff", border: "1.5px solid #e2e8ff", borderRadius: 10, padding: "0 12px" }}>
@@ -262,8 +262,8 @@ export default function SaldoPage() {
                 <button
                   onClick={() => {
                     const n = Number(customAmt);
-                    if (!n || n < CUSTOM_MIN) return toast.error(`Minimal Rp ${CUSTOM_MIN.toLocaleString("id-ID")}`);
-                    if (n > CUSTOM_MAX) return toast.error(`Maksimal Rp ${CUSTOM_MAX.toLocaleString("id-ID")}`);
+                    if (!n || n < CUSTOM_MIN) return toast.error(`Minimum is Rp ${CUSTOM_MIN.toLocaleString("id-ID")}`);
+                    if (n > CUSTOM_MAX) return toast.error(`Maximum is Rp ${CUSTOM_MAX.toLocaleString("id-ID")}`);
                     startTopup(n);
                   }}
                   disabled={topupLoading || !customAmt}
@@ -279,13 +279,13 @@ export default function SaldoPage() {
                     cursor: (!customAmt || topupLoading) ? "not-allowed" : "pointer",
                   }}
                 >
-                  Topup
+                  Top Up
                 </button>
               </div>
             </div>
 
             {topupLoading && (
-              <div style={{ textAlign: "center", marginTop: 14, fontSize: ".82rem", color: "#2970ff", fontWeight: 600 }}>Membuat transaksi…</div>
+              <div style={{ textAlign: "center", marginTop: 14, fontSize: ".82rem", color: "#2970ff", fontWeight: 600 }}>Creating transaction…</div>
             )}
           </div>
           <style>{`
@@ -304,14 +304,14 @@ function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
   const Icon = isCredit ? ArrowDownRight : ArrowUpRight;
   const color = isCredit ? "#10b981" : "#ef4444";
   const labelMap: Record<Tx["tx_type"], string> = {
-    topup: "Topup",
-    spend: "Pembelian",
+    topup: "Top Up",
+    spend: "Purchase",
     refund: "Refund",
-    admin_add: "Penambahan Admin",
-    admin_sub: "Pengurangan Admin",
+    admin_add: "Admin Credit",
+    admin_sub: "Admin Debit",
     bonus: "Bonus",
   };
-  const dt = new Date(tx.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+  const dt = new Date(tx.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 
   return (
     <div style={{ display: "flex", padding: 14, gap: 12, alignItems: "center", borderBottom: isLast ? "none" : "1px solid #f1f5f9" }}>
@@ -332,7 +332,7 @@ function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
           {isCredit ? "+" : ""}Rp {Math.abs(tx.amount_idr).toLocaleString("id-ID")}
         </div>
         <div style={{ fontSize: ".7rem", color: "#94a3b8", fontWeight: 600 }}>
-          Saldo: Rp {tx.balance_after.toLocaleString("id-ID")}
+          Balance: Rp {tx.balance_after.toLocaleString("id-ID")}
         </div>
       </div>
     </div>

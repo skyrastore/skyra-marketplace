@@ -67,13 +67,17 @@ export function VariantPicker({
         inset: 0,
         zIndex: 2000,
         display: "flex",
-        alignItems: "center",
+        alignItems: "flex-start",
         justifyContent: "center",
-        padding: 20,
-        // Overlay itself stays fixed — only the panel inside scrolls. Keeps
-        // scroll gestures from bubbling to the locked body and the backdrop
-        // doesn't move when a tall picker (8 MLBB variants) overflows.
-        overflow: "hidden",
+        padding: "4vh 20px",
+        // Scroll on the OVERLAY so wheel/trackpad gestures land here no
+        // matter where the cursor sits inside the backdrop. Previous build
+        // put overflow on the panel, which trapped scroll only when the
+        // cursor sat directly over the scrollable child and left trackpad
+        // users unable to scroll from the padding area around the panel.
+        overflowY: "auto",
+        overscrollBehavior: "contain",
+        WebkitOverflowScrolling: "touch",
       }}
     >
       {/* Decorative orbs for extra depth — purely cosmetic, pointer-events none */}
@@ -87,11 +91,8 @@ export function VariantPicker({
           position: "relative",
           width: "100%",
           maxWidth: 760,
-          maxHeight: "92vh",
-          overflowY: "auto",
-          overscrollBehavior: "contain",
-          WebkitOverflowScrolling: "touch",
           padding: "28px 24px 24px",
+          flexShrink: 0,
         }}
       >
         {/* Header: title + close. No icon chip — the cards below already carry
@@ -249,23 +250,22 @@ function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayNa
           background: "#fff",
           display: "flex",
           flexDirection: "column",
-          gap: 5,
           flex: 1,
         }}
       >
-        <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: ".9rem", color: "#0f172a", lineHeight: 1.25, flex: 1 }}>
-          {g.name}
-        </div>
+        {/* Full game name is the modal header — repeating it here produced
+            lines like "Mobile Legends: Bang Bang Indonesia" under every card.
+            The variant badge at top-left of the image already names the
+            region / method. CTA button alone is enough. */}
         <div
           style={{
-            marginTop: 8,
-            padding: "8px 10px",
+            padding: "10px 10px",
             borderRadius: 9,
             background: "linear-gradient(135deg,#1452b4,#2272dc,#4a8dff)",
             color: "#fff",
             fontFamily: "'Fredoka'",
             fontWeight: 600,
-            fontSize: ".74rem",
+            fontSize: ".78rem",
             letterSpacing: ".04em",
             textAlign: "center",
             boxShadow: "0 4px 14px rgba(34,114,220,.5)",

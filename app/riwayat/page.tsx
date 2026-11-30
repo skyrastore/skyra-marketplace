@@ -127,7 +127,7 @@ export default function RiwayatPage() {
               <div>
                 <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Order History</h1>
                 <p style={{ fontSize: ".82rem", opacity: .92, margin: "4px 0 0", fontWeight: 500 }}>
-                  Semua order kamu — klik buat lihat detail.
+                  All your orders. Tap to see details.
                 </p>
               </div>
             </div>
@@ -135,14 +135,14 @@ export default function RiwayatPage() {
 
           {/* Filter chips */}
           <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-            <Chip active={filter === "all"} onClick={() => setFilter("all")}>Semua ({counts.all})</Chip>
-            <Chip active={filter === "pending"} onClick={() => setFilter("pending")}>Berlangsung ({counts.pending})</Chip>
-            <Chip active={filter === "done"} onClick={() => setFilter("done")}>Selesai ({counts.done})</Chip>
-            <Chip active={filter === "failed"} onClick={() => setFilter("failed")}>Gagal ({counts.failed})</Chip>
+            <Chip active={filter === "all"} onClick={() => setFilter("all")}>All ({counts.all})</Chip>
+            <Chip active={filter === "pending"} onClick={() => setFilter("pending")}>In Progress ({counts.pending})</Chip>
+            <Chip active={filter === "done"} onClick={() => setFilter("done")}>Completed ({counts.done})</Chip>
+            <Chip active={filter === "failed"} onClick={() => setFilter("failed")}>Failed ({counts.failed})</Chip>
           </div>
 
           {loading ? (
-            <EmptyState text="Memuat riwayat..." />
+            <EmptyState text="Loading history..." />
           ) : filtered.length === 0 ? (
             <EmptyState
               text={filter === "all" ? "No orders yet. Make your first purchase!" : "No orders in this category."}

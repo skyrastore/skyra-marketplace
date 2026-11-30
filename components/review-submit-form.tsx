@@ -27,10 +27,10 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
       >
         <CheckCircle2 size={40} color="#10b981" style={{ marginBottom: 8 }} />
         <div style={{ fontFamily: "'Fredoka'", fontSize: "1rem", fontWeight: 700, color: "#059669", marginBottom: 4 }}>
-          Terima kasih atas review-nya!
+          Thanks for your review!
         </div>
         <div style={{ fontSize: ".82rem", color: "#334155", fontWeight: 500 }}>
-          Review kamu udah tampil di halaman game ⭐
+          Your review is now live on the game page ⭐
         </div>
       </div>
     );

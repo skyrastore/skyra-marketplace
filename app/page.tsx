@@ -12,7 +12,7 @@ import { groupGames, type GameGroup } from "@/lib/gameGroups";
 import {
   Gamepad2, Smartphone, Ticket, Zap, Swords, Sparkles, Star, Flame, Target,
   Wallet, ShieldCheck, Clock, ArrowUpRight, Search as SearchIcon,
-  Monitor, Gem, CreditCard, PlayCircle,
+  Monitor, Gem, CreditCard, PlayCircle, Receipt,
   type LucideIcon,
 } from "lucide-react";
 
@@ -89,6 +89,7 @@ const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon; category?: stri
   { key: "vouchers",   tKey: "cat.voucher",  Icon: Ticket,     slugs: VOUCHER_GROUPS[1].slugs },
   { key: "platform",   tKey: "cat.platform", Icon: CreditCard, slugs: VOUCHER_GROUPS[2].slugs },
   { key: "apps",       tKey: "cat.apps",     Icon: PlayCircle, slugs: VOUCHER_GROUPS[3].slugs },
+  { key: "ppob",       tKey: "cat.ppob",     Icon: Receipt,    category: "ppob" },
 ];
 
 // Helper: card component (handles external_url redirect)
@@ -252,7 +253,6 @@ function Home() {
     const q = searchParams.get("q") || "";
     setSearch(q);
   }, [searchParams]);
-  const [searchFocus, setSearchFocus] = useState(false);
   const { t } = useI18n();
   const [promos, setPromos] = useState<Promo[]>([]);
   const [games, setGames] = useState<Game[]>([]);
@@ -387,97 +387,10 @@ function Home() {
       <SiteNav />
 
       <main id="main-content">
-      {/* ═══════════ SEARCH BAR (full-width below nav) ═══════════ */}
-      <div className="search-bar-wrap">
-        <div className="search-bar">
-          <span className="search-icon">🔍</span>
-          <input
-            placeholder={t("search.placeholder")}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            onFocus={() => setSearchFocus(true)}
-            onBlur={() => setTimeout(() => setSearchFocus(false), 200)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setSearch("");
-            }}
-          />
-          {search && (
-            <button
-              onClick={() => setSearch("")}
-              aria-label={t("a11y.clear")}
-              className="search-clear"
-            >
-              ×
-            </button>
-          )}
-          {search && searchFocus && filteredGroups.length > 0 && (
-            <div className="search-dropdown" onMouseDown={(e) => e.preventDefault()}>
-              {filteredGroups.slice(0, 8).map((gr) => {
-                const d = gr.display;
-                const multi = gr.variants.length > 1;
-                const inner = (
-                  <>
-                    <div
-                      className="sd-thumb"
-                      style={d.image_url ? { backgroundImage: `url(${d.image_url})` } : {}}
-                    >
-                      {!d.image_url && <span style={{ fontSize: "1.5rem" }}>{d.icon_emoji}</span>}
-                    </div>
-                    <div className="sd-info">
-                      <div className="sd-name">{d.name}</div>
-                      <div className="sd-tag">
-                        {multi ? `${gr.variants.length} methods` : d.external_url ? t("card.external") : t("card.instant")}
-                      </div>
-                    </div>
-                  </>
-                );
-                if (multi) {
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      className="sd-row"
-                      style={{ background: "transparent", border: 0, textAlign: "left", width: "100%", font: "inherit", cursor: "pointer" }}
-                      onClick={() => { setSearch(""); setPickerGroup(gr); }}
-                    >
-                      {inner}
-                    </button>
-                  );
-                }
-                return d.external_url ? (
-                  <a
-                    key={d.id}
-                    href={d.external_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="sd-row"
-                    onClick={() => setSearch("")}
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <Link
-                    key={d.id}
-                    href={`/game/${d.slug}`}
-                    className="sd-row"
-                    onClick={() => setSearch("")}
-                  >
-                    {inner}
-                  </Link>
-                );
-              })}
-              {filteredGroups.length > 8 && (
-                <div className="sd-more">+{filteredGroups.length - 8} {t("search.more")} ↓</div>
-              )}
-            </div>
-          )}
-          {search && searchFocus && filteredGroups.length === 0 && (
-            <div className="search-dropdown" onMouseDown={(e) => e.preventDefault()}>
-              <div className="sd-empty">📭 No results for &quot;{search}&quot;</div>
-            </div>
-          )}
-        </div>
-      </div>
+      {/* Search input lives in the nav bar now (see site-nav.tsx). Typing
+          there writes ?q= to the URL and the home page's search state is
+          seeded from that param via useEffect above, so filtering still
+          works end-to-end without a second visible input on the page. */}
 
       {/* ═══════════ HERO CAROUSEL ═══════════ */}
       <div className="hero-wrap">
@@ -570,7 +483,6 @@ function Home() {
             <h2>
               <span className="ic">🔍</span> Search results: &quot;{search}&quot;
             </h2>
-            <div className="meta">{filteredGroups.length} {t("sec.game_count")}</div>
           </div>
           {filteredGroups.length === 0 ? (
             <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>
@@ -672,7 +584,6 @@ function Home() {
                   })()}
                   {t(CATEGORIES.find((c) => c.key === cat)?.tKey || "cat.all")}
                 </h2>
-                <div className="meta">{filteredGroups.length} {t("sec.game_count")}</div>
               </div>
               {filteredGroups.length === 0 ? (
                 <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>

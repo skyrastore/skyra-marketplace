@@ -368,7 +368,7 @@ export default function GameDetailPage() {
 
       // ─── Wallet branch: order is already paid, bounce to status page ───
       if (data.paid) {
-        toast.success(t("toast.payment_success"), { description: `Saldo tersisa: ${fmtIDR(data.newBalance ?? 0)}` });
+        toast.success(t("toast.payment_success"), { description: `Balance remaining: ${fmtIDR(data.newBalance ?? 0)}` });
         window.location.href = `/order/${data.orderCode}?status=success`;
         return;
       }
@@ -496,9 +496,9 @@ export default function GameDetailPage() {
           >
             <Star size={22} fill="#fff" />
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800, fontSize: ".95rem", fontFamily: "'Fredoka'" }}>Member VIP aktif</div>
+              <div style={{ fontWeight: 800, fontSize: ".95rem", fontFamily: "'Fredoka'" }}>VIP Member Active</div>
               <div style={{ fontSize: ".78rem", opacity: .95, fontWeight: 600 }}>
-                Harga di game ini otomatis pakai rate VIP ({vip?.voucherCode})
+                Prices on this game use your VIP rate automatically ({vip?.voucherCode})
               </div>
             </div>
           </div>
@@ -771,9 +771,9 @@ export default function GameDetailPage() {
                       fontSize: ".88rem",
                       fontWeight: 700,
                     }}>
-                      🚫 Stok habis — semua pilihan sedang tidak tersedia.<br />
+                      🚫 Out of stock. All options are unavailable right now.<br />
                       <span style={{ fontWeight: 600, fontSize: ".78rem", opacity: .85 }}>
-                        Admin lagi isi ulang saldo supplier, cek lagi 15-60 menit lagi ya 🙏
+                        Stock is being restocked. Please check again in 15 to 60 minutes 🙏
                       </span>
                     </div>
                   ) : (
@@ -908,7 +908,7 @@ export default function GameDetailPage() {
                   <Package size={14} /> {t("detail.qty")}
                 </h3>
                 <div style={{ fontSize: ".75rem", color: "#64748b", marginBottom: 12, fontWeight: 600 }}>
-                  Order lebih dari 1 kali? Cukup atur qty — admin proses sekaligus.
+                  Need more than one? Just set the quantity. We process them in one batch.
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                   <button
@@ -1013,7 +1013,7 @@ export default function GameDetailPage() {
                       cursor: "pointer",
                     }}
                   >
-                    <option value="">— Pilih dari {claimedVouchers.length} voucher —</option>
+                    <option value="">Select from {claimedVouchers.length} voucher{claimedVouchers.length === 1 ? "" : "s"}</option>
                     {claimedVouchers.map((c) => {
                       const v = c.voucher;
                       const label = v.discount_type === "percentage"
@@ -1443,7 +1443,7 @@ function ReviewsSection({ gameSlug }: { gameSlug: string }) {
       }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
           <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.2rem", color: "#0f172a", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Star size={18} fill="#f59e0b" color="#f59e0b" /> Ulasan Customer
+            <Star size={18} fill="#f59e0b" color="#f59e0b" /> Customer Reviews
           </h3>
           {data.avg !== null && (
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "linear-gradient(135deg,#fef3c7,#fde68a)", padding: "8px 14px", borderRadius: 12 }}>

@@ -128,7 +128,7 @@ export default function KuponPage() {
               <div>
                 <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Coupons & Vouchers</h1>
                 <p style={{ fontSize: ".82rem", opacity: .92, margin: "4px 0 0", fontWeight: 500 }}>
-                  Klaim, dan hemat saat checkout!
+                  Claim coupons and save at checkout!
                 </p>
               </div>
             </div>
@@ -136,16 +136,16 @@ export default function KuponPage() {
 
           {/* Top tabs */}
           <div style={{ display: "flex", gap: 4, background: "#fff", padding: 4, borderRadius: 12, marginBottom: 16, boxShadow: "0 4px 14px rgba(15,23,42,.08)" }}>
-            <TabBtn active={tab === "available"} onClick={() => setTab("available")}>Tersedia ({available.length})</TabBtn>
-            <TabBtn active={tab === "mine"} onClick={() => setTab("mine")}>Milikku ({mine.active.length + mine.used.length + mine.expired.length})</TabBtn>
+            <TabBtn active={tab === "available"} onClick={() => setTab("available")}>Available ({available.length})</TabBtn>
+            <TabBtn active={tab === "mine"} onClick={() => setTab("mine")}>Mine ({mine.active.length + mine.used.length + mine.expired.length})</TabBtn>
           </div>
 
           {/* Sub filter chips (for Mine tab) */}
           {tab === "mine" && (
             <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-              <Chip active={mineFilter === "active"} onClick={() => setMineFilter("active")}>Siap pakai ({mine.active.length})</Chip>
-              <Chip active={mineFilter === "used"} onClick={() => setMineFilter("used")}>Terpakai ({mine.used.length})</Chip>
-              <Chip active={mineFilter === "expired"} onClick={() => setMineFilter("expired")}>Kedaluwarsa ({mine.expired.length})</Chip>
+              <Chip active={mineFilter === "active"} onClick={() => setMineFilter("active")}>Ready to use ({mine.active.length})</Chip>
+              <Chip active={mineFilter === "used"} onClick={() => setMineFilter("used")}>Used ({mine.used.length})</Chip>
+              <Chip active={mineFilter === "expired"} onClick={() => setMineFilter("expired")}>Expired ({mine.expired.length})</Chip>
             </div>
           )}
 
