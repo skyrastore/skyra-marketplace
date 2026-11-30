@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as CreateOrderBody;
 
     if (!body.gameSlug || !body.productId) {
-      return NextResponse.json({ error: "gameSlug & productId wajib diisi" }, { status: 400 });
+      return NextResponse.json({ error: "gameSlug & productId are required" }, { status: 400 });
     }
 
     // ─── Resolve auth user (optional — guest checkout stays supported) ───
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
     // Wallet pay requires auth
     if (body.useWallet && !userId) {
-      return NextResponse.json({ error: "Login dulu untuk bayar pakai Saldo" }, { status: 401 });
+      return NextResponse.json({ error: "Log in first to pay with your Balance" }, { status: 401 });
     }
 
     // ─── Contact validation ───
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
       .single();
 
     if (gameErr || !game || !game.is_active) {
-      return NextResponse.json({ error: "Game tidak ditemukan" }, { status: 404 });
+      return NextResponse.json({ error: "Game not found" }, { status: 404 });
     }
 
     const { data: product, error: prodErr } = await supabaseAdmin
@@ -89,10 +89,10 @@ export async function POST(req: Request) {
       .single();
 
     if (prodErr || !product || product.game_id !== game.id) {
-      return NextResponse.json({ error: "Produk tidak ditemukan" }, { status: 404 });
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
     if (!product.is_available) {
-      return NextResponse.json({ error: "Stok habis — item ini sedang tidak tersedia. Coba refresh halaman atau pilih denom lain." }, { status: 409 });
+      return NextResponse.json({ error: "Out of stock — this item is currently unavailable. Refresh the page or pick another denomination." }, { status: 409 });
     }
 
     // ─── Qty ───
@@ -226,7 +226,7 @@ export async function POST(req: Request) {
       if (rpcErr) {
         // Rollback order
         await supabaseAdmin.from("orders").delete().eq("id", orderRow.id);
-        const msg = rpcErr.message.includes("Insufficient") ? "Saldo kamu kurang untuk order ini" : rpcErr.message;
+        const msg = rpcErr.message.includes("Insufficient") ? "Your balance is not enough for this order" : rpcErr.message;
         return NextResponse.json({ error: msg }, { status: 400 });
       }
 
@@ -259,7 +259,7 @@ export async function POST(req: Request) {
       paymentUrl = checkout.paymentUrl;
     } catch (err) {
       console.error("DOKU checkout error:", err);
-      return NextResponse.json({ error: "Gagal membuat sesi pembayaran. Coba beberapa saat lagi." }, { status: 502 });
+      return NextResponse.json({ error: "Failed to create payment session. Please try again in a moment." }, { status: 502 });
     }
 
     // midtrans_snap_token column reused for DOKU payment URL (schema kept stable

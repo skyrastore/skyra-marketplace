@@ -1185,14 +1185,14 @@ export default function GameDetailPage() {
                     ] as [string, string][])
                   : ([[t("detail.price"), selected ? fmtIDR(vipSaving > 0 ? subtotalNonVip : selectedPrice) : "Rp 0"]] as [string, string][])),
                 ...(vipSaving > 0
-                  ? ([[`Diskon VIP (${vip?.voucherCode})`, `-${fmtIDR(vipSaving)}`]] as [string, string][])
+                  ? ([[`VIP discount (${vip?.voucherCode})`, `-${fmtIDR(vipSaving)}`]] as [string, string][])
                   : ([] as [string, string][])),
                 ...(voucherApplied
                   ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
                   : ([] as [string, string][])),
                 [t("detail.admin_fee"), "Rp 0"],
               ].map(([k, v]) => {
-                const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("Diskon VIP");
+                const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
                 return (
                   <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", fontSize: ".86rem", fontWeight: 700, color: "#334155" }}>
                     <span>{k}</span>

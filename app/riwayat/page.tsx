@@ -29,13 +29,13 @@ type Order = {
 type Filter = "all" | "pending" | "paid" | "done" | "failed";
 
 const STATUS_META: Record<string, { label: string; color: string; Icon: LucideIcon }> = {
-  pending_payment: { label: "Menunggu Bayar", color: "#f59e0b", Icon: Clock },
-  paid:           { label: "Pembayaran OK",  color: "#3b82f6", Icon: Wallet },
-  fulfilling:     { label: "Diproses",       color: "#8b5cf6", Icon: Settings },
-  done:           { label: "Selesai",        color: "#10b981", Icon: CheckCircle2 },
-  failed:         { label: "Gagal",          color: "#ef4444", Icon: XCircle },
-  expired:        { label: "Kadaluarsa",     color: "#9ca3af", Icon: Hourglass },
-  cancelled:      { label: "Dibatalkan",     color: "#9ca3af", Icon: Ban },
+  pending_payment: { label: "Awaiting Payment", color: "#f59e0b", Icon: Clock },
+  paid:           { label: "Payment Received", color: "#3b82f6", Icon: Wallet },
+  fulfilling:     { label: "Processing",       color: "#8b5cf6", Icon: Settings },
+  done:           { label: "Completed",        color: "#10b981", Icon: CheckCircle2 },
+  failed:         { label: "Failed",           color: "#ef4444", Icon: XCircle },
+  expired:        { label: "Expired",          color: "#9ca3af", Icon: Hourglass },
+  cancelled:      { label: "Cancelled",        color: "#9ca3af", Icon: Ban },
 };
 
 export default function RiwayatPage() {

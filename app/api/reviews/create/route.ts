@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   const orderCode = (body.orderCode ?? "").trim();
   const rating = Number(body.rating ?? 0);
   if (!orderCode || !rating || rating < 1 || rating > 5) {
-    return NextResponse.json({ error: "orderCode + rating (1-5) wajib" }, { status: 400 });
+    return NextResponse.json({ error: "orderCode + rating (1-5) are required" }, { status: 400 });
   }
 
   // Authenticate the caller
