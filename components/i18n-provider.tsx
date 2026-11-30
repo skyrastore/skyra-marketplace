@@ -1,6 +1,6 @@
 "use client";
 
-// ID-only mode: toggle removed 2026-11-25. t() stays as a thin
+// EN-only mode (flipped from ID 2026-11-30). t() stays as a thin
 // wrapper so existing t('key') calls across the codebase keep
 // working without a mass refactor. lang/setLang are kept in the
 // return shape (no-op) so any lingering destructure doesn't crash.
@@ -13,12 +13,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
 export function useI18n() {
   return {
-    lang: "id" as const,
+    lang: "en" as const,
     setLang: () => {},
-    t: (key: string) => translate(key, "id"),
+    t: (key: string) => translate(key, "en"),
   };
 }
 
 export function useT() {
-  return (key: string) => translate(key, "id");
+  return (key: string) => translate(key, "en");
 }

@@ -50,10 +50,10 @@ export function VoucherCard({
     expired:   "#ef4444",
   };
   const statusLabel: Record<Status, string> = {
-    available: "TERSEDIA",
-    claimed:   "DIKLAIM",
-    used:      "TERPAKAI",
-    expired:   "KEDALUWARSA",
+    available: "AVAILABLE",
+    claimed:   "CLAIMED",
+    used:      "USED",
+    expired:   "EXPIRED",
   };
 
   const dim = status === "used" || status === "expired";

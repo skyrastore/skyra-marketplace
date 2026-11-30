@@ -39,14 +39,14 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
   if (!user) {
     return (
       <div style={{ padding: 16, background: "#f8fafc", borderRadius: 12, textAlign: "center", color: "#64748b", fontSize: ".85rem", fontWeight: 600, border: "1px dashed #cbd5e1" }}>
-        Login untuk kasih review order ini
+        Log in to leave a review for this order
       </div>
     );
   }
 
   const submit = async () => {
     if (!rating) {
-      toast.warning("Pilih rating dulu (1-5 bintang)");
+      toast.warning("Select a rating first (1–5 stars)");
       return;
     }
     setSubmitting(true);
@@ -63,11 +63,11 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
     setSubmitting(false);
     if (!res.ok) {
       const msg: Record<string, string> = {
-        already_reviewed: "Order ini udah di-review sebelumnya",
-        not_your_order: "Kamu bukan pemilik order ini",
-        order_not_done_yet: "Order harus selesai dulu",
+        already_reviewed: "This order has already been reviewed",
+        not_your_order: "This isn't your order",
+        order_not_done_yet: "Order must be completed first",
       };
-      toast.error(msg[data.error] || "Gagal submit review", { description: data.error });
+      toast.error(msg[data.error] || "Failed to submit review", { description: data.error });
       return;
     }
     setDone(true);
@@ -85,10 +85,10 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
       }}
     >
       <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", marginBottom: 6 }}>
-        Review Pesananmu
+        Review Your Order
       </h3>
       <p style={{ fontSize: ".82rem", color: "#64748b", fontWeight: 500, marginBottom: 14 }}>
-        Rating & komentar kamu bantu customer lain. Honest review welcome 🙏
+        Your rating and comments help other customers. Honest reviews welcome 🙏
       </p>
 
       {/* Star rating input */}
@@ -123,16 +123,16 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
       </div>
 
       <div style={{ textAlign: "center", fontSize: ".78rem", color: "#475569", fontWeight: 700, marginBottom: 14 }}>
-        {rating === 0 && "Pilih rating"}
-        {rating === 1 && "Sangat Buruk 😞"}
-        {rating === 2 && "Kurang Memuaskan 😐"}
-        {rating === 3 && "Cukup 🙂"}
-        {rating === 4 && "Bagus 😊"}
-        {rating === 5 && "Luar Biasa! 🤩"}
+        {rating === 0 && "Choose a rating"}
+        {rating === 1 && "Terrible 😞"}
+        {rating === 2 && "Not Great 😐"}
+        {rating === 3 && "Okay 🙂"}
+        {rating === 4 && "Good 😊"}
+        {rating === 5 && "Amazing! 🤩"}
       </div>
 
       <textarea
-        placeholder="Share pengalaman kamu... (opsional)"
+        placeholder="Share your experience… (optional)"
         value={comment}
         onChange={(e) => setComment(e.target.value.slice(0, 500))}
         rows={3}

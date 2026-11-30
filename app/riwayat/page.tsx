@@ -125,7 +125,7 @@ export default function RiwayatPage() {
                 <Package size={26} />
               </div>
               <div>
-                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Riwayat Pesanan</h1>
+                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Order History</h1>
                 <p style={{ fontSize: ".82rem", opacity: .92, margin: "4px 0 0", fontWeight: 500 }}>
                   Semua order kamu — klik buat lihat detail.
                 </p>
@@ -145,7 +145,7 @@ export default function RiwayatPage() {
             <EmptyState text="Memuat riwayat..." />
           ) : filtered.length === 0 ? (
             <EmptyState
-              text={filter === "all" ? "Belum ada order. Yuk belanja pertamamu!" : "Tidak ada order di kategori ini."}
+              text={filter === "all" ? "No orders yet. Make your first purchase!" : "No orders in this category."}
               cta={filter === "all" ? { label: "Jelajahi Game", href: "/" } : undefined}
             />
           ) : (
@@ -165,7 +165,7 @@ export default function RiwayatPage() {
 function OrderCard({ order }: { order: Order }) {
   const meta = STATUS_META[order.status] || STATUS_META.pending_payment;
   const dt = new Date(order.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
-  const methodLabel = order.payment_method === "wallet" ? "Saldo Skyra" : (order.payment_channel?.toUpperCase() || "—");
+  const methodLabel = order.payment_method === "wallet" ? "Skyra Balance" : (order.payment_channel?.toUpperCase() || "—");
 
   return (
     <Link

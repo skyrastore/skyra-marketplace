@@ -61,7 +61,7 @@ export function SiteFooter() {
         >
           <TrustItem Icon={Zap} title="Instant Delivery" sub="UniPlay auto <5 menit" />
           <TrustItem Icon={Shield} title="Pembayaran Aman" sub="DOKU · Enkripsi SSL" />
-          <TrustItem Icon={Undo2} title="Refund 100%" sub="Gagal = uang balik" />
+          <TrustItem Icon={Undo2} title="100% Refund" sub="Failed order = money back" />
           <TrustItem Icon={Clock} title="24/7 Support" sub="Response < 5 menit" />
         </div>
 

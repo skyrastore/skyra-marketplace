@@ -42,46 +42,46 @@ type Order = {
 
 const STATUS_INFO: Record<string, { label: string; Icon: LucideIcon; color: string; desc: string }> = {
   pending_payment: {
-    label: "Menunggu Pembayaran",
+    label: "Awaiting Payment",
     Icon: Clock,
     color: "#f59e0b",
-    desc: "Silakan selesaikan pembayaran agar order dapat diproses.",
+    desc: "Please complete the payment so we can process your order.",
   },
   paid: {
-    label: "Pembayaran Diterima",
+    label: "Payment Received",
     Icon: Wallet,
     color: "#3b82f6",
-    desc: "Pembayaran berhasil! Order sedang diproses otomatis...",
+    desc: "Payment received! The order is being processed automatically…",
   },
   fulfilling: {
-    label: "Sedang Diproses",
+    label: "Processing",
     Icon: Settings,
     color: "#8b5cf6",
-    desc: "Diamond/item sedang dikirim ke akun kamu...",
+    desc: "Diamonds / items are being delivered to your account…",
   },
   done: {
-    label: "Selesai",
+    label: "Completed",
     Icon: CheckCircle2,
     color: "#10b981",
-    desc: "Order berhasil! Cek akun game kamu — item sudah masuk.",
+    desc: "Order complete! Check your game account — items have arrived.",
   },
   failed: {
-    label: "Gagal",
+    label: "Failed",
     Icon: XCircle,
     color: "#ef4444",
-    desc: "Order gagal diproses. Hubungi admin untuk refund atau retry.",
+    desc: "The order failed to process. Contact the admin for a refund or retry.",
   },
   expired: {
-    label: "Kadaluarsa",
+    label: "Expired",
     Icon: Hourglass,
     color: "#9ca3af",
-    desc: "Waktu pembayaran habis. Silakan buat order baru.",
+    desc: "Payment window has expired. Please create a new order.",
   },
   cancelled: {
-    label: "Dibatalkan",
+    label: "Cancelled",
     Icon: Ban,
     color: "#9ca3af",
-    desc: "Order dibatalkan.",
+    desc: "Order cancelled.",
   },
 };
 
@@ -312,7 +312,7 @@ export default function OrderStatusPage() {
                 const token = (order!.custom_data as { pln_token: string }).pln_token;
                 navigator.clipboard.writeText(token).then(
                   () => toast.success("Token PLN disalin ke clipboard"),
-                  () => toast.error("Gagal menyalin — coba select manual"),
+                  () => toast.error("Copy failed — please select manually"),
                 );
               }}
               style={{

@@ -67,14 +67,14 @@ export default function KuponPage() {
     setClaiming(null);
     if (!res.ok) {
       const map: Record<string, string> = {
-        already_claimed: "Voucher ini udah pernah kamu klaim",
-        voucher_exhausted: "Voucher udah habis diklaim orang lain",
-        voucher_expired: "Voucher udah kadaluwarsa",
+        already_claimed: "You've already claimed this voucher",
+        voucher_exhausted: "This voucher has been fully claimed",
+        voucher_expired: "This voucher has expired",
       };
-      toast.error(map[data.error] || "Gagal klaim voucher", { description: data.error });
+      toast.error(map[data.error] || "Failed to claim voucher", { description: data.error });
       return;
     }
-    toast.success("Voucher berhasil diklaim!", { description: `Code: ${code} — cek tab Milikku` });
+    toast.success("Voucher claimed!", { description: `Code: ${code} — check the Mine tab` });
     fetchAll();
   };
 
@@ -126,7 +126,7 @@ export default function KuponPage() {
                 <Ticket size={26} />
               </div>
               <div>
-                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Kupon & Voucher</h1>
+                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Coupons & Vouchers</h1>
                 <p style={{ fontSize: ".82rem", opacity: .92, margin: "4px 0 0", fontWeight: 500 }}>
                   Klaim, dan hemat saat checkout!
                 </p>
@@ -151,10 +151,10 @@ export default function KuponPage() {
 
           {/* Cards */}
           {loading ? (
-            <EmptyState text="Memuat voucher..." />
+            <EmptyState text="Loading vouchers…" />
           ) : tab === "available" ? (
             available.length === 0 ? (
-              <EmptyState text="Belum ada voucher baru untuk diklaim. Cek berkala!" />
+              <EmptyState text="No new vouchers to claim yet. Check back soon!" />
             ) : (
               <div style={{ display: "grid", gap: 10 }}>
                 {available.map((v) => (
@@ -165,9 +165,9 @@ export default function KuponPage() {
           ) : mineCurrent.length === 0 ? (
             <EmptyState
               text={
-                mineFilter === "active" ? "Belum ada voucher yang kamu klaim." :
-                mineFilter === "used" ? "Belum ada voucher yang kamu pakai." :
-                "Ga ada voucher yang kadaluwarsa."
+                mineFilter === "active" ? "You haven't claimed any vouchers yet." :
+                mineFilter === "used" ? "You haven't used any vouchers yet." :
+                "No expired vouchers."
               }
             />
           ) : (

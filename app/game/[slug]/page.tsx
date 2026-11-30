@@ -181,11 +181,11 @@ export default function GameDetailPage() {
           .eq("voucher_code", data.code)
           .maybeSingle();
         if (!claim) {
-          toast.error("Voucher belum di-klaim", { description: "Klaim dulu di /kupon sebelum pakai" });
+          toast.error("Voucher not claimed", { description: "Claim it on the Coupons page first." });
           return;
         }
         if (claim.used_at) {
-          toast.error("Voucher sudah dipakai", { description: "Satu voucher cuma bisa dipakai 1x" });
+          toast.error("Voucher already used", { description: "Each voucher can only be used once." });
           return;
         }
       }
@@ -335,9 +335,9 @@ export default function GameDetailPage() {
 
     // Wallet-specific guards (only if user chose wallet)
     if (paymentMethod === "wallet") {
-      if (!user) { toast.warning("Login dulu buat bayar pakai saldo"); return; }
+      if (!user) { toast.warning("Log in first to pay with your balance"); return; }
       if (walletBalance === null || walletBalance < finalPrice) {
-        toast.error("Saldo kamu kurang", { description: `Butuh ${fmtIDR(finalPrice)} · Topup di /saldo` });
+        toast.error("Insufficient balance", { description: `Need ${fmtIDR(finalPrice)} · Top up at /saldo` });
         return;
       }
     }
@@ -627,7 +627,7 @@ export default function GameDetailPage() {
                                   cursor: "pointer",
                                 }}
                               >
-                                <option value="" disabled>{f.placeholder || "Pilih salah satu..."}</option>
+                                <option value="" disabled>{f.placeholder || "Choose one…"}</option>
                                 {f.options!.map((opt) => (
                                   <option key={opt} value={opt}>{opt}</option>
                                 ))}

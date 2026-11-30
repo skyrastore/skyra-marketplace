@@ -64,7 +64,7 @@ export default function SaldoPage() {
     const data = await res.json();
     setTopupLoading(false);
     if (!res.ok || !data.paymentUrl) {
-      toast.error("Gagal memulai topup", { description: data.error || "Coba lagi dalam beberapa saat." });
+      toast.error("Failed to start top-up", { description: data.error || "Please try again in a moment." });
       return;
     }
 
@@ -143,14 +143,14 @@ export default function SaldoPage() {
 
           {/* History */}
           <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
-            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Riwayat Transaksi</h2>
+            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Transaction History</h2>
             <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 600 }}>({history.length} transaksi)</span>
           </div>
 
           {loading ? (
             <EmptyState text="Memuat riwayat..." />
           ) : history.length === 0 ? (
-            <EmptyState text="Belum ada transaksi. Topup saldo pertama kamu!" />
+            <EmptyState text="No transactions yet. Make your first top-up!" />
           ) : (
             <div style={{ background: "#fff", borderRadius: 14, border: "1px solid #e2e8ff", overflow: "hidden" }}>
               {history.map((tx, i) => (
@@ -194,7 +194,7 @@ export default function SaldoPage() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div>
-                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Pilih Nominal Topup</h3>
+                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose Top-Up Amount</h3>
                 <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
                   QRIS / E-Wallet / Bank · saldo masuk auto
                 </p>

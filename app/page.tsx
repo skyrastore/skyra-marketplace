@@ -414,7 +414,7 @@ export default function Home() {
                 <div className="slide-content">
                   <div className="slide-brand">SKYRA STORE</div>
                   <div className="slide-title">{t("slide.default_title")}</div>
-                  <div className="slide-sub">Hemat · Cepat · Aman. QRIS, PayPal, Wise — proses instant.</div>
+                  <div className="slide-sub">Cheap · Fast · Secure. QRIS, PayPal, Wise — instant processing.</div>
                 </div>
                 <div className="slide-art"><Gamepad2 size={110} /></div>
               </div>
