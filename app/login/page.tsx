@@ -56,14 +56,14 @@ export default function LoginPage() {
               marginBottom: 20,
             }}
           >
-            <ArrowLeft size={14} /> Beranda
+            <ArrowLeft size={14} /> Home
           </Link>
 
           <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.8rem", fontWeight: 700, color: "#0f172a", marginBottom: 6 }}>
-            Masuk ke Skyra
+            Log in to Skyra
           </h1>
           <p style={{ fontSize: ".9rem", color: "#64748b", marginBottom: 28, fontWeight: 500 }}>
-            Login untuk history order, voucher pribadi, dan checkout lebih cepat.
+            Sign in for order history, personal vouchers, and faster checkout.
           </p>
 
           <button
@@ -96,12 +96,12 @@ export default function LoginPage() {
               <path fill="#4CAF50" d="M24 44c5.3 0 10.1-2 13.7-5.3l-6.3-5.4C29.4 34.9 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39.6 16.3 44 24 44z"/>
               <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.3 5.4c-.4.4 6.7-4.9 6.7-15.1 0-1.3-.1-2.3-.5-3.5z"/>
             </svg>
-            Lanjut dengan Google
+            Continue with Google
           </button>
 
           <div style={{ textAlign: "center", margin: "22px 0 18px", display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
-            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 700, letterSpacing: ".5px" }}>ATAU</span>
+            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 700, letterSpacing: ".5px" }}>OR</span>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
           </div>
 
@@ -124,17 +124,17 @@ export default function LoginPage() {
               gap: 6,
             }}
           >
-            Lanjut sebagai Guest
+            Continue as Guest
           </Link>
 
           <div style={{ marginTop: 28, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
-            <Benefit Icon={Zap} text="Checkout cepat" />
-            <Benefit Icon={Gift} text="Voucher pribadi" />
-            <Benefit Icon={Shield} text="History order" />
+            <Benefit Icon={Zap} text="Faster checkout" />
+            <Benefit Icon={Gift} text="Personal vouchers" />
+            <Benefit Icon={Shield} text="Order history" />
           </div>
 
           <p style={{ fontSize: ".7rem", color: "#94a3b8", textAlign: "center", marginTop: 20, lineHeight: 1.5 }}>
-            Dengan masuk, kamu setuju dengan <Link href="/" style={{ color: "#2970ff" }}>Syarat Layanan</Link> dan <Link href="/" style={{ color: "#2970ff" }}>Kebijakan Privasi</Link> Skyra.
+            By signing in you agree to Skyra&apos;s <Link href="/" style={{ color: "#2970ff" }}>Terms of Service</Link> and <Link href="/" style={{ color: "#2970ff" }}>Privacy Policy</Link>.
           </p>
         </div>
       </main>
