@@ -62,6 +62,9 @@ const VOUCHER_GROUPS: { key: string; tKey: string; Icon: LucideIcon; slugs: stri
     tKey: "sec.app_voucher",
     Icon: PlayCircle,
     slugs: [
+      "app-netflix",
+      "app-canva-pro",
+      "app-capcut-pro",
       "voucher-bstation",
       "voucher-dramabox-voucher",
       "voucher-terabox-gift-card",
