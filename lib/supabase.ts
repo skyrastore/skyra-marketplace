@@ -40,7 +40,9 @@ export type Product = {
   unit: string | null;
   price_idr: number;
   price_vip_idr: number | null;
-  cost_idr: number | null;
+  // cost_idr intentionally omitted — frontend runs on the anon key and the
+  // column is being revoked from anon. Admin flows that need margin fetch
+  // it server-side with the service role key and cast separately.
   supplier: string;
   supplier_sku: string | null;
   notes: string | null;
@@ -64,9 +66,12 @@ export async function fetchGameWithProducts(slug: string) {
 
   if (gameErr || !game) return { game: null, products: [] };
 
+  // Explicit column list — cost_idr (admin's buy-price / margin) is kept
+  // out so the anon-key path never leaks it to the browser. Any future
+  // field goes here, not on a broadening select("*").
   const { data: products } = await supabase
     .from("products")
-    .select("*")
+    .select("id, game_id, name, amount, unit, price_idr, price_vip_idr, supplier, supplier_sku, notes, is_hot, is_available, sort_order, created_at, updated_at, category")
     .eq("game_id", game.id)
     .eq("is_available", true)
     .order("sort_order", { ascending: true });

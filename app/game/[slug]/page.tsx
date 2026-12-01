@@ -259,9 +259,12 @@ export default function GameDetailPage() {
           window.location.href = (g as Game).external_url!;
           return;
         }
+        // Explicit column list to keep cost_idr (margin) off the wire —
+        // RLS will enforce too once revoke lands, but the client should
+        // never ask for it in the first place.
         const { data: p } = await supabase
           .from("products")
-          .select("*")
+          .select("id, game_id, name, amount, unit, price_idr, price_vip_idr, supplier, supplier_sku, notes, is_hot, is_available, sort_order, created_at, updated_at, category")
           .eq("game_id", g.id)
           .eq("is_available", true)
           .order("sort_order", { ascending: true })
