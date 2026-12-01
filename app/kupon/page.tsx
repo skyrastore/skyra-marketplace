@@ -198,7 +198,7 @@ function TabBtn({ active, onClick, children }: { active: boolean; onClick: () =>
         borderRadius: 9,
         border: 0,
         background: active ? "#fff" : "transparent",
-        color: active ? "#0f172a" : "#64748b",
+        color: active ? "var(--text)" : "var(--text-dim)",
         fontFamily: "inherit",
         fontSize: ".85rem",
         fontWeight: 800,
@@ -250,12 +250,12 @@ function EmptyState({ text }: { text: string }) {
           borderRadius: "50%",
           background: "linear-gradient(135deg,#f1f5f9,#e2e8f0)",
           display: "flex", alignItems: "center", justifyContent: "center",
-          color: "#94a3b8",
+          color: "var(--text-mute)",
         }}
       >
         <Ticket size={32} />
       </div>
-      <div style={{ color: "#64748b", fontSize: ".92rem", fontWeight: 600, lineHeight: 1.5 }}>{text}</div>
+      <div style={{ color: "var(--text-dim)", fontSize: ".92rem", fontWeight: 600, lineHeight: 1.5 }}>{text}</div>
     </div>
   );
 }

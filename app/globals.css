@@ -10,7 +10,7 @@
 /* overflow-x:clip instead of :hidden — hides horizontal overflow WITHOUT
    creating a scroll container that would break position:sticky on nav/
    search bar. */
-html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter',system-ui,-apple-system,sans-serif;color:#fff;background:#091840;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:'cv11','ss01','ss03'}
+html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter',system-ui,-apple-system,sans-serif;color:#fff;background:var(--surface-base);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:'cv11','ss01','ss03'}
 /* Branded text selection so highlighting feels part of the UI, not the OS */
 ::selection{background:rgba(123,195,255,.35);color:#fff}
 
@@ -23,7 +23,7 @@ html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter'
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 214 73% 50%;        /* #2272dc */
+    --primary: 214 73% 50%;        /* var(--brand-primary) */
     --primary-foreground: 0 0% 100%;
     --secondary: 210 20% 96%;
     --secondary-foreground: 222 47% 11%;
@@ -132,7 +132,7 @@ body{
 .splash::before{
   top:-20%;left:-15%;
   width:80vmin;height:80vmin;
-  background:radial-gradient(circle,#2272dc 0%,#7b2cff 45%,transparent 70%);
+  background:radial-gradient(circle,var(--brand-primary) 0%,#7b2cff 45%,transparent 70%);
   animation:splashAuroraA 14s ease-in-out infinite;
 }
 .splash::after{
@@ -169,7 +169,7 @@ body{
   content:"";
   position:absolute;inset:-18px;
   border-radius:50%;
-  background:conic-gradient(from 0deg,#7bc3ff,#a855f7,#ec4899,#7bc3ff);
+  background:conic-gradient(from 0deg,var(--brand-primary-light),#a855f7,#ec4899,var(--brand-primary-light));
   animation:splashRingSpin 6s linear infinite;
   filter:blur(2px);
   opacity:.9;
@@ -201,7 +201,7 @@ body{
 .splash-title{
   font-family:'Fredoka',system-ui,sans-serif;
   font-size:2.4rem;font-weight:700;letter-spacing:7px;
-  background:linear-gradient(120deg,#ffffff 0%,#7bc3ff 40%,#a855f7 70%,#ffffff 100%);
+  background:linear-gradient(120deg,#ffffff 0%,var(--brand-primary-light) 40%,#a855f7 70%,#ffffff 100%);
   background-size:220% auto;
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
@@ -295,7 +295,7 @@ body{
   background:
     radial-gradient(1200px 600px at 20% -10%, rgba(74, 141, 255, 0.35) 0%, rgba(26, 82, 184, 0) 55%),
     radial-gradient(900px 500px at 90% 110%, rgba(168, 85, 247, 0.30) 0%, rgba(26, 82, 184, 0) 60%),
-    linear-gradient(145deg, #0b1e42 0%, #1452b4 55%, #1a52b8 100%);
+    linear-gradient(145deg, #0b1e42 0%, var(--brand-primary-dark) 55%, #1a52b8 100%);
   overflow:hidden;
   isolation:isolate;
 }
@@ -310,7 +310,7 @@ body{
 .login-aurora-a{
   top:-45%;left:-25%;
   width:80vmin;height:80vmin;
-  background:radial-gradient(circle,#2272dc 0%,#7b2cff 40%,transparent 68%);
+  background:radial-gradient(circle,var(--brand-primary) 0%,#7b2cff 40%,transparent 68%);
   opacity:.45;
   animation:loginAuroraA 16s ease-in-out infinite;
 }
@@ -400,7 +400,7 @@ body{
 .search-clear{
   position:absolute;right:12px;top:50%;transform:translateY(-50%);
   width:28px;height:28px;border-radius:50%;border:0;
-  background:#64748b;color:#fff;cursor:pointer;font-size:1.1rem;line-height:1;
+  background:var(--text-dim);color:#fff;cursor:pointer;font-size:1.1rem;line-height:1;
   display:flex;align-items:center;justify-content:center;transition:.2s;
 }
 .search-clear:hover{background:var(--text);transform:translateY(-50%) scale(1.1)}
@@ -640,7 +640,7 @@ body{
    dark the whole way so the white brand text, title and subtitle all clear
    WCAG 3:1 against the worst stop. Previous light end (#4a8dff ~ sky blue)
    sent large white text to 1.89:1. */
-.slide-default{background:linear-gradient(135deg,#091840 0%,#1452b4 55%,#2272dc 100%)}
+.slide-default{background:linear-gradient(135deg,var(--surface-base) 0%,var(--brand-primary-dark) 55%,var(--brand-primary) 100%)}
 .slide-art{position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.55;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
 
 .slider-nav{
@@ -735,7 +735,7 @@ body{
   padding:3px 8px;border-radius:6px;font-size:.55rem;font-weight:900;letter-spacing:.05em;color:#fff;
   box-shadow:0 2px 6px rgba(0,0,0,.3);
 }
-.gg-badge.hot{background:linear-gradient(135deg,#ef4444,#f59e0b)}
+.gg-badge.hot{background:linear-gradient(135deg,var(--danger),var(--warn))}
 .gg-badge.new{background:linear-gradient(135deg,var(--success),#059669)}
 .gg-badge.pop{background:linear-gradient(135deg,var(--brand-purple),var(--brand-pink))}
 .gg-badge.variants{background:linear-gradient(135deg,#6366f1,#8b5cf6);top:auto;bottom:8px;right:8px}
@@ -829,7 +829,7 @@ body{
 /* ═══════════ FOOTER ═══════════ */
 footer{
   margin-top:60px;padding:36px 24px 20px;
-  background:linear-gradient(180deg,#0f172a,#091840);
+  background:linear-gradient(180deg,var(--text),var(--surface-base));
   color:var(--ink-on-brand);
   border-top:1px solid var(--border);
   position:relative;z-index:1;
@@ -845,12 +845,12 @@ footer .col .brand-row img{width:34px;height:34px;border-radius:9px;object-fit:c
 footer .col .brand-row span{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:2px;color:#fff}
 footer .col p{font-size:.78rem;color:var(--ink-on-brand-mute);line-height:1.6;margin-bottom:10px;font-weight:500}
 footer .col a{display:block;color:var(--ink-on-brand-mute);font-size:.78rem;padding:4px 0;text-decoration:none;font-weight:600;transition:.2s}
-footer .col a:hover{color:#7bc3ff;padding-left:4px}
+footer .col a:hover{color:var(--brand-primary-light);padding-left:4px}
 footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center;color:var(--ink-on-brand-mute);font-size:.78rem;font-weight:600}
 .foot-bottom{padding-top:22px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center}
 .foot-copy{color:var(--ink-on-brand-mute);font-size:.82rem;font-weight:600;margin-bottom:10px}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
-.foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:10px 4px;display:inline-block;line-height:1}
+.foot-legal a{color:var(--brand-primary-light);font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:10px 4px;display:inline-block;line-height:1}
 .foot-legal a:hover{color:#a78bfa;text-decoration:underline}
 
 /* ═══════════ CS FLOATING ACTION BUTTON (WhatsApp) ═══════════
@@ -883,7 +883,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
      fight aurora detail behind it. Blur used to sit here but blur over
      content is slop (#46); the gradient alone gives the panel enough
      weight to hold the page. */
-  background:linear-gradient(180deg,#0e1f4d 0%,#091840 100%);
+  background:linear-gradient(180deg,#0e1f4d 0%,var(--surface-base) 100%);
   border:0;
   border-radius:22px;
   padding:40px clamp(20px,4vw,48px);
@@ -900,7 +900,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 }
 .legal-back:hover{
   background:rgba(123,195,255,.22);
-  border-color:#7bc3ff;
+  border-color:var(--brand-primary-light);
   transform:translateX(-2px);
 }
 .legal-back svg{stroke-width:2.6}
@@ -919,11 +919,11 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .legal-body p,.legal-body ul,.legal-body ol{max-width:68ch}
 .legal-body h2{
   font-family:'Fredoka',system-ui,sans-serif;font-size:1.22rem;font-weight:700;color:#fff;margin:40px 0 14px;letter-spacing:.1px;line-height:1.3;
-  padding-left:12px;border-left:3px solid #7bc3ff;
+  padding-left:12px;border-left:3px solid var(--brand-primary-light);
 }
 .legal-body h3{font-size:1rem;font-weight:700;color:#e2eaff;margin:28px 0 10px}
 .legal-body p{margin-bottom:16px}
-.legal-body a{color:#7bc3ff;text-decoration:none;font-weight:600;border-bottom:1px dotted rgba(123,195,255,.4);transition:.2s}
+.legal-body a{color:var(--brand-primary-light);text-decoration:none;font-weight:600;border-bottom:1px dotted rgba(123,195,255,.4);transition:.2s}
 .legal-body a:hover{color:#a78bfa;border-bottom-color:rgba(167,139,250,.6)}
 .legal-body ul,.legal-body ol{margin:0 0 16px 22px;padding:0}
 .legal-body li{margin-bottom:8px}

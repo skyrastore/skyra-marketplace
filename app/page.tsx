@@ -183,7 +183,7 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
                 ? "linear-gradient(135deg,#1d4ed8,#1e40af)"
                 : variant === "Gift"
                 ? "linear-gradient(135deg,#be185d,#7e22ce)"
-                : "linear-gradient(135deg,#475569,#334155)",
+                : "linear-gradient(135deg,#475569,var(--text-2))",
           }}
         >
           Via {variant === "Id" ? "ID" : variant}
@@ -422,7 +422,7 @@ function Home() {
                     <div className="slide-art"><Sparkles size={110} /></div>
                   </>
                 );
-                const bg = p.background_gradient || "linear-gradient(135deg,#1a52b8,#2272dc,#4a8dff)";
+                const bg = p.background_gradient || "linear-gradient(135deg,#1a52b8,var(--brand-primary),#4a8dff)";
                 return p.cta_url ? (
                   <Link key={i} href={p.cta_url} className="slide slide-link" style={{ background: bg }}>
                     {slideInner}

@@ -29,11 +29,11 @@ type Order = {
 type Filter = "all" | "pending" | "paid" | "done" | "failed";
 
 const STATUS_META: Record<string, { label: string; color: string; Icon: LucideIcon }> = {
-  pending_payment: { label: "Awaiting Payment", color: "#f59e0b", Icon: Clock },
+  pending_payment: { label: "Awaiting Payment", color: "var(--warn)", Icon: Clock },
   paid:           { label: "Payment Received", color: "#3b82f6", Icon: Wallet },
   fulfilling:     { label: "Processing",       color: "#8b5cf6", Icon: Settings },
-  done:           { label: "Completed",        color: "#10b981", Icon: CheckCircle2 },
-  failed:         { label: "Failed",           color: "#ef4444", Icon: XCircle },
+  done:           { label: "Completed",        color: "var(--success)", Icon: CheckCircle2 },
+  failed:         { label: "Failed",           color: "var(--danger)", Icon: XCircle },
   expired:        { label: "Expired",          color: "#9ca3af", Icon: Hourglass },
   cancelled:      { label: "Cancelled",        color: "#9ca3af", Icon: Ban },
 };
@@ -176,7 +176,7 @@ function OrderCard({ order }: { order: Order }) {
         borderRadius: 14,
         border: "1px solid #e2e8ff",
         padding: 14,
-        color: "#0f172a",
+        color: "var(--text)",
         textDecoration: "none",
         boxShadow: "0 6px 18px rgba(15,23,42,.06)",
         transition: "all .15s",
@@ -188,10 +188,10 @@ function OrderCard({ order }: { order: Order }) {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8, paddingLeft: 8 }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontWeight: 800, fontSize: ".95rem", color: "#0f172a", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <div style={{ fontWeight: 800, fontSize: ".95rem", color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {order.game_name}
           </div>
-          <div style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 600, marginTop: 2 }}>
+          <div style={{ fontSize: ".78rem", color: "var(--text-dim)", fontWeight: 600, marginTop: 2 }}>
             {order.product_name}{order.qty > 1 ? ` ×${order.qty}` : ""}
           </div>
         </div>
@@ -215,13 +215,13 @@ function OrderCard({ order }: { order: Order }) {
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px dashed #f1f5f9", paddingLeft: 8 }}>
-        <div style={{ fontSize: ".7rem", color: "#94a3b8", fontWeight: 600 }}>
+        <div style={{ fontSize: ".7rem", color: "var(--text-mute)", fontWeight: 600 }}>
           {dt} · {order.payment_method === "wallet" ? <Wallet size={10} style={{ display: "inline", verticalAlign: "-1px" }} /> : <CreditCard size={10} style={{ display: "inline", verticalAlign: "-1px" }} />} {methodLabel}
           {order.voucher_code && <> · <Ticket size={10} style={{ display: "inline", verticalAlign: "-1px" }} /> {order.voucher_code}</>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span style={{ fontWeight: 800, fontSize: ".95rem", color: "#0f172a" }}>{fmtIDR(order.total_idr)}</span>
-          <ChevronRight size={16} color="#94a3b8" />
+          <span style={{ fontWeight: 800, fontSize: ".95rem", color: "var(--text)" }}>{fmtIDR(order.total_idr)}</span>
+          <ChevronRight size={16} color="var(--text-mute)" />
         </div>
       </div>
     </Link>
@@ -268,12 +268,12 @@ function EmptyState({ text, cta }: { text: string; cta?: { label: string; href: 
           borderRadius: "50%",
           background: "linear-gradient(135deg,#f1f5f9,#e2e8f0)",
           display: "flex", alignItems: "center", justifyContent: "center",
-          color: "#94a3b8",
+          color: "var(--text-mute)",
         }}
       >
         <Package size={32} />
       </div>
-      <div style={{ color: "#64748b", fontSize: ".92rem", fontWeight: 600, lineHeight: 1.5, marginBottom: cta ? 16 : 0 }}>{text}</div>
+      <div style={{ color: "var(--text-dim)", fontSize: ".92rem", fontWeight: 600, lineHeight: 1.5, marginBottom: cta ? 16 : 0 }}>{text}</div>
       {cta && (
         <Link
           href={cta.href}

@@ -122,12 +122,12 @@ export default function SaldoPage() {
       <main style={{ minHeight: "calc(100dvh - 62px)", padding: "28px 16px 80px", background: "#f8fafc" }}>
         <div style={{ maxWidth: 680, margin: "0 auto" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg,#10b981,#059669)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(16,185,129,.3)" }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg,var(--success),#059669)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 20px rgba(16,185,129,.3)" }}>
               <Wallet size={22} />
             </div>
-            <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.6rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Skyra Wallet</h1>
+            <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.6rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>Skyra Wallet</h1>
           </div>
-          <p style={{ fontSize: ".88rem", color: "#64748b", marginBottom: 22, fontWeight: 500 }}>
+          <p style={{ fontSize: ".88rem", color: "var(--text-dim)", marginBottom: 22, fontWeight: 500 }}>
             Top up once, then skip the payment step on every checkout.
           </p>
 
@@ -182,8 +182,8 @@ export default function SaldoPage() {
 
           {/* History */}
           <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
-            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Transaction history</h2>
-            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 600 }}>({history.length} transactions)</span>
+            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>Transaction history</h2>
+            <span style={{ fontSize: ".72rem", color: "var(--text-mute)", fontWeight: 600 }}>({history.length} transactions)</span>
           </div>
 
           {loading ? (
@@ -236,10 +236,10 @@ export default function SaldoPage() {
               <>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
                   <div>
-                    <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>
+                    <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>
                       {manualOrder.method === "paypal" ? "PayPal payment" : "Wise / bank transfer"}
                     </h3>
-                    <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
+                    <p style={{ fontSize: ".78rem", color: "var(--text-dim)", fontWeight: 500, margin: 0 }}>
                       Transfer the exact amount below and WhatsApp the receipt to admin. Balance credits within 15 minutes of confirmation.
                     </p>
                   </div>
@@ -247,7 +247,7 @@ export default function SaldoPage() {
                 </div>
                 {manualOrder.method === "paypal" ? (
                   <>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>PAYPAL EMAIL</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: ".92rem", fontWeight: 700, color: "#1e293b", wordBreak: "break-all" }}>
@@ -258,7 +258,7 @@ export default function SaldoPage() {
                         <button onClick={copy(settings.paypal_email, "Email")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
                       )}
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT (incl. 5% + $0.30 fee)</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
@@ -272,15 +272,15 @@ export default function SaldoPage() {
                   </>
                 ) : (
                   <>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8 }}>
                       <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>BANK</div>
                       <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{settings.wise_bank || "Not configured"}</div>
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8 }}>
                       <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NAME</div>
                       <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{settings.wise_name || "Not configured"}</div>
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NUMBER</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1rem", fontWeight: 900, color: "#1a52b8", letterSpacing: ".04em" }}>{settings.wise_account || "Not configured"}</div>
@@ -289,7 +289,7 @@ export default function SaldoPage() {
                         <button onClick={copy(settings.wise_account, "Account")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
                       )}
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>Rp {manualOrder.idr.toLocaleString("id-ID")}</div>
@@ -314,8 +314,8 @@ export default function SaldoPage() {
               <>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div>
-                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose top-up amount</h3>
-                <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
+                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>Choose top-up amount</h3>
+                <p style={{ fontSize: ".78rem", color: "var(--text-dim)", fontWeight: 500, margin: 0 }}>
                   {paymentMethod === "doku" ? "QRIS / E-Wallet / Bank. Balance credits automatically." : "Transfer manually. Admin confirms within 15 minutes."}
                 </p>
               </div>
@@ -414,7 +414,7 @@ export default function SaldoPage() {
                       borderRadius: 11,
                       border: "1.5px solid #e2e8ff",
                       background: dokuEligible ? "#f8fafc" : "#f1f5f9",
-                      color: dokuEligible ? "#0f172a" : "#94a3b8",
+                      color: dokuEligible ? "var(--text)" : "var(--text-mute)",
                       fontFamily: "inherit",
                       fontSize: ".85rem",
                       fontWeight: 800,
@@ -431,7 +431,7 @@ export default function SaldoPage() {
                     <span>Rp {(amt / 1000) >= 1000 ? `${amt / 1_000_000}jt` : `${amt / 1000}k`}</span>
                     {pp && <span style={{ fontSize: ".65rem", color: "#1a52b8", fontWeight: 700 }}>{fmtUSD(pp.total)}</span>}
                     {dokuTotal !== null && <span style={{ fontSize: ".62rem", color: "#1a52b8", fontWeight: 700 }}>pay Rp {dokuTotal.toLocaleString("id-ID")}</span>}
-                    {paymentMethod === "doku" && !dokuEligible && <span style={{ fontSize: ".6rem", color: "#94a3b8", fontWeight: 700 }}>min Rp {(dokuCh!.minAmount! / 1000).toFixed(0)}k</span>}
+                    {paymentMethod === "doku" && !dokuEligible && <span style={{ fontSize: ".6rem", color: "var(--text-mute)", fontWeight: 700 }}>min Rp {(dokuCh!.minAmount! / 1000).toFixed(0)}k</span>}
                   </button>
                 );
               })}
@@ -444,7 +444,7 @@ export default function SaldoPage() {
               </label>
               <div style={{ display: "flex", gap: 8 }}>
                 <div style={{ flex: 1, display: "flex", alignItems: "center", background: "#fff", border: "1.5px solid #e2e8ff", borderRadius: 10, padding: "0 12px" }}>
-                  <span style={{ color: "#64748b", fontWeight: 700, fontSize: ".9rem" }}>Rp</span>
+                  <span style={{ color: "var(--text-dim)", fontWeight: 700, fontSize: ".9rem" }}>Rp</span>
                   <input
                     type="text"
                     inputMode="numeric"
@@ -459,7 +459,7 @@ export default function SaldoPage() {
                       fontFamily: "inherit",
                       fontSize: ".95rem",
                       fontWeight: 700,
-                      color: "#0f172a",
+                      color: "var(--text)",
                       outline: "none",
                     }}
                   />
@@ -509,7 +509,7 @@ export default function SaldoPage() {
 function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
   const isCredit = tx.amount_idr > 0;
   const Icon = isCredit ? ArrowDownRight : ArrowUpRight;
-  const color = isCredit ? "#10b981" : "#ef4444";
+  const color = isCredit ? "var(--success)" : "var(--danger)";
   const labelMap: Record<Tx["tx_type"], string> = {
     topup: "Top Up",
     spend: "Purchase",
@@ -526,11 +526,11 @@ function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
         <Icon size={18} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontSize: ".88rem", fontWeight: 700, color: "#0f172a" }}>{labelMap[tx.tx_type]}</div>
-        <div style={{ fontSize: ".74rem", color: "#64748b", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <div style={{ fontSize: ".88rem", fontWeight: 700, color: "var(--text)" }}>{labelMap[tx.tx_type]}</div>
+        <div style={{ fontSize: ".74rem", color: "var(--text-dim)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {tx.description || "—"}
         </div>
-        <div style={{ fontSize: ".68rem", color: "#94a3b8", fontWeight: 500, marginTop: 2, display: "flex", alignItems: "center", gap: 4 }}>
+        <div style={{ fontSize: ".68rem", color: "var(--text-mute)", fontWeight: 500, marginTop: 2, display: "flex", alignItems: "center", gap: 4 }}>
           <Clock size={10} /> {dt}
         </div>
       </div>
@@ -538,7 +538,7 @@ function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
         <div style={{ fontSize: ".92rem", fontWeight: 800, color }}>
           {isCredit ? "+" : ""}Rp {Math.abs(tx.amount_idr).toLocaleString("id-ID")}
         </div>
-        <div style={{ fontSize: ".7rem", color: "#94a3b8", fontWeight: 600 }}>
+        <div style={{ fontSize: ".7rem", color: "var(--text-mute)", fontWeight: 600 }}>
           Balance: Rp {tx.balance_after.toLocaleString("id-ID")}
         </div>
       </div>
@@ -548,7 +548,7 @@ function TxRow({ tx, isLast }: { tx: Tx; isLast: boolean }) {
 
 function EmptyState({ text }: { text: string }) {
   return (
-    <div style={{ padding: "40px 20px", textAlign: "center", color: "#94a3b8", fontSize: ".9rem", fontWeight: 500, background: "#fff", borderRadius: 16, border: "1px dashed #e2e8ff" }}>
+    <div style={{ padding: "40px 20px", textAlign: "center", color: "var(--text-mute)", fontSize: ".9rem", fontWeight: 500, background: "#fff", borderRadius: 16, border: "1px dashed #e2e8ff" }}>
       {text}
     </div>
   );

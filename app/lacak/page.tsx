@@ -51,7 +51,7 @@ export default function LacakPage() {
               alignItems: "center",
               justifyContent: "center",
               width: 72, height: 72, borderRadius: 20,
-              background: "linear-gradient(135deg,#1452b4,#2272dc)",
+              background: "linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary))",
               color: "#fff",
               marginBottom: 16,
               boxShadow: "0 14px 40px rgba(34,114,220,.4)",
@@ -94,7 +94,7 @@ export default function LacakPage() {
               fontSize: ".82rem",
               fontWeight: 800,
               marginBottom: 8,
-              color: "#334155",
+              color: "var(--text-2)",
               letterSpacing: ".02em",
             }}
           >
@@ -107,7 +107,7 @@ export default function LacakPage() {
                 left: 14,
                 top: "50%",
                 transform: "translateY(-50%)",
-                color: "#94a3b8",
+                color: "var(--text-mute)",
                 display: "flex",
                 alignItems: "center",
               }}
@@ -127,8 +127,8 @@ export default function LacakPage() {
                 padding: "14px 16px 14px 44px",
                 borderRadius: 12,
                 background: "#f8fafc",
-                border: `1.5px solid ${isValid ? "#10b981" : "#e2e8ff"}`,
-                color: "#0f172a",
+                border: `1.5px solid ${isValid ? "var(--success)" : "#e2e8ff"}`,
+                color: "var(--text)",
                 fontFamily: "'Inter', system-ui, sans-serif",
                 fontSize: "1rem",
                 fontWeight: 700,
@@ -142,7 +142,7 @@ export default function LacakPage() {
             style={{
               marginTop: 8,
               fontSize: ".72rem",
-              color: isValid ? "#059669" : "#64748b",
+              color: isValid ? "#059669" : "var(--text-dim)",
               fontWeight: 600,
               minHeight: 16,
             }}
@@ -165,8 +165,8 @@ export default function LacakPage() {
               borderRadius: 12,
               background: loading
                 ? "#e2e8ff"
-                : "linear-gradient(135deg,#1452b4,#2272dc,#4a8dff)",
-              color: loading ? "#64748b" : "#fff",
+                : "linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary),#4a8dff)",
+              color: loading ? "var(--text-dim)" : "#fff",
               fontFamily: "'Fredoka', system-ui, sans-serif",
               fontSize: ".98rem",
               fontWeight: 600,

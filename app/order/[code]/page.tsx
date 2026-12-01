@@ -55,7 +55,7 @@ const STATUS_INFO: Record<string, { label: string; Icon: LucideIcon; color: stri
   pending_payment: {
     label: "Awaiting Payment",
     Icon: Clock,
-    color: "#f59e0b",
+    color: "var(--warn)",
     desc: "Please complete the payment so we can process your order.",
   },
   paid: {
@@ -73,13 +73,13 @@ const STATUS_INFO: Record<string, { label: string; Icon: LucideIcon; color: stri
   done: {
     label: "Completed",
     Icon: CheckCircle2,
-    color: "#10b981",
+    color: "var(--success)",
     desc: "Order complete! Check your game account — items have arrived.",
   },
   failed: {
     label: "Failed",
     Icon: XCircle,
-    color: "#ef4444",
+    color: "var(--danger)",
     desc: "The order failed to process. Contact the admin for a refund or retry.",
   },
   expired: {
@@ -158,17 +158,17 @@ export default function OrderStatusPage() {
   }, [order, reviewChecked]);
 
   if (loading) {
-    return <div style={{ textAlign: "center", padding: 80, color: "#0f172a", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
+    return <div style={{ textAlign: "center", padding: 80, color: "var(--text)", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
   }
 
   if (notFound) {
     return (
-      <div style={{ textAlign: "center", padding: 80, color: "#0f172a" }}>
+      <div style={{ textAlign: "center", padding: 80, color: "var(--text)" }}>
         <h2 style={{ fontFamily: "'Fredoka'", marginBottom: 16 }}>{t("status.not_found_title")}</h2>
         <div style={{ fontSize: ".9rem", opacity: .75, marginBottom: 20 }}>
           {t("status.not_found_desc")} <code>{params.code}</code>
         </div>
-        <Link href="/" style={{ color: "#2272dc", fontWeight: 700 }}>{t("nav.back_home")}</Link>
+        <Link href="/" style={{ color: "var(--brand-primary)", fontWeight: 700 }}>{t("nav.back_home")}</Link>
       </div>
     );
   }
@@ -198,7 +198,7 @@ export default function OrderStatusPage() {
             border: `2px solid ${status.color}50`,
             borderRadius: 20,
             marginBottom: 20,
-            color: "#0f172a",
+            color: "var(--text)",
             boxShadow: `0 10px 40px ${status.color}30`,
           }}
         >
@@ -241,7 +241,7 @@ export default function OrderStatusPage() {
             background: "#ffffff",
             border: "1px solid #e2e8ff",
             borderRadius: 16,
-            color: "#0f172a",
+            color: "var(--text)",
             boxShadow: "0 10px 30px rgba(15,23,42,.18)",
             marginBottom: 20,
           }}
@@ -263,10 +263,10 @@ export default function OrderStatusPage() {
           ].map(([k, v]) => (
             <div
               key={k}
-              style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", fontSize: ".85rem", fontWeight: 600, color: "#334155", borderBottom: "1px dashed #e2e8ff" }}
+              style={{ display: "flex", justifyContent: "space-between", padding: "8px 0", fontSize: ".85rem", fontWeight: 600, color: "var(--text-2)", borderBottom: "1px dashed #e2e8ff" }}
             >
               <span>{k}</span>
-              <span style={{ color: "#0f172a", fontWeight: 700, textAlign: "right" }}>{v}</span>
+              <span style={{ color: "var(--text)", fontWeight: 700, textAlign: "right" }}>{v}</span>
             </div>
           ))}
           <div
@@ -280,7 +280,7 @@ export default function OrderStatusPage() {
             }}
           >
             <span>{t("detail.total")}</span>
-            <span style={{ color: "#2272dc", fontSize: "1.2rem" }}>{fmtIDR(order!.total_idr)}</span>
+            <span style={{ color: "var(--brand-primary)", fontSize: "1.2rem" }}>{fmtIDR(order!.total_idr)}</span>
           </div>
         </div>
 
@@ -294,7 +294,7 @@ export default function OrderStatusPage() {
               padding: "20px 22px",
               borderRadius: 14,
               background: "linear-gradient(135deg,#fef3c7,#fde68a)",
-              border: "1.5px solid #f59e0b",
+              border: "1.5px solid var(--warn)",
               boxShadow: "0 8px 24px rgba(245,158,11,.25)",
             }}
           >
@@ -311,7 +311,7 @@ export default function OrderStatusPage() {
                 padding: "14px 16px",
                 borderRadius: 10,
                 background: "#fff",
-                border: "1px dashed #f59e0b",
+                border: "1px dashed var(--warn)",
                 fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace",
                 fontSize: "1.15rem",
                 fontWeight: 800,
@@ -359,7 +359,7 @@ export default function OrderStatusPage() {
           <div style={{ marginBottom: 14 }}>
             {existingReview ? (
               <>
-                <div style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 700, marginBottom: 8, letterSpacing: ".04em" }}>
+                <div style={{ fontSize: ".78rem", color: "var(--text-dim)", fontWeight: 700, marginBottom: 8, letterSpacing: ".04em" }}>
                   YOUR REVIEW
                 </div>
                 <ReviewCard review={existingReview} />
@@ -401,13 +401,13 @@ export default function OrderStatusPage() {
                 <div style={{ fontSize: ".72rem", fontWeight: 800, color: "#78350f", letterSpacing: ".08em", marginBottom: 10 }}>
                   💳 {isPayPal ? "PAYPAL PAYMENT" : "WISE / BANK TRANSFER"}
                 </div>
-                <div style={{ fontSize: ".84rem", color: "#334155", fontWeight: 500, lineHeight: 1.6, marginBottom: 12 }}>
+                <div style={{ fontSize: ".84rem", color: "var(--text-2)", fontWeight: 500, lineHeight: 1.6, marginBottom: 12 }}>
                   Transfer the exact amount below. Reply to the admin on WhatsApp with your receipt. We verify within 15 minutes.
                 </div>
 
                 {isPayPal ? (
                   <>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>PAYPAL EMAIL</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: ".92rem", fontWeight: 700, color: "#1e293b", wordBreak: "break-all" }}>
@@ -418,7 +418,7 @@ export default function OrderStatusPage() {
                         <button onClick={copy(paypalEmail, "Email")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
                       )}
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT (incl. 5% + $0.30 fee)</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
@@ -430,15 +430,15 @@ export default function OrderStatusPage() {
                   </>
                 ) : (
                   <>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8 }}>
                       <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>BANK</div>
                       <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{wiseBank || "Not configured"}</div>
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8 }}>
                       <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NAME</div>
                       <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{wiseName || "Not configured"}</div>
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NUMBER</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1rem", fontWeight: 900, color: "#1a52b8", letterSpacing: ".04em" }}>
@@ -449,7 +449,7 @@ export default function OrderStatusPage() {
                         <button onClick={copy(wiseAccount, "Account")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
                       )}
                     </div>
-                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed var(--warn)", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
                       <div>
                         <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT</div>
                         <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
@@ -541,7 +541,7 @@ export default function OrderStatusPage() {
               borderRadius: 12,
               background: "#f8fafc",
               border: "1px solid #e2e8ff",
-              color: "#0f172a",
+              color: "var(--text)",
               textAlign: "center",
               fontFamily: "'Fredoka'",
               fontWeight: 600,

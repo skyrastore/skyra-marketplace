@@ -292,13 +292,13 @@ export default function GameDetailPage() {
   }, [game]);
 
   if (loading) {
-    return <div style={{ textAlign: "center", padding: 80, color: "#0f172a", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
+    return <div style={{ textAlign: "center", padding: 80, color: "var(--text)", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
   }
   if (!game) {
     return (
-      <div style={{ textAlign: "center", padding: 80, color: "#0f172a" }}>
+      <div style={{ textAlign: "center", padding: 80, color: "var(--text)" }}>
         <h2 style={{ fontFamily: "'Fredoka'", marginBottom: 16 }}>{t("status.not_found_title")}</h2>
-        <Link href="/" style={{ color: "#2272dc" }}>{t("nav.back_home")}</Link>
+        <Link href="/" style={{ color: "var(--brand-primary)" }}>{t("nav.back_home")}</Link>
       </div>
     );
   }
@@ -431,7 +431,7 @@ export default function GameDetailPage() {
                 border: "1px solid #e2e8ff",
                 borderRadius: 20,
                 marginBottom: 28,
-                color: "#0f172a",
+                color: "var(--text)",
                 boxShadow: "0 12px 36px rgba(15,23,42,.22)",
               }}
             >
@@ -506,7 +506,7 @@ export default function GameDetailPage() {
               marginBottom: 24,
               padding: "14px 18px",
               borderRadius: 14,
-              background: "linear-gradient(135deg,#fbbf24,#f59e0b,#d97706)",
+              background: "linear-gradient(135deg,#fbbf24,var(--warn),#d97706)",
               color: "#fff",
               boxShadow: "0 8px 24px rgba(245,158,11,.35)",
               display: "flex",
@@ -555,7 +555,7 @@ export default function GameDetailPage() {
                   border: "1px solid #e2e8ff",
                   borderRadius: 16,
                   marginBottom: 20,
-                  color: "#0f172a",
+                  color: "var(--text)",
                   boxShadow: "0 10px 30px rgba(15,23,42,.18)",
                 }}
               >
@@ -568,7 +568,7 @@ export default function GameDetailPage() {
                     return (
                     <div key={f.key}>
                       <label
-                        style={{ display: "block", fontSize: ".78rem", fontWeight: 700, marginBottom: 6, color: "#334155" }}
+                        style={{ display: "block", fontSize: ".78rem", fontWeight: 700, marginBottom: 6, color: "var(--text-2)" }}
                       >
                         {f.label}
                       </label>
@@ -589,8 +589,8 @@ export default function GameDetailPage() {
                           padding: isPassword ? "12px 44px 12px 14px" : "12px 14px",
                           borderRadius: 10,
                           background: err ? "#fff1f2" : "#f8fafc",
-                          border: err ? "1.5px solid #ef4444" : "1px solid #e2e8ff",
-                          color: "#0f172a",
+                          border: err ? "1.5px solid var(--danger)" : "1px solid #e2e8ff",
+                          color: "var(--text)",
                           fontFamily: "inherit",
                           fontSize: ".88rem",
                           fontWeight: 600,
@@ -608,7 +608,7 @@ export default function GameDetailPage() {
                                 style={{
                                   ...sharedStyle,
                                   background: "#eef2ff",
-                                  color: "#334155",
+                                  color: "var(--text-2)",
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "space-between",
@@ -618,7 +618,7 @@ export default function GameDetailPage() {
                                 aria-label={`${f.label}: ${lockedValue} (locked)`}
                               >
                                 <span>{lockedValue}</span>
-                                <Lock size={14} color="#64748b" aria-hidden />
+                                <Lock size={14} color="var(--text-dim)" aria-hidden />
                               </div>
                             ) : hasOptions ? (
                               <select
@@ -667,7 +667,7 @@ export default function GameDetailPage() {
                                   borderRadius: 8,
                                   border: 0,
                                   background: "transparent",
-                                  color: "#64748b",
+                                  color: "var(--text-dim)",
                                   cursor: "pointer",
                                   display: "flex",
                                   alignItems: "center",
@@ -721,10 +721,10 @@ export default function GameDetailPage() {
                   style={{
                     padding: 22,
                     background: "#ffffff",
-                    border: packageError ? "1.5px solid #ef4444" : "1px solid #e2e8ff",
+                    border: packageError ? "1.5px solid var(--danger)" : "1px solid #e2e8ff",
                     borderRadius: 16,
                     marginBottom: 20,
-                    color: "#0f172a",
+                    color: "var(--text)",
                     boxShadow: "0 10px 30px rgba(15,23,42,.18)",
                   }}
                 >
@@ -761,7 +761,7 @@ export default function GameDetailPage() {
                               borderRadius: 99,
                               border: on ? "1.5px solid transparent" : "1px solid #e2e8ff",
                               background: on
-                                ? "linear-gradient(135deg,#091840,#1452b4,#1a52b8)"
+                                ? "linear-gradient(135deg,var(--surface-base),var(--brand-primary-dark),#1a52b8)"
                                 : "#fff",
                               color: on ? "#fff" : "#1e293b",
                               boxShadow: on ? "0 4px 12px rgba(26,82,184,.4)" : "none",
@@ -826,9 +826,9 @@ export default function GameDetailPage() {
                             style={{
                               padding: "12px 14px",
                               borderRadius: 12,
-                              border: isSelected ? "2px solid #2272dc" : "1px solid #e2e8ff",
+                              border: isSelected ? "2px solid var(--brand-primary)" : "1px solid #e2e8ff",
                               background: isSelected ? "linear-gradient(135deg,#eff6ff,#dbeafe)" : "#f8fafc",
-                              color: "#0f172a",
+                              color: "var(--text)",
                               cursor: "pointer",
                               fontFamily: "inherit",
                               textAlign: "left",
@@ -846,7 +846,7 @@ export default function GameDetailPage() {
                                   position: "absolute",
                                   top: -6,
                                   right: -6,
-                                  background: "linear-gradient(135deg,#ef4444,#f59e0b)",
+                                  background: "linear-gradient(135deg,var(--danger),var(--warn))",
                                   color: "#fff",
                                   fontSize: ".55rem",
                                   fontWeight: 900,
@@ -876,7 +876,7 @@ export default function GameDetailPage() {
                               {itemImg ? (
                                 <img src={itemImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                               ) : (
-                                <cat.Icon size={20} strokeWidth={2.2} color={isSelected ? "#fff" : "#2272dc"} />
+                                <cat.Icon size={20} strokeWidth={2.2} color={isSelected ? "#fff" : "var(--brand-primary)"} />
                               )}
                             </div>
                             <div style={{ flex: 1, minWidth: 0 }}>
@@ -884,7 +884,7 @@ export default function GameDetailPage() {
                                 style={{
                                   fontSize: ".9rem",
                                   fontWeight: 700,
-                                  color: "#0f172a",
+                                  color: "var(--text)",
                                   lineHeight: 1.25,
                                   marginBottom: 2,
                                   overflow: "hidden",
@@ -907,7 +907,7 @@ export default function GameDetailPage() {
                               >
                                 {fmtIDR(effectivePriceOf(p))}
                                 {isVipEligibleGame && p.price_vip_idr && p.price_vip_idr !== p.price_idr && (
-                                  <span style={{ fontSize: ".65rem", fontWeight: 600, color: "#94a3b8", textDecoration: "line-through" }}>
+                                  <span style={{ fontSize: ".65rem", fontWeight: 600, color: "var(--text-mute)", textDecoration: "line-through" }}>
                                     {fmtIDR(p.price_idr)}
                                   </span>
                                 )}
@@ -930,7 +930,7 @@ export default function GameDetailPage() {
                   background: "#ffffff",
                   border: "1px solid #e2e8ff",
                   borderRadius: 16,
-                  color: "#0f172a",
+                  color: "var(--text)",
                   boxShadow: "0 10px 30px rgba(15,23,42,.18)",
                   marginBottom: 20,
                 }}
@@ -938,7 +938,7 @@ export default function GameDetailPage() {
                 <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 6, display: "flex", alignItems: "center", gap: 6 }}>
                   <Package size={14} /> {t("detail.qty")}
                 </h3>
-                <div style={{ fontSize: ".75rem", color: "#64748b", marginBottom: 12, fontWeight: 600 }}>
+                <div style={{ fontSize: ".75rem", color: "var(--text-dim)", marginBottom: 12, fontWeight: 600 }}>
                   Need more than one? Just set the quantity. We process them in one batch.
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -950,7 +950,7 @@ export default function GameDetailPage() {
                       width: 44, height: 44, borderRadius: 10,
                       border: "1px solid #e2e8ff",
                       background: qty <= 1 ? "#f1f5f9" : "#fff",
-                      color: qty <= 1 ? "#cbd5e1" : "#0f172a",
+                      color: qty <= 1 ? "#cbd5e1" : "var(--text)",
                       cursor: qty <= 1 ? "not-allowed" : "pointer",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       fontFamily: "inherit",
@@ -961,7 +961,7 @@ export default function GameDetailPage() {
                   <div
                     style={{
                       minWidth: 60, textAlign: "center",
-                      fontSize: "1.3rem", fontWeight: 800, color: "#0f172a",
+                      fontSize: "1.3rem", fontWeight: 800, color: "var(--text)",
                       fontFamily: "'Fredoka'",
                     }}
                   >
@@ -975,7 +975,7 @@ export default function GameDetailPage() {
                       width: 44, height: 44, borderRadius: 10,
                       border: "1px solid #e2e8ff",
                       background: qty >= 100 ? "#f1f5f9" : "#fff",
-                      color: qty >= 100 ? "#cbd5e1" : "#0f172a",
+                      color: qty >= 100 ? "#cbd5e1" : "var(--text)",
                       cursor: qty >= 100 ? "not-allowed" : "pointer",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       fontFamily: "inherit",
@@ -983,7 +983,7 @@ export default function GameDetailPage() {
                   >
                     <Plus size={18} />
                   </button>
-                  <div style={{ marginLeft: "auto", fontSize: ".9rem", fontWeight: 700, color: "#64748b" }}>
+                  <div style={{ marginLeft: "auto", fontSize: ".9rem", fontWeight: 700, color: "var(--text-dim)" }}>
                     {qty} × {fmtIDR(selectedPrice)} = <span style={{ color: "#1a52b8", fontWeight: 800 }}>{fmtIDR(subtotal)}</span>
                   </div>
                 </div>
@@ -991,7 +991,7 @@ export default function GameDetailPage() {
             )}
 
             {/* Contact: WhatsApp (w/ country code) or Email */}
-            <div style={contactError ? { border: "1.5px solid #ef4444", borderRadius: 16, padding: 2 } : undefined}>
+            <div style={contactError ? { border: "1.5px solid var(--danger)", borderRadius: 16, padding: 2 } : undefined}>
               <ContactInput value={contact} onChange={setContact} />
             </div>
             {contactError && (
@@ -1007,7 +1007,7 @@ export default function GameDetailPage() {
                 background: "#ffffff",
                 border: "1.5px solid rgba(168,85,247,.35)",
                 borderRadius: 16,
-                color: "#0f172a",
+                color: "var(--text)",
                 boxShadow: "0 10px 30px rgba(15,23,42,.18)",
                 marginBottom: 20,
               }}
@@ -1036,7 +1036,7 @@ export default function GameDetailPage() {
                       borderRadius: 10,
                       background: "#faf5ff",
                       border: "1.5px solid rgba(168,85,247,.35)",
-                      color: "#0f172a",
+                      color: "var(--text)",
                       fontFamily: "inherit",
                       fontSize: ".85rem",
                       fontWeight: 700,
@@ -1077,7 +1077,7 @@ export default function GameDetailPage() {
                     borderRadius: 10,
                     background: "#f8fafc",
                     border: "1.5px solid rgba(168,85,247,.35)",
-                    color: "#0f172a",
+                    color: "var(--text)",
                     fontFamily: "inherit",
                     fontSize: ".9rem",
                     fontWeight: 700,
@@ -1093,7 +1093,7 @@ export default function GameDetailPage() {
                       padding: "0 18px",
                       borderRadius: 10,
                       border: 0,
-                      background: "#ef4444",
+                      background: "var(--danger)",
                       color: "#fff",
                       fontFamily: "inherit",
                       fontWeight: 800,
@@ -1151,14 +1151,14 @@ export default function GameDetailPage() {
                 background: "#ffffff",
                 border: "1px solid #e2e8ff",
                 borderRadius: 16,
-                color: "#0f172a",
+                color: "var(--text)",
                 boxShadow: "0 10px 30px rgba(15,23,42,.18)",
               }}
             >
               <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 6 }}>
                 <Pencil size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> {t("detail.notes")} <span style={{ fontSize: ".7rem", opacity: .7, fontFamily: "inherit" }}>({t("detail.optional")})</span>
               </h3>
-              <div style={{ fontSize: ".75rem", color: "#64748b", marginBottom: 10, fontWeight: 600 }}>
+              <div style={{ fontSize: ".75rem", color: "var(--text-dim)", marginBottom: 10, fontWeight: 600 }}>
                 {t("detail.notes_hint")}
               </div>
               <textarea
@@ -1173,7 +1173,7 @@ export default function GameDetailPage() {
                   borderRadius: 10,
                   background: "#f8fafc",
                   border: "1px solid #e2e8ff",
-                  color: "#0f172a",
+                  color: "var(--text)",
                   fontFamily: "inherit",
                   fontSize: ".88rem",
                   fontWeight: 600,
@@ -1182,7 +1182,7 @@ export default function GameDetailPage() {
                   minHeight: 70,
                 }}
               />
-              <div style={{ fontSize: ".72rem", color: "#64748b", marginTop: 4, textAlign: "right" }}>
+              <div style={{ fontSize: ".72rem", color: "var(--text-dim)", marginTop: 4, textAlign: "right" }}>
                 {notes.length}/300
               </div>
             </div>
@@ -1198,7 +1198,7 @@ export default function GameDetailPage() {
                 background: "#ffffff",
                 border: "1px solid #c7d4f0",
                 borderRadius: 16,
-                color: "#0f172a",
+                color: "var(--text)",
                 boxShadow: "0 14px 40px rgba(15,23,42,.25)",
                 animation: "fadeInUp .35s ease",
               }}
@@ -1225,9 +1225,9 @@ export default function GameDetailPage() {
               ].map(([k, v]) => {
                 const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
                 return (
-                  <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", fontSize: ".86rem", fontWeight: 700, color: "#334155" }}>
+                  <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", fontSize: ".86rem", fontWeight: 700, color: "var(--text-2)" }}>
                     <span>{k}</span>
-                    <span style={{ color: isDiscount ? "#10b981" : "#0f172a", fontWeight: 800 }}>{v}</span>
+                    <span style={{ color: isDiscount ? "var(--success)" : "var(--text)", fontWeight: 800 }}>{v}</span>
                   </div>
                 );
               })}
@@ -1243,7 +1243,7 @@ export default function GameDetailPage() {
                 }}
               >
                 <span>{t("detail.total")}</span>
-                <span style={{ color: "#2272dc", fontSize: "1.3rem" }}>{fmtIDR(finalPrice)}</span>
+                <span style={{ color: "var(--brand-primary)", fontSize: "1.3rem" }}>{fmtIDR(finalPrice)}</span>
               </div>
 
               {/* Payment Method Picker — 3 tabs: LOCAL / INTERNATIONAL /
@@ -1278,7 +1278,7 @@ export default function GameDetailPage() {
                       borderRadius: 8,
                       border: 0,
                       background: activeTab === id ? "#fff" : "transparent",
-                      color: enabled ? (activeTab === id ? "#1a52b8" : "#475569") : "#94a3b8",
+                      color: enabled ? (activeTab === id ? "#1a52b8" : "#475569") : "var(--text-mute)",
                       fontFamily: "inherit",
                       fontSize: ".78rem",
                       fontWeight: 800,
@@ -1336,8 +1336,8 @@ export default function GameDetailPage() {
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img src={c.icon} alt={c.label} style={{ height: 20, maxWidth: "80%", objectFit: "contain", filter: eligible ? "none" : "grayscale(100%)" }} />
-                                  <span style={{ fontSize: ".66rem", fontWeight: 700, color: eligible ? "#1e293b" : "#94a3b8", textAlign: "center", lineHeight: 1.1 }}>{c.label}</span>
-                                  <span style={{ fontSize: ".6rem", fontWeight: 700, color: eligible ? "#1a52b8" : "#94a3b8" }}>
+                                  <span style={{ fontSize: ".66rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)", textAlign: "center", lineHeight: 1.1 }}>{c.label}</span>
+                                  <span style={{ fontSize: ".6rem", fontWeight: 700, color: eligible ? "#1a52b8" : "var(--text-mute)" }}>
                                     {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
                                   </span>
                                 </button>
@@ -1348,7 +1348,7 @@ export default function GameDetailPage() {
                               picked tile is ineligible (edge: customer chose
                               VA, then voucher brought price below min). */}
                           {isChannelEligible(picked, finalPrice) && (
-                            <div style={{ marginTop: 10, padding: "10px 12px", background: "#f8fafc", border: "1px solid #e2e8ff", borderRadius: 10, fontSize: ".78rem", color: "#334155" }}>
+                            <div style={{ marginTop: 10, padding: "10px 12px", background: "#f8fafc", border: "1px solid #e2e8ff", borderRadius: 10, fontSize: ".78rem", color: "var(--text-2)" }}>
                               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
                                 <span>Subtotal</span>
                                 <span style={{ fontWeight: 700 }}>{fmtIDR(finalPrice)}</span>
@@ -1358,7 +1358,7 @@ export default function GameDetailPage() {
                                 <span style={{ fontWeight: 700 }}>+{fmtIDR(pickedFee)}</span>
                               </div>
                               <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 6, borderTop: "1px dashed #cbd5e1", fontSize: ".86rem" }}>
-                                <span style={{ fontWeight: 800, color: "#0f172a" }}>Total</span>
+                                <span style={{ fontWeight: 800, color: "var(--text)" }}>Total</span>
                                 <span style={{ fontWeight: 900, color: "#1a52b8" }}>{fmtIDR(pickedTotal)}</span>
                               </div>
                             </div>
@@ -1445,8 +1445,8 @@ export default function GameDetailPage() {
                   borderRadius: 12,
                   background: paying
                     ? "#e2e8ff"
-                    : "linear-gradient(135deg,#1452b4,#2272dc,#4a8dff)",
-                  color: paying ? "#64748b" : "#fff",
+                    : "linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary),#4a8dff)",
+                  color: paying ? "var(--text-dim)" : "#fff",
                   fontFamily: "'Fredoka'",
                   fontSize: ".98rem",
                   fontWeight: 600,
@@ -1470,7 +1470,7 @@ export default function GameDetailPage() {
                   background: "rgba(123,195,255,.12)",
                   border: "1px solid #e2e8ff",
                   fontSize: ".72rem",
-                  color: "#334155",
+                  color: "var(--text-2)",
                   fontWeight: 600,
                   lineHeight: 1.45,
                 }}
@@ -1552,7 +1552,7 @@ export default function GameDetailPage() {
         }
         .sticky-pay-vip {
           display: inline-flex; align-items: center; gap: 4px;
-          background: linear-gradient(90deg, #fbbf24, #f59e0b);
+          background: linear-gradient(90deg, #fbbf24, var(--warn));
           color: #78350f;
           font-size: 10px; font-weight: 800; letter-spacing: .04em;
           padding: 2px 8px; border-radius: 6px;
@@ -1560,19 +1560,19 @@ export default function GameDetailPage() {
           margin-bottom: 2px;
         }
         .sticky-pay-pack {
-          font-size: 12px; font-weight: 700; color: #0f172a;
+          font-size: 12px; font-weight: 700; color: var(--text);
           line-height: 1.2;
           overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
         .sticky-pay-total {
-          font-size: 19px; font-weight: 900; color: #2272dc;
+          font-size: 19px; font-weight: 900; color: var(--brand-primary);
           letter-spacing: -0.02em;
           font-variant-numeric: tabular-nums;
         }
         .sticky-pay-btn {
           display: flex; align-items: center; gap: 6px;
           padding: 13px 20px;
-          background: linear-gradient(135deg, #091840, #1452b4, #1a52b8);
+          background: linear-gradient(135deg, var(--surface-base), var(--brand-primary-dark), #1a52b8);
           color: #fff; border: 0; border-radius: 12px;
           font-family: inherit; font-weight: 800; font-size: 14px;
           cursor: pointer;
@@ -1622,8 +1622,8 @@ function ReviewsSection({ gameSlug }: { gameSlug: string }) {
         border: "1px solid #e2e8ff", boxShadow: "0 10px 30px rgba(15,23,42,.18)",
       }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16, flexWrap: "wrap", gap: 10 }}>
-          <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.2rem", color: "#0f172a", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Star size={18} fill="#f59e0b" color="#f59e0b" /> Customer Reviews
+          <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.2rem", color: "var(--text)", margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
+            <Star size={18} fill="var(--warn)" color="var(--warn)" /> Customer Reviews
           </h3>
           {data.avg !== null && (
             <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "linear-gradient(135deg,#fef3c7,#fde68a)", padding: "8px 14px", borderRadius: 12 }}>

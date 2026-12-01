@@ -60,10 +60,10 @@ export default function LoginPage() {
             <ArrowLeft size={14} /> Home
           </Link>
 
-          <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.8rem", fontWeight: 700, color: "#0f172a", marginBottom: 6 }}>
+          <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.8rem", fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>
             Log in to Skyra
           </h1>
-          <p style={{ fontSize: ".9rem", color: "#64748b", marginBottom: 28, fontWeight: 500 }}>
+          <p style={{ fontSize: ".9rem", color: "var(--text-dim)", marginBottom: 28, fontWeight: 500 }}>
             Sign in for order history, personal vouchers, and faster checkout.
           </p>
 
@@ -76,7 +76,7 @@ export default function LoginPage() {
               borderRadius: 12,
               border: "1px solid #e2e8ff",
               background: "#fff",
-              color: "#0f172a",
+              color: "var(--text)",
               fontFamily: "inherit",
               fontSize: ".95rem",
               fontWeight: 700,
@@ -102,7 +102,7 @@ export default function LoginPage() {
 
           <div style={{ textAlign: "center", margin: "22px 0 18px", display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
-            <span style={{ fontSize: ".72rem", color: "#64748b", fontWeight: 700, letterSpacing: ".5px" }}>OR</span>
+            <span style={{ fontSize: ".72rem", color: "var(--text-dim)", fontWeight: 700, letterSpacing: ".5px" }}>OR</span>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
           </div>
 
@@ -150,7 +150,7 @@ function Benefit({ Icon, text }: { Icon: LucideIcon; text: string }) {
       <div style={{ width: 28, height: 28, borderRadius: 7, background: "#dbeafe", color: "#2970ff", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Icon size={14} />
       </div>
-      <span style={{ fontSize: ".67rem", color: "#334155", fontWeight: 700, textAlign: "center", lineHeight: 1.2 }}>{text}</span>
+      <span style={{ fontSize: ".67rem", color: "var(--text-2)", fontWeight: 700, textAlign: "center", lineHeight: 1.2 }}>{text}</span>
     </div>
   );
 }
