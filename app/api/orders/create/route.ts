@@ -350,8 +350,9 @@ export async function POST(req: Request) {
       });
       paymentUrl = checkout.paymentUrl;
     } catch (err) {
-      console.error("DOKU checkout error:", err);
-      return NextResponse.json({ error: "Failed to create payment session. Please try again in a moment." }, { status: 502 });
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error("DOKU checkout error:", msg);
+      return NextResponse.json({ error: `DOKU: ${msg}` }, { status: 502 });
     }
 
     // midtrans_snap_token column reused for DOKU payment URL (schema kept stable
