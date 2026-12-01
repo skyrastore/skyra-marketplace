@@ -134,9 +134,15 @@ export async function createCheckoutSession(input: DokuCheckoutInput): Promise<D
     },
     payment: {
       payment_due_date: input.expiryMinutes || 60,
-      ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
-        ? { payment_method_types: input.paymentMethodTypes }
-        : {}),
+      // payment_method_types filter disabled until we confirm the right
+      // enum values for each channel. DOKU 502s on this body when set to
+      // "QRIS" / "VIRTUAL_ACCOUNT_BCA" etc — sandbox docs don't list the
+      // exact strings and prod dashboard shows acquirer IDs not enum
+      // names. Keeping the Skyra-UI channel pick + fee pass-through; the
+      // DOKU hosted page still shows all methods until we nail the enums.
+      // ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
+      //   ? { payment_method_types: input.paymentMethodTypes }
+      //   : {}),
     },
   };
   if (input.callbackUrl) {
