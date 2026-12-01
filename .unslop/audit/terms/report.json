@@ -1,0 +1,811 @@
+{
+  "url": "https://skyra.id/terms?v=audit",
+  "widths": {
+    "390": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\terms\\w390.png",
+      "overflow": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "768": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\terms\\w768.png",
+      "overflow": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "1280": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\terms\\w1280.png",
+      "overflow": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    }
+  },
+  "generated": "2026-12-01T05:40:05.908Z",
+  "devices": {},
+  "measure": {
+    "title": "Website Terms and Conditions · Skyra Store",
+    "census": {
+      "fontSizes": [
+        {
+          "value": "15.36px",
+          "n": 35,
+          "sample": "strong \"IT IS IMPORTANT THAT YOU READ CAREFULLY \""
+        },
+        {
+          "value": "13.12px",
+          "n": 12,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "19.52px",
+          "n": 8,
+          "sample": "h2 \"Changes to These Terms\""
+        },
+        {
+          "value": "11.2px",
+          "n": 8,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "14.4px",
+          "n": 6,
+          "sample": "span.legal-support-value \"support@skyra.id\""
+        },
+        {
+          "value": "12.48px",
+          "n": 4,
+          "sample": "div \"Instant Delivery\""
+        },
+        {
+          "value": "10.88px",
+          "n": 4,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "16px",
+          "n": 3,
+          "sample": "h3 \"Age\""
+        },
+        {
+          "value": "18.4px",
+          "n": 1,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "33.6px",
+          "n": 1,
+          "sample": "h1.legal-title \"Website Terms and Conditions\""
+        },
+        {
+          "value": "14.08px",
+          "n": 1,
+          "sample": "div.legal-updated \"Updated at 2026-11-30\""
+        },
+        {
+          "value": "21.6px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        },
+        {
+          "value": "13.44px",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\""
+        },
+        {
+          "value": "11.84px",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"Online 24/7, response under 5 minutes\""
+        }
+      ],
+      "fontWeights": [
+        {
+          "value": "400",
+          "n": 31,
+          "sample": "p \"These Website Terms and Conditions (“Web\""
+        },
+        {
+          "value": "700",
+          "n": 23,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "600",
+          "n": 18,
+          "sample": "a \"skyra.id\""
+        },
+        {
+          "value": "800",
+          "n": 7,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "500",
+          "n": 7,
+          "sample": "div.legal-updated \"Updated at 2026-11-30\""
+        }
+      ],
+      "fontFamilies": [
+        {
+          "value": "Inter",
+          "n": 75,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "Fredoka",
+          "n": 11,
+          "sample": "span.brand \"SKYRA STORE\""
+        }
+      ],
+      "textColors": [
+        {
+          "value": "rgba(230, 238, 255, 0.86)",
+          "n": 29,
+          "sample": "p \"These Website Terms and Conditions (“Web\""
+        },
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 18,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "rgb(123, 195, 255)",
+          "n": 7,
+          "sample": "a \"skyra.id\""
+        },
+        {
+          "value": "rgba(197, 214, 255, 0.65)",
+          "n": 6,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "rgb(230, 238, 255)",
+          "n": 6,
+          "sample": "span.legal-support-value \"support@skyra.id\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.65)",
+          "n": 4,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "rgb(226, 234, 255)",
+          "n": 3,
+          "sample": "h3 \"Age\""
+        },
+        {
+          "value": "rgb(185, 214, 255)",
+          "n": 3,
+          "sample": "a \"Website Terms and Conditions\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.55)",
+          "n": 3,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "rgba(167, 139, 250, 0.4)",
+          "n": 2,
+          "sample": "span \"·\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0)",
+          "n": 1,
+          "sample": "h1.legal-title \"Website Terms and Conditions\""
+        },
+        {
+          "value": "rgba(197, 214, 255, 0.7)",
+          "n": 1,
+          "sample": "div.legal-updated \"Updated at 2026-11-30\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.72)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.7)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"For suggestions, questions or complaints\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.6)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.foot-copy \"© 2026 Skyra Store. All Rights Reserved.\""
+        }
+      ],
+      "backgrounds": [
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 11,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.04)",
+          "n": 6,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "rgba(9, 24, 64, 0.6)",
+          "n": 1,
+          "sample": "nav.nav \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.15)",
+          "n": 1,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.12)",
+          "n": 1,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "rgba(123, 195, 255, 0.12)",
+          "n": 1,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.06)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.trust-grid \"Instant Delivery Auto-processed in under\""
+        }
+      ],
+      "radii": [
+        {
+          "value": "7px",
+          "n": 11,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "12px",
+          "n": 7,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "14px",
+          "n": 6,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "10px",
+          "n": 5,
+          "sample": "img"
+        },
+        {
+          "value": "99px",
+          "n": 2,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "999px",
+          "n": 2,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": "22px",
+          "n": 1,
+          "sample": "div.legal-container \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": "18px",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.trust-grid \"Instant Delivery Auto-processed in under\""
+        },
+        {
+          "value": "11px",
+          "n": 1,
+          "sample": "img.jsx-5ccfdd736335030b"
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(0, 0, 0, 0.18) 0px 2px 8px 0px",
+          "n": 11,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.25) 0px 6px 16px 0px",
+          "n": 6,
+          "sample": "span.legal-support-icon"
+        },
+        {
+          "value": "rgba(123, 195, 255, 0.4) 0px 2px 12px 0px",
+          "n": 1,
+          "sample": "img"
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.3) 0px 4px 16px 0px",
+          "n": 1,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "rgba(5, 14, 44, 0.45) 0px 24px 70px 0px, rgba(123, 195, 255, 0.18) 0px 0px 0px 1px inset",
+          "n": 1,
+          "sample": "div.legal-container \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": "rgba(37, 211, 102, 0.4) 0px 10px 26px 0px, rgba(37, 211, 102, 0.1) 0px 0px 0px 4px",
+          "n": 1,
+          "sample": "button.cs-fab \"Contact Admin\""
+        }
+      ],
+      "letterSpacing": [
+        {
+          "value": "0.1px",
+          "n": 8,
+          "sample": "h2 \"Changes to These Terms\""
+        },
+        {
+          "value": "1.12px",
+          "n": 6,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "1.68px",
+          "n": 2,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "3px",
+          "n": 1,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "0.3px",
+          "n": 1,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "-0.3px",
+          "n": 1,
+          "sample": "h1.legal-title \"Website Terms and Conditions\""
+        },
+        {
+          "value": "2px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        }
+      ],
+      "spacing": [
+        {
+          "value": 10,
+          "n": 48,
+          "sample": "a.nav-logo \"SKYRA STORE\""
+        },
+        {
+          "value": 16,
+          "n": 43,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 12,
+          "n": 30,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 14,
+          "n": 26,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": 6,
+          "n": 24,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": 8,
+          "n": 14,
+          "sample": "div \"LOG IN\""
+        },
+        {
+          "value": 40,
+          "n": 11,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 2,
+          "n": 10,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": 20,
+          "n": 7,
+          "sample": "main.legal-page \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": 22,
+          "n": 6,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 28,
+          "n": 6,
+          "sample": "h3 \"Age\""
+        },
+        {
+          "value": 4,
+          "n": 6,
+          "sample": "a \"Website Terms and Conditions\""
+        },
+        {
+          "value": 24,
+          "n": 5,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 18,
+          "n": 5,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 36,
+          "n": 4,
+          "sample": "hr.legal-divider"
+        },
+        {
+          "value": 56,
+          "n": 2,
+          "sample": "main.legal-page \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": 48,
+          "n": 2,
+          "sample": "div.legal-container \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": 7,
+          "n": 2,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": 80,
+          "n": 1,
+          "sample": "main.legal-page \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": 60,
+          "n": 1,
+          "sample": "footer.jsx-5ccfdd736335030b \"Instant Delivery Auto-processed in under\""
+        },
+        {
+          "value": 32,
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"SKYRA STORE Indonesia's cheapest and mos\""
+        }
+      ],
+      "offScaleSpacing": [
+        {
+          "value": 10,
+          "n": 48,
+          "sample": "a.nav-logo \"SKYRA STORE\""
+        },
+        {
+          "value": 14,
+          "n": 26,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": 6,
+          "n": 24,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": 22,
+          "n": 6,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 28,
+          "n": 6,
+          "sample": "h3 \"Age\""
+        },
+        {
+          "value": 18,
+          "n": 5,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 36,
+          "n": 4,
+          "sample": "hr.legal-divider"
+        },
+        {
+          "value": 56,
+          "n": 2,
+          "sample": "main.legal-page \"Back to Home Website Terms and Condition\""
+        },
+        {
+          "value": 7,
+          "n": 2,
+          "sample": "a.legal-back \"Back to Home\""
+        },
+        {
+          "value": 60,
+          "n": 1,
+          "sample": "footer.jsx-5ccfdd736335030b \"Instant Delivery Auto-processed in under\""
+        }
+      ]
+    },
+    "contrastFails": [
+      {
+        "el": "span \"·\"",
+        "ratio": 2.04,
+        "need": 4.5,
+        "color": "rgba(167, 139, 250, 0.4)",
+        "size": "13.1px",
+        "estimated": true
+      },
+      {
+        "el": "span \"·\"",
+        "ratio": 2.04,
+        "need": 4.5,
+        "color": "rgba(167, 139, 250, 0.4)",
+        "size": "13.1px",
+        "estimated": true
+      }
+    ],
+    "contrastUnknown": 0,
+    "graphicsFails": [],
+    "emoji": [],
+    "smallTargets": [
+      {
+        "el": "a \"skyra.id\"",
+        "w": 60,
+        "h": 20
+      },
+      {
+        "el": "a \"User Terms & Conditions\"",
+        "w": 184,
+        "h": 20
+      },
+      {
+        "el": "a \"Privacy Policy\"",
+        "w": 104,
+        "h": 20
+      },
+      {
+        "el": "a \"support@skyra.id\"",
+        "w": 133,
+        "h": 20
+      },
+      {
+        "el": "a \"Website Terms and Conditions\"",
+        "w": 194,
+        "h": 20
+      },
+      {
+        "el": "a \"User Terms & Conditions\"",
+        "w": 157,
+        "h": 20
+      },
+      {
+        "el": "a \"Privacy Policy\"",
+        "w": 89,
+        "h": 20
+      }
+    ],
+    "gradientText": [
+      "h1.legal-title \"Website Terms and Conditions\""
+    ],
+    "glow": [
+      "img",
+      "a.nav-cta \"LOG IN\"",
+      "button.cs-fab \"Contact Admin\""
+    ],
+    "longLines": [
+      {
+        "el": "p \"These Website Terms and Conditions (“Web\"",
+        "cpl": 104
+      },
+      {
+        "el": "p \"By accessing or using the Platform, you \"",
+        "cpl": 85
+      },
+      {
+        "el": "p \"Any new features, upgrades, variations o\"",
+        "cpl": 96
+      },
+      {
+        "el": "p \"You must not access or use the Platform \"",
+        "cpl": 100
+      },
+      {
+        "el": "p \"When you access our Platform, you may be\"",
+        "cpl": 87
+      },
+      {
+        "el": "p \"You agree to provide accurate informatio\"",
+        "cpl": 102
+      },
+      {
+        "el": "p \"You are responsible for all activities t\"",
+        "cpl": 97
+      },
+      {
+        "el": "li \"upload or transmit viruses, trojan horse\"",
+        "cpl": 106
+      },
+      {
+        "el": "p \"Security research, vulnerability testing\"",
+        "cpl": 87
+      },
+      {
+        "el": "p \"You acknowledge that we have the right t\"",
+        "cpl": 86
+      },
+      {
+        "el": "p \"If you submit feedback, reviews, comment\"",
+        "cpl": 85
+      },
+      {
+        "el": "p \"Unless otherwise indicated, the Platform\"",
+        "cpl": 100
+      },
+      {
+        "el": "p \"The Platform may contain, or you may be \"",
+        "cpl": 102
+      },
+      {
+        "el": "p \"If you decide to leave the Platform and \"",
+        "cpl": 94
+      },
+      {
+        "el": "p \"Without limiting the above, we make no r\"",
+        "cpl": 94
+      },
+      {
+        "el": "p \"You acknowledge that information and mat\"",
+        "cpl": 98
+      },
+      {
+        "el": "p \"You agree to indemnify, defend and hold \"",
+        "cpl": 94
+      },
+      {
+        "el": "p \"These Website Terms and your use of the \"",
+        "cpl": 97
+      }
+    ],
+    "alignedText": [
+      {
+        "el": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\"",
+        "align": "center"
+      }
+    ],
+    "emptyBlocks": [],
+    "defaultMargins": [],
+    "focusableCount": 22,
+    "leftEdges": [
+      {
+        "value": 248,
+        "n": 28,
+        "sample": "h1.legal-title \"Website Terms and Conditions\""
+      },
+      {
+        "value": 264,
+        "n": 8,
+        "sample": "h2 \"Changes to These Terms\""
+      },
+      {
+        "value": 272,
+        "n": 6,
+        "sample": "li \"upload or transmit viruses, trojan horse\""
+      }
+    ],
+    "craft": {
+      "colorScheme": "dark",
+      "selectionThemed": true,
+      "transitionAll": [
+        "input \"Search games, vouchers, or services…\"",
+        "a.nav-cta \"LOG IN\"",
+        "button.nav-burger \"Open menu\"",
+        "a \"skyra.id\"",
+        "a \"User Terms & Conditions\"",
+        "a \"Privacy Policy\"",
+        "a \"support@skyra.id\"",
+        "a.legal-support-card \"EMAIL support@skyra.id\"",
+        "a.legal-support-card \"INSTAGRAM @skyra_store2\"",
+        "a.legal-support-card \"WHATSAPP +62 851-8334-6300\"",
+        "a \"Website Terms and Conditions\"",
+        "a \"User Terms & Conditions\"",
+        "a \"Privacy Policy\"",
+        "a.legal-support-card \"EMAIL support@skyra.id\"",
+        "a.legal-support-card \"INSTAGRAM @skyra_store2\"",
+        "a.legal-support-card \"WHATSAPP +62 851-8334-6300\"",
+        "a \"Website Terms and Conditions\"",
+        "a \"User Terms & Conditions\"",
+        "a \"Privacy Policy\""
+      ],
+      "dots": []
+    }
+  },
+  "focus": {
+    "checked": 22,
+    "missing": []
+  },
+  "textScale": {
+    "checked": 80,
+    "grew": 72,
+    "fixed": [
+      "a.nav-cta",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a"
+    ]
+  },
+  "grayscale": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\terms\\w1280-grayscale.png"
+}

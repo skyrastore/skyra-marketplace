@@ -491,6 +491,13 @@ body{
 }
 .nav-mobile-search input::placeholder{color:rgba(255,255,255,.72)}
 .nav-mobile-search input:focus-visible{outline:2px solid var(--brand-primary-light);outline-offset:2px}
+/* Game detail step-1 form fields (User ID / Server ID / select dropdowns).
+   Removing `outline:none` here would leak the browser default outline past
+   the rounded container; keep removal + add a visible brand ring on
+   :focus-visible so keyboard users get a focus cue the web-audit was
+   asking for. */
+.detail-field{outline:none}
+.detail-field:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px;border-color:var(--brand-primary) !important}
 .nav-mobile-search button{
   width:34px;height:34px;border-radius:9px;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
@@ -593,7 +600,7 @@ body{
 .slide-link .slide-bg ~ .slide-content{opacity:0;transform:translateX(-10px);transition:.35s ease}
 .slide-link:hover .slide-bg ~ .slide-content{opacity:1;transform:translateX(0)}
 .slide-content{position:relative;z-index:2;max-width:60%}
-.slide-brand{font-size:.72rem;font-weight:900;letter-spacing:.3em;margin-bottom:12px;color:rgba(255,255,255,.95);text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.slide-brand{font-size:.72rem;font-weight:900;letter-spacing:.3em;margin-bottom:12px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.3)}
 .slide-title{font-family:'Fredoka',system-ui,sans-serif;font-size:clamp(1.3rem,3.2vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:10px;text-shadow:0 3px 20px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-wrap:break-word}
 .slide-sub{font-size:clamp(.85rem,1.4vw,1rem);font-weight:600;margin-bottom:18px;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.3);max-width:450px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .slide-cta{
@@ -927,9 +934,9 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
   .legal-support{grid-template-columns:1fr;gap:10px}
 }
 .legal-foot-nav{margin-top:56px;padding-top:24px;border-top:1px solid rgba(123,195,255,.15);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-size:.82rem}
-.legal-foot-nav a{color:#b9d6ff;text-decoration:none;font-weight:600;transition:.2s}
+.legal-foot-nav a{color:#b9d6ff;text-decoration:none;font-weight:600;transition:.2s;padding:8px 6px;display:inline-block;line-height:1.2}
 .legal-foot-nav a:hover{color:#a78bfa}
-.legal-foot-nav span{color:rgba(167,139,250,.4)}
+.legal-foot-nav span{color:rgba(167,139,250,.75)}
 @media(max-width:640px){
   .legal-page{padding:32px 12px 56px}
   .legal-container{padding:28px 20px;border-radius:18px}

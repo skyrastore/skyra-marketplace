@@ -449,8 +449,8 @@ export default function GameDetailPage() {
                         background: "linear-gradient(135deg,rgba(123,195,255,.22),rgba(123,195,255,.12))",
                         border: "1px solid rgba(123,195,255,.5)",
                         borderRadius: 99,
-                        color: "#2272dc",
-                        fontSize: ".68rem",
+                        color: "#1a52b8",
+                        fontSize: ".72rem",
                         fontWeight: 800,
                         letterSpacing: ".02em",
                         display: "inline-flex",
@@ -575,8 +575,13 @@ export default function GameDetailPage() {
                           fontFamily: "inherit",
                           fontSize: ".88rem",
                           fontWeight: 600,
-                          outline: "none",
                         } as const;
+                        // Input focus state. CSS-only via className so keyboard
+                        // users see a visible focus ring. Previously outline:
+                        // none shipped with nothing in its place, which failed
+                        // the web-audit focus check on both User ID and Server
+                        // ID inputs.
+                        const fieldClass = "detail-field";
                         return (
                           <div style={{ position: "relative" }}>
                             {isLocked ? (
@@ -600,6 +605,7 @@ export default function GameDetailPage() {
                               <select
                                 value={formData[f.key] || ""}
                                 onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
+                                className={fieldClass}
                                 style={{
                                   ...sharedStyle,
                                   appearance: "none",
@@ -622,6 +628,7 @@ export default function GameDetailPage() {
                               placeholder={f.placeholder || ""}
                               value={formData[f.key] || ""}
                               onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
+                              className={fieldClass}
                               style={sharedStyle}
                             />
                             )}
@@ -735,10 +742,10 @@ export default function GameDetailPage() {
                               borderRadius: 99,
                               border: on ? "1.5px solid transparent" : "1px solid #e2e8ff",
                               background: on
-                                ? "linear-gradient(135deg,#1a52b8,#2272dc,#4a8dff)"
+                                ? "linear-gradient(135deg,#091840,#1452b4,#1a52b8)"
                                 : "#fff",
-                              color: on ? "#fff" : "#334155",
-                              boxShadow: on ? "0 4px 12px rgba(34,114,220,.35)" : "none",
+                              color: on ? "#fff" : "#1e293b",
+                              boxShadow: on ? "0 4px 12px rgba(26,82,184,.4)" : "none",
                               fontFamily: "inherit",
                               fontSize: ".82rem",
                               fontWeight: 800,
@@ -755,7 +762,7 @@ export default function GameDetailPage() {
                               <c.Icon size={16} strokeWidth={2.2} />
                             )}
                             <span>{c.label ?? t(`pack.${c.key}`)}</span>
-                            <span style={{ opacity: .5, fontSize: ".7rem" }}>({c.count})</span>
+                            <span style={{ opacity: on ? .85 : .7, fontSize: ".72rem" }}>({c.count})</span>
                           </button>
                         );
                       })}
@@ -993,8 +1000,8 @@ export default function GameDetailPage() {
               {/* Claimed voucher picker (logged-in users with claims) */}
               {user && claimedVouchers.length > 0 && !voucherApplied && (
                 <div style={{ marginBottom: 10 }}>
-                  <label style={{ fontSize: ".7rem", color: "#64748b", fontWeight: 700, display: "block", marginBottom: 4 }}>
-                    Voucher Milikku
+                  <label style={{ fontSize: ".72rem", color: "#475569", fontWeight: 700, display: "block", marginBottom: 4 }}>
+                    My vouchers
                   </label>
                   <select
                     value=""
@@ -1086,14 +1093,14 @@ export default function GameDetailPage() {
                       borderRadius: 10,
                       border: 0,
                       background: voucherCode.trim()
-                        ? "linear-gradient(135deg,#a855f7,#ec4899)"
-                        : "#e2e8ff",
-                      color: voucherCode.trim() ? "#fff" : "#64748b",
+                        ? "linear-gradient(135deg,#7e22ce,#be185d)"
+                        : "#cbd5e1",
+                      color: voucherCode.trim() ? "#fff" : "#1e293b",
                       fontFamily: "inherit",
                       fontWeight: 800,
                       fontSize: ".9rem",
                       cursor: voucherCode.trim() ? "pointer" : "not-allowed",
-                      opacity: voucherCode.trim() ? 1 : 0.5,
+                      opacity: voucherCode.trim() ? 1 : 0.7,
                     }}
                   >
                     {voucherChecking ? "…" : t("detail.voucher_check")}
@@ -1156,7 +1163,7 @@ export default function GameDetailPage() {
                   minHeight: 70,
                 }}
               />
-              <div style={{ fontSize: ".68rem", color: "#94a3b8", marginTop: 4, textAlign: "right" }}>
+              <div style={{ fontSize: ".72rem", color: "#64748b", marginTop: 4, textAlign: "right" }}>
                 {notes.length}/300
               </div>
             </div>
@@ -1397,16 +1404,16 @@ export default function GameDetailPage() {
         .sticky-pay-btn {
           display: flex; align-items: center; gap: 6px;
           padding: 13px 20px;
-          background: linear-gradient(135deg, #1452b4, #2272dc, #4a8dff);
+          background: linear-gradient(135deg, #091840, #1452b4, #1a52b8);
           color: #fff; border: 0; border-radius: 12px;
           font-family: inherit; font-weight: 800; font-size: 14px;
           cursor: pointer;
-          box-shadow: 0 6px 16px rgba(34, 114, 220, 0.42);
+          box-shadow: 0 6px 16px rgba(26, 82, 184, 0.45);
           white-space: nowrap;
           transition: transform .12s ease;
         }
         .sticky-pay-btn:disabled {
-          background: #e2e8ff; color: #64748b;
+          background: #cbd5e1; color: #1e293b;
           cursor: wait; box-shadow: none;
         }
         .sticky-pay-btn:active:not(:disabled) { transform: scale(0.97); }

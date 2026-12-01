@@ -100,7 +100,7 @@ export default function LoginPage() {
 
           <div style={{ textAlign: "center", margin: "22px 0 18px", display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
-            <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 700, letterSpacing: ".5px" }}>OR</span>
+            <span style={{ fontSize: ".72rem", color: "#64748b", fontWeight: 700, letterSpacing: ".5px" }}>OR</span>
             <div style={{ flex: 1, height: 1, background: "#e2e8ff" }} />
           </div>
 
@@ -132,8 +132,8 @@ export default function LoginPage() {
             <Benefit Icon={Shield} text="Order history" />
           </div>
 
-          <p style={{ fontSize: ".7rem", color: "#94a3b8", textAlign: "center", marginTop: 20, lineHeight: 1.5 }}>
-            By signing in you agree to Skyra&apos;s <Link href="/" style={{ color: "#2970ff" }}>Terms of Service</Link> and <Link href="/" style={{ color: "#2970ff" }}>Privacy Policy</Link>.
+          <p style={{ fontSize: ".78rem", color: "#475569", textAlign: "center", marginTop: 20, lineHeight: 1.6 }}>
+            By signing in you agree to Skyra&apos;s <Link href="/terms" style={{ color: "#1d4ed8", padding: "4px 2px", display: "inline-block" }}>Terms of Service</Link> and <Link href="/privacy" style={{ color: "#1d4ed8", padding: "4px 2px", display: "inline-block" }}>Privacy Policy</Link>.
           </p>
         </div>
       </main>

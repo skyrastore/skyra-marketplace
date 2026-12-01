@@ -1,0 +1,1016 @@
+{
+  "url": "https://skyra.id/game/mobile-mobile-legends-bang-bang-id?v=audit",
+  "widths": {
+    "390": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\game-detail\\w390.png",
+      "overflow": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Guarantee"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Instant Top-Up"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Payment"
+        },
+        {
+          "el": "div.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "0/300"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "768": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\game-detail\\w768.png",
+      "overflow": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Guarantee"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Instant Top-Up"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Payment"
+        },
+        {
+          "el": "div.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "0/300"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "1280": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\game-detail\\w1280.png",
+      "overflow": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Guarantee"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Instant Top-Up"
+        },
+        {
+          "el": "span.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "Secure Payment"
+        },
+        {
+          "el": "div.jsx-778659a64b2425ae",
+          "size": 10.9,
+          "text": "0/300"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    }
+  },
+  "generated": "2026-12-01T05:41:13.034Z",
+  "devices": {},
+  "measure": {
+    "title": "Skyra Store — Cheapest & Most Trusted Game Top-Up",
+    "census": {
+      "fontSizes": [
+        {
+          "value": "14.4px",
+          "n": 136,
+          "sample": "div.jsx-778659a64b2425ae \"5 Diamonds ( 5 + 0 Bonus )\""
+        },
+        {
+          "value": "15.2px",
+          "n": 131,
+          "sample": "div.jsx-778659a64b2425ae \"Rp 1.650\""
+        },
+        {
+          "value": "13.12px",
+          "n": 11,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "11.2px",
+          "n": 9,
+          "sample": "span.jsx-778659a64b2425ae \"(131)\""
+        },
+        {
+          "value": "10.88px",
+          "n": 8,
+          "sample": "span.jsx-778659a64b2425ae \"Secure Guarantee\""
+        },
+        {
+          "value": "13.76px",
+          "n": 8,
+          "sample": "span.jsx-778659a64b2425ae \"Game\""
+        },
+        {
+          "value": "12.48px",
+          "n": 7,
+          "sample": "label.jsx-778659a64b2425ae \"User ID\""
+        },
+        {
+          "value": "17.6px",
+          "n": 6,
+          "sample": "h3.jsx-778659a64b2425ae \"1. Enter Account Details\""
+        },
+        {
+          "value": "18.4px",
+          "n": 1,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "32px",
+          "n": 1,
+          "sample": "h1.jsx-778659a64b2425ae \"Mobile Legends: Bang Bang Indonesia\""
+        },
+        {
+          "value": "12px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Example: process at night; don't change \""
+        },
+        {
+          "value": "16px",
+          "n": 1,
+          "sample": "h3.jsx-778659a64b2425ae \"Order Summary\""
+        },
+        {
+          "value": "20.8px",
+          "n": 1,
+          "sample": "span.jsx-778659a64b2425ae \"Rp 0\""
+        },
+        {
+          "value": "15.68px",
+          "n": 1,
+          "sample": "span.jsx-778659a64b2425ae \"Pay Now\""
+        },
+        {
+          "value": "11.52px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Click Pay Now → choose QRIS / E-Wallet /\""
+        },
+        {
+          "value": "21.6px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        },
+        {
+          "value": "13.44px",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\""
+        },
+        {
+          "value": "11.84px",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"Online 24/7, response under 5 minutes\""
+        }
+      ],
+      "fontWeights": [
+        {
+          "value": "800",
+          "n": 154,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "700",
+          "n": 145,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "600",
+          "n": 20,
+          "sample": "div.jsx-778659a64b2425ae \"Moonton\""
+        },
+        {
+          "value": "500",
+          "n": 6,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "400",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"0/300\""
+        }
+      ],
+      "fontFamilies": [
+        {
+          "value": "Inter",
+          "n": 314,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "Fredoka",
+          "n": 12,
+          "sample": "span.brand \"SKYRA STORE\""
+        }
+      ],
+      "textColors": [
+        {
+          "value": "rgb(15, 23, 42)",
+          "n": 148,
+          "sample": "h1.jsx-778659a64b2425ae \"Mobile Legends: Bang Bang Indonesia\""
+        },
+        {
+          "value": "rgb(26, 82, 184)",
+          "n": 131,
+          "sample": "div.jsx-778659a64b2425ae \"Rp 1.650\""
+        },
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 10,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "rgb(51, 65, 85)",
+          "n": 9,
+          "sample": "label.jsx-778659a64b2425ae \"User ID\""
+        },
+        {
+          "value": "rgb(34, 114, 220)",
+          "n": 4,
+          "sample": "span.jsx-778659a64b2425ae \"Secure Guarantee\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.65)",
+          "n": 4,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "rgb(100, 116, 139)",
+          "n": 3,
+          "sample": "button \"Email\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.55)",
+          "n": 3,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "rgba(197, 214, 255, 0.65)",
+          "n": 3,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "rgb(230, 238, 255)",
+          "n": 3,
+          "sample": "span.legal-support-value \"support@skyra.id\""
+        },
+        {
+          "value": "rgb(123, 195, 255)",
+          "n": 3,
+          "sample": "a \"Website Terms and Conditions\""
+        },
+        {
+          "value": "rgb(220, 38, 38)",
+          "n": 1,
+          "sample": "div \"Required. We'll contact you via WhatsApp\""
+        },
+        {
+          "value": "rgb(148, 163, 184)",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"0/300\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.72)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.7)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"For suggestions, questions or complaints\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.6)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.foot-copy \"© 2026 Skyra Store. All Rights Reserved.\""
+        }
+      ],
+      "backgrounds": [
+        {
+          "value": "rgb(248, 250, 252)",
+          "n": 137,
+          "sample": "input.jsx-778659a64b2425ae"
+        },
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 20,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.04)",
+          "n": 3,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "rgba(9, 24, 64, 0.6)",
+          "n": 1,
+          "sample": "nav.nav \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.15)",
+          "n": 1,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.12)",
+          "n": 1,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "rgb(241, 245, 249)",
+          "n": 1,
+          "sample": "div \"WhatsApp Email\""
+        },
+        {
+          "value": "rgb(226, 232, 255)",
+          "n": 1,
+          "sample": "button.jsx-778659a64b2425ae \"APPLY\""
+        },
+        {
+          "value": "rgba(123, 195, 255, 0.12)",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Click Pay Now → choose QRIS / E-Wallet /\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.06)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.trust-grid \"Instant Delivery Auto-processed in under\""
+        }
+      ],
+      "radii": [
+        {
+          "value": "10px",
+          "n": 144,
+          "sample": "img"
+        },
+        {
+          "value": "12px",
+          "n": 136,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "7px",
+          "n": 13,
+          "sample": "button \"WhatsApp\""
+        },
+        {
+          "value": "99px",
+          "n": 7,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "16px",
+          "n": 6,
+          "sample": "div.jsx-778659a64b2425ae \"1. Enter Account Details User ID Server \""
+        },
+        {
+          "value": "14px",
+          "n": 3,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "18px",
+          "n": 2,
+          "sample": "div.jsx-778659a64b2425ae"
+        },
+        {
+          "value": "20px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": "2px",
+          "n": 1,
+          "sample": "img"
+        },
+        {
+          "value": "8px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Click Pay Now → choose QRIS / E-Wallet /\""
+        },
+        {
+          "value": "11px",
+          "n": 1,
+          "sample": "img.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "999px",
+          "n": 1,
+          "sample": "button.cs-fab \"Contact Admin\""
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(0, 0, 0, 0.18) 0px 2px 8px 0px",
+          "n": 11,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.18) 0px 10px 30px 0px",
+          "n": 5,
+          "sample": "div.jsx-778659a64b2425ae \"1. Enter Account Details User ID Server \""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.25) 0px 6px 16px 0px",
+          "n": 3,
+          "sample": "span.legal-support-icon"
+        },
+        {
+          "value": "rgba(123, 195, 255, 0.4) 0px 2px 12px 0px",
+          "n": 1,
+          "sample": "img"
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.3) 0px 4px 16px 0px",
+          "n": 1,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.22) 0px 12px 36px 0px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.3) 0px 8px 24px 0px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae"
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.35) 0px 4px 12px 0px",
+          "n": 1,
+          "sample": "button.jsx-778659a64b2425ae \"Top Up Diamond (131)\""
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.08) 0px 2px 6px 0px",
+          "n": 1,
+          "sample": "button \"WhatsApp\""
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.25) 0px 14px 40px 0px",
+          "n": 1,
+          "sample": "div.jsx-778659a64b2425ae \"Order Summary Game Mobile Legends Packag\""
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.5) 0px 6px 24px 0px",
+          "n": 1,
+          "sample": "button.jsx-778659a64b2425ae \"Pay Now\""
+        },
+        {
+          "value": "rgba(37, 211, 102, 0.4) 0px 10px 26px 0px, rgba(37, 211, 102, 0.1) 0px 0px 0px 4px",
+          "n": 1,
+          "sample": "button.cs-fab \"Contact Admin\""
+        }
+      ],
+      "letterSpacing": [
+        {
+          "value": "-0.152px",
+          "n": 131,
+          "sample": "div.jsx-778659a64b2425ae \"Rp 1.650\""
+        },
+        {
+          "value": "0.2176px",
+          "n": 3,
+          "sample": "span.jsx-778659a64b2425ae \"Secure Guarantee\""
+        },
+        {
+          "value": "1.12px",
+          "n": 3,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "0.3px",
+          "n": 2,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "1.68px",
+          "n": 2,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "3px",
+          "n": 1,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "2px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        }
+      ],
+      "spacing": [
+        {
+          "value": 12,
+          "n": 557,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 6,
+          "n": 307,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 14,
+          "n": 295,
+          "sample": "h3.jsx-778659a64b2425ae \"1. Enter Account Details\""
+        },
+        {
+          "value": 2,
+          "n": 138,
+          "sample": "div.jsx-778659a64b2425ae \"5 Diamonds ( 5 + 0 Bonus )\""
+        },
+        {
+          "value": 10,
+          "n": 60,
+          "sample": "a.nav-logo \"SKYRA STORE\""
+        },
+        {
+          "value": 22,
+          "n": 30,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 4,
+          "n": 26,
+          "sample": "span.jsx-778659a64b2425ae \"Secure Guarantee\""
+        },
+        {
+          "value": 8,
+          "n": 23,
+          "sample": "div \"LOG IN\""
+        },
+        {
+          "value": 16,
+          "n": 13,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 20,
+          "n": 13,
+          "sample": "div.jsx-778659a64b2425ae.game-detail-wrap \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 24,
+          "n": 10,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 7,
+          "n": 8,
+          "sample": "div.jsx-778659a64b2425ae \"Game Mobile Legends\""
+        },
+        {
+          "value": 18,
+          "n": 5,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 28,
+          "n": 3,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 36,
+          "n": 3,
+          "sample": "footer.jsx-5ccfdd736335030b \"Instant Delivery Auto-processed in under\""
+        },
+        {
+          "value": 60,
+          "n": 2,
+          "sample": "div.jsx-778659a64b2425ae.game-detail-wrap \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 40,
+          "n": 1,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 32,
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"SKYRA STORE Indonesia's cheapest and mos\""
+        }
+      ],
+      "offScaleSpacing": [
+        {
+          "value": 6,
+          "n": 307,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 14,
+          "n": 295,
+          "sample": "h3.jsx-778659a64b2425ae \"1. Enter Account Details\""
+        },
+        {
+          "value": 10,
+          "n": 60,
+          "sample": "a.nav-logo \"SKYRA STORE\""
+        },
+        {
+          "value": 22,
+          "n": 30,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 7,
+          "n": 8,
+          "sample": "div.jsx-778659a64b2425ae \"Game Mobile Legends\""
+        },
+        {
+          "value": 18,
+          "n": 5,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 28,
+          "n": 3,
+          "sample": "div.jsx-778659a64b2425ae \"Secure Guarantee Instant Top-Up Secure P\""
+        },
+        {
+          "value": 36,
+          "n": 3,
+          "sample": "footer.jsx-5ccfdd736335030b \"Instant Delivery Auto-processed in under\""
+        },
+        {
+          "value": 60,
+          "n": 2,
+          "sample": "div.jsx-778659a64b2425ae.game-detail-wrap \"Secure Guarantee Instant Top-Up Secure P\""
+        }
+      ]
+    },
+    "contrastFails": [
+      {
+        "el": "span.jsx-778659a64b2425ae \"Secure Guarantee\"",
+        "ratio": 4.07,
+        "need": 4.5,
+        "color": "rgb(34, 114, 220)",
+        "size": "10.9px",
+        "estimated": true
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"Instant Top-Up\"",
+        "ratio": 4.07,
+        "need": 4.5,
+        "color": "rgb(34, 114, 220)",
+        "size": "10.9px",
+        "estimated": true
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"Secure Payment\"",
+        "ratio": 4.07,
+        "need": 4.5,
+        "color": "rgb(34, 114, 220)",
+        "size": "10.9px",
+        "estimated": true
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"Top Up Diamond\"",
+        "ratio": 3.21,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "13.1px",
+        "estimated": true
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"(131)\"",
+        "ratio": 1.85,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "11.2px",
+        "estimated": true
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"(8)\"",
+        "ratio": 2.64,
+        "need": 4.5,
+        "color": "rgb(51, 65, 85)",
+        "size": "11.2px"
+      },
+      {
+        "el": "button \"Email\"",
+        "ratio": 4.34,
+        "need": 4.5,
+        "color": "rgb(100, 116, 139)",
+        "size": "13.1px"
+      },
+      {
+        "el": "button.jsx-778659a64b2425ae \"APPLY\"",
+        "ratio": 1.83,
+        "need": 4.5,
+        "color": "rgb(100, 116, 139)",
+        "size": "14.4px"
+      },
+      {
+        "el": "div.jsx-778659a64b2425ae \"0/300\"",
+        "ratio": 2.56,
+        "need": 4.5,
+        "color": "rgb(148, 163, 184)",
+        "size": "10.9px"
+      },
+      {
+        "el": "span.jsx-778659a64b2425ae \"Pay Now\"",
+        "ratio": 3.21,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "15.7px",
+        "estimated": true
+      }
+    ],
+    "contrastUnknown": 0,
+    "graphicsFails": [],
+    "emoji": [],
+    "smallTargets": [],
+    "gradientText": [],
+    "glow": [
+      "img",
+      "a.nav-cta \"LOG IN\"",
+      "button.jsx-778659a64b2425ae \"Top Up Diamond (131)\"",
+      "button.jsx-778659a64b2425ae \"Pay Now\"",
+      "button.cs-fab \"Contact Admin\""
+    ],
+    "longLines": [],
+    "alignedText": [
+      {
+        "el": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\"",
+        "align": "center"
+      }
+    ],
+    "emptyBlocks": [],
+    "defaultMargins": [],
+    "focusableCount": 154,
+    "leftEdges": [
+      {
+        "value": 136,
+        "n": 11,
+        "sample": "h3.jsx-778659a64b2425ae \"1. Enter Account Details\""
+      },
+      {
+        "value": 156,
+        "n": 2,
+        "sample": "h3 \"WhatsApp Number / Email\""
+      },
+      {
+        "value": 160,
+        "n": 2,
+        "sample": "h3.jsx-778659a64b2425ae \"Order Notes (optional)\""
+      },
+      {
+        "value": 168,
+        "n": 1,
+        "sample": "div.jsx-778659a64b2425ae \"Click Pay Now → choose QRIS / E-Wallet /\""
+      }
+    ],
+    "craft": {
+      "colorScheme": "dark",
+      "selectionThemed": true,
+      "transitionAll": [
+        "input \"Search games, vouchers, or services…\"",
+        "a.nav-cta \"LOG IN\"",
+        "button.nav-burger \"Open menu\"",
+        "button.jsx-778659a64b2425ae \"Top Up Diamond (131)\"",
+        "button.jsx-778659a64b2425ae \"Special Item (8)\"",
+        "button.jsx-778659a64b2425ae \"5 Diamonds ( 5 + 0 Bonus ) Rp 1.650\"",
+        "button.jsx-778659a64b2425ae \"10 Diamonds ( 10 + 0 Bonus ) Rp 3.250\"",
+        "button.jsx-778659a64b2425ae \"12 Diamonds ( 11 + 1 Bonus ) Rp 3.800\"",
+        "button.jsx-778659a64b2425ae \"15 Diamonds (15 + 0 Bonus) Rp 4.900\"",
+        "button.jsx-778659a64b2425ae \"14 Diamonds (14 + 0 Bonus) Rp 4.900\"",
+        "button.jsx-778659a64b2425ae \"19 Diamonds ( 17 + 2 Bonus ) Rp 5.950\"",
+        "button.jsx-778659a64b2425ae \"28 Diamonds ( 25 + 3 Bonus ) Rp 8.700\"",
+        "button.jsx-778659a64b2425ae \"36 Diamonds ( 33 + 3 Bonus ) Rp 11.400\"",
+        "button.jsx-778659a64b2425ae \"38 Diamonds ( 34 + 4 Bonus ) Rp 11.900\"",
+        "button.jsx-778659a64b2425ae \"44 Diamonds ( 40 + 4 Bonus ) Rp 13.000\"",
+        "button.jsx-778659a64b2425ae \"54 Diamonds ( 50 + 4 Bonus ) Rp 16.250\"",
+        "button.jsx-778659a64b2425ae \"50 Diamonds (50 Diamonds + 0 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"56 Diamonds ( 51 + 5 Bonus ) Rp 16.800\"",
+        "button.jsx-778659a64b2425ae \"59 Diamonds ( 53 + 6 Bonus ) Rp 17.350\"",
+        "button.jsx-778659a64b2425ae \"70 Diamonds ( 63 + 7 Bonus ) Rp 21.150\"",
+        "button.jsx-778659a64b2425ae \"71 Diamonds ( 64 + 7 Bonus ) Rp 21.150\"",
+        "button.jsx-778659a64b2425ae \"72 Diamonds ( 65 + 7 Bonus ) Rp 21.650\"",
+        "button.jsx-778659a64b2425ae \"78 Diamonds ( 70 + 8 Bonus ) Rp 23.300\"",
+        "button.jsx-778659a64b2425ae \"74 Diamonds ( 70 + 4 Bonus ) Rp 23.300\"",
+        "button.jsx-778659a64b2425ae \"80 Diamonds ( 74 + 6 Bonus ) Rp 24.400\"",
+        "button.jsx-778659a64b2425ae \"85 Diamonds ( 77 + 8 Bonus ) Rp 24.900\"",
+        "button.jsx-778659a64b2425ae \"92 Diamonds ( 87 + 5 Bonus ) Rp 28.150\"",
+        "button.jsx-778659a64b2425ae \"98 Diamonds ( 89 + 9 Bonus ) Rp 29.800\"",
+        "button.jsx-778659a64b2425ae \"100 Diamonds ( 91 + 9 Bonus ) Rp 29.800\"",
+        "button.jsx-778659a64b2425ae \"110 Diamonds ( 101 + 9 Bonus ) Rp 33.050\"",
+        "button.jsx-778659a64b2425ae \"113 Diamonds (102 + 11 Bonus ) Rp 33.600\"",
+        "button.jsx-778659a64b2425ae \"129 Diamonds ( 117 + 12 Bonus ) Rp 37.90\"",
+        "button.jsx-778659a64b2425ae \"144 Diamonds (130 + 14 Bonus ) Rp 42.250\"",
+        "button.jsx-778659a64b2425ae \"170 Diamonds ( 154 + 16 Bonus ) Rp 49.80\"",
+        "button.jsx-778659a64b2425ae \"182 Diamond (165 + 17 Bonus) Rp 53.600\"",
+        "button.jsx-778659a64b2425ae \"222 Diamonds ( 201 + 21 Bonus ) Rp 66.05\"",
+        "button.jsx-778659a64b2425ae \"229 Diamond (207 + 22 Bonus ) Rp 67.150\"",
+        "button.jsx-778659a64b2425ae \"240 Diamonds ( 217 + 23 Bonus ) Rp 70.40\"",
+        "button.jsx-778659a64b2425ae \"257 Diamonds (233 + 24 Bonus ) Rp 75.800\"",
+        "button.jsx-778659a64b2425ae \"278 Diamonds (251 + 27 Bonus ) Rp 82.300\"",
+        "button.jsx-778659a64b2425ae \"284 Diamonds ( 257 + 27 Bonus ) Rp 83.35\"",
+        "button.jsx-778659a64b2425ae \"296 Diamonds ( 256 + 40 Bonus ) Rp 86.60\"",
+        "button.jsx-778659a64b2425ae \"301 Diamonds (261 + 40 Bonus ) Rp 88.200\"",
+        "button.jsx-778659a64b2425ae \"345 Diamonds (301 + 44 Bonus ) Rp 101.20\"",
+        "button.jsx-778659a64b2425ae \"355 Diamonds (309 + 46 Bonus ) Rp 103.90\"",
+        "button.jsx-778659a64b2425ae \"371 Diamonds ( 324 + 47 Bonus ) Rp 109.3\"",
+        "button.jsx-778659a64b2425ae \"374 Diamond (326 + 48 Bonus ) Rp 109.850\"",
+        "button.jsx-778659a64b2425ae \"381 Diamonds (333 + 48 Bonus ) Rp 111.50\"",
+        "button.jsx-778659a64b2425ae \"408 Diamonds ( 367 + 41 Bonus ) Rp 119.1\"",
+        "button.jsx-778659a64b2425ae \"425 Diamond (373 + 52 Bonus ) Rp 124.450\"",
+        "button.jsx-778659a64b2425ae \"512 Diamonds (461 + 51 Bonus ) Rp 149.95\"",
+        "button.jsx-778659a64b2425ae \"518 Diamonds ( 471 + 47 Bonus ) Rp 153.2\"",
+        "button.jsx-778659a64b2425ae \"522 Diamond (471 + 51 Bonus ) Rp 153.200\"",
+        "button.jsx-778659a64b2425ae \"568 Diamonds ( 503 + 65 Bonus ) Rp 162.4\"",
+        "button.jsx-778659a64b2425ae \"554 Diamonds ( 502 + 52 Bonus ) Rp 162.9\"",
+        "button.jsx-778659a64b2425ae \"601 Diamonds (533 + 68 Bonus ) Rp 172.65\"",
+        "button.jsx-778659a64b2425ae \"712 Diamonds (633 + 79 Bonus ) Rp 204.60\"",
+        "button.jsx-778659a64b2425ae \"717 Diamonds (638 + 79 Bonus ) Rp 206.25\"",
+        "button.jsx-778659a64b2425ae \"716 Diamonds ( 638 + 78 Bonus ) Rp 206.2\"",
+        "button.jsx-778659a64b2425ae \"722 Diamond (643 + 79 Bonus ) Rp 207.850\"",
+        "button.jsx-778659a64b2425ae \"750 Diamonds (668 + 82 Bonus ) Rp 216.00\"",
+        "button.jsx-778659a64b2425ae \"762 Diamonds ( 666 + 96 Bonus ) Rp 222.9\"",
+        "button.jsx-778659a64b2425ae \"808 Diamonds ( 720 + 88 Bonus ) Rp 232.7\"",
+        "button.jsx-778659a64b2425ae \"875 Diamonds ( 774 + 101 Bonus ) Rp 249.\"",
+        "button.jsx-778659a64b2425ae \"965 Diamonds (856 + 109 Bonus ) Rp 275.5\"",
+        "button.jsx-778659a64b2425ae \"966 Diamonds ( 852 + 114 Bonus ) Rp 279.\"",
+        "button.jsx-778659a64b2425ae \"977 Diamonds (867 + 110 Bonus ) Rp 279.3\"",
+        "button.jsx-778659a64b2425ae \"1050 Diamonds (933 + 117 Bonus ) Rp 300.\"",
+        "button.jsx-778659a64b2425ae \"1136 Diamonds ( 1006 + 130 Bonus ) Rp 32\"",
+        "button.jsx-778659a64b2425ae \"1134 Diamonds (1008 + 126 Bonus ) Rp 325\"",
+        "button.jsx-778659a64b2425ae \"1139 Diamond (1013 + 126 Bonus ) Rp 326.\"",
+        "button.jsx-778659a64b2425ae \"1159 Diamond (1031 + 128 Bonus ) Rp 332.\"",
+        "button.jsx-778659a64b2425ae \"1164 Diamonds (1036 + 128 Bonus ) Rp 333\"",
+        "button.jsx-778659a64b2425ae \"1183 Diamond (1041 + 142 Bonus ) Rp 339.\"",
+        "button.jsx-778659a64b2425ae \"1220 Diamonds (1075 + 145 Bonus ) Rp 350\"",
+        "button.jsx-778659a64b2425ae \"1230 Diamond (1083 + 147 Bonus ) Rp 352.\"",
+        "button.jsx-778659a64b2425ae \"1368 Diamond (1218 + 150 Bonus ) Rp 392.\"",
+        "button.jsx-778659a64b2425ae \"1412 Diamonds (1258 + 154 Bonus ) Rp 405\"",
+        "button.jsx-778659a64b2425ae \"1443 Diamonds ( 1277 + 166 Bonus ) Rp 41\"",
+        "button.jsx-778659a64b2425ae \"1453 Diamonds (1295 + 158 Bonus ) Rp 417\"",
+        "button.jsx-778659a64b2425ae \"1507 Diamond (1335 + 172 Bonus ) Rp 430.\"",
+        "button.jsx-778659a64b2425ae \"1672 Diamonds (1484 + 188 Bonus ) Rp 478\"",
+        "button.jsx-778659a64b2425ae \"1704 Diamonds ( 1509 + 195 Bonus ) Rp 48\"",
+        "button.jsx-778659a64b2425ae \"1750 Diamond (1548 + 202 Bonus ) Rp 498.\"",
+        "button.jsx-778659a64b2425ae \"1835 Diamond ( 1625 + 210 Bonus ) Rp 522\"",
+        "button.jsx-778659a64b2425ae \"2010 Diamonds ( 1708 + 302 Bonus ) Rp 54\"",
+        "button.jsx-778659a64b2425ae \"2046 Diamond ( 1741 + 305 Bonus ) Rp 552\"",
+        "button.jsx-778659a64b2425ae \"2180 Diamond (1862 + 318 Bonus ) Rp 591.\"",
+        "button.jsx-778659a64b2425ae \"2199 Diamonds (1879 + 320 Bonus ) Rp 597\"",
+        "button.jsx-778659a64b2425ae \"2350 Diamond (2017 + 333 Bonus ) Rp 641.\"",
+        "button.jsx-778659a64b2425ae \"2382 Diamond (2033 + 349 Bonus ) Rp 650.\"",
+        "button.jsx-778659a64b2425ae \"2536 Diamonds (2182 + 354 Bonus ) Rp 695\"",
+        "button.jsx-778659a64b2425ae \"2578 Diamonds ( 2211 + 367 Bonus ) Rp 70\"",
+        "button.jsx-778659a64b2425ae \"2885 Diamond (2482 + 403 Bonus ) Rp 790.\"",
+        "button.jsx-778659a64b2425ae \"2904 Diamonds (2499 + 405 Bonus ) Rp 796\"",
+        "button.jsx-778659a64b2425ae \"2977 Diamond ( 2565 + 412 Bonus ) Rp 817\"",
+        "button.jsx-778659a64b2425ae \"3453 Diamonds ( 2985 + 468 Bonus ) Rp 95\"",
+        "button.jsx-778659a64b2425ae \"3481 Diamonds (3010 + 471 Bonus ) Rp 961\"",
+        "button.jsx-778659a64b2425ae \"3693 Diamonds (3202 + 491 Bonus ) Rp 1.0\"",
+        "button.jsx-778659a64b2425ae \"4020 Diamonds (3416 + 604 Bonus ) Rp 1.0\"",
+        "button.jsx-778659a64b2425ae \"4030 Diamond ( 3426 + 604 Bonus ) Rp 1.0\"",
+        "button.jsx-778659a64b2425ae \"4404 Diamonds (3763 + 641 Bonus ) Rp 1.1\"",
+        "button.jsx-778659a64b2425ae \"4678 Diamonds (4001 + 677 Bonus ) Rp 1.2\"",
+        "button.jsx-778659a64b2425ae \"4830 Diamonds ( 4003 + 827 Bonus ) Rp 1.\"",
+        "button.jsx-778659a64b2425ae \"5398 Diamond ( 4506 + 892 Bonus ) Rp 1.4\"",
+        "button.jsx-778659a64b2425ae \"5568 Diamonds (4660 + 908 Bonus ) Rp 1.5\"",
+        "button.jsx-778659a64b2425ae \"6030 Diamonds ( 5124 + 906 Bonus ) Rp 1.\"",
+        "button.jsx-778659a64b2425ae \"5940 Diamond (5118 + 822 Bonus ) Rp 1.63\"",
+        "button.jsx-778659a64b2425ae \"6001 Diamonds (5033 + 968 Bonus ) Rp 1.6\"",
+        "button.jsx-778659a64b2425ae \"6257 Diamonds (5274 + 983 Bonus ) Rp 1.7\"",
+        "button.jsx-778659a64b2425ae \"6840 Diamonds ( 5711 + 1129 Bonus ) Rp 1\"",
+        "button.jsx-778659a64b2425ae \"7195 Diamonds (6020 + 1175 Bonus ) Rp 1.\"",
+        "button.jsx-778659a64b2425ae \"7660 Diamond (6442 + 1218 Bonus ) Rp 2.0\"",
+        "button.jsx-778659a64b2425ae \"7723 Diamonds (6487 + 1236 Bonus ) Rp 2.\"",
+        "button.jsx-778659a64b2425ae \"8040 Diamonds ( 6832 + 1208 Bonus ) Rp 2\"",
+        "button.jsx-778659a64b2425ae \"8302 Diamonds (7005 + 1297 Bonus ) Rp 2.\"",
+        "button.jsx-778659a64b2425ae \"8850 Diamonds ( 7419 + 1431 Bonus ) Rp 2\"",
+        "button.jsx-778659a64b2425ae \"9302 Diamonds (7826 + 1476 Bonus ) Rp 2.\"",
+        "button.jsx-778659a64b2425ae \"9588 Diamonds (8076 + 1512 Bonus ) Rp 2.\"",
+        "button.jsx-778659a64b2425ae \"9660 Diamonds ( 8006 + 1654 Bonus ) Rp 2\"",
+        "button.jsx-778659a64b2425ae \"10050 Diamonds ( 8540 + 1510 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"11670 Diamonds ( 9714 + 1956 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"12060 Diamond (10248 + 1812 Bonus ) Rp 3\"",
+        "button.jsx-778659a64b2425ae \"12953 Diamonds (10855 + 2098 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"13680 Diamonds (11422 + 2258 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"14490 Diamonds ( 12009 + 2481 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"14814 Diamonds (12290 + 2524 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"16080 Diamonds ( 13664 + 2416 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"16500 Diamonds ( 13717 + 2783 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"18510 Diamonds (15425 + 3085 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"19320 Diamonds ( 16012 + 3308 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"20100 Diamonds ( 17080 + 3020 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"20195 Diamonds (16786 + 3409 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"21330 Diamonds (17720 + 3610 Bonus ) Rp \"",
+        "button.jsx-778659a64b2425ae \"24150 Diamonds ( 20015 + 4135 Bonus ) Rp\"",
+        "button.jsx-778659a64b2425ae \"28980 Diamond (24018 + 4962 Bonus ) Rp 7\"",
+        "button.jsx-778659a64b2425ae \"Pay Now\"",
+        "a.legal-support-card \"EMAIL support@skyra.id\"",
+        "a.legal-support-card \"INSTAGRAM @skyra_store2\"",
+        "a.legal-support-card \"WHATSAPP +62 851-8334-6300\"",
+        "a \"Website Terms and Conditions\"",
+        "a \"User Terms & Conditions\"",
+        "a \"Privacy Policy\""
+      ],
+      "dots": []
+    }
+  },
+  "focus": {
+    "checked": 40,
+    "missing": [
+      "input \"Enter User ID\"",
+      "input \"Enter Server ID\""
+    ]
+  },
+  "textScale": {
+    "checked": 80,
+    "grew": 77,
+    "fixed": [
+      "a.nav-cta",
+      "span.jsx-778659a64b2425ae",
+      "span.jsx-778659a64b2425ae"
+    ]
+  },
+  "grayscale": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\game-detail\\w1280-grayscale.png"
+}
