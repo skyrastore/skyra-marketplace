@@ -76,35 +76,22 @@ export function CSButton() {
         </div>
       )}
 
-      {/* Floating FAB */}
+      {/* Floating FAB. Sizing lives in globals.css (.cs-fab) so the media
+          query there can shrink it on desktop viewports where the 56px disc
+          dominated the corner. */}
       <button
         aria-label={t("cs.title")}
         data-cs-fab="true"
+        className="cs-fab"
         onClick={() => setOpen((o) => !o)}
         style={{
-          position: "fixed",
-          right: 20,
-          bottom: 20,
-          zIndex: 999,
-          width: 56,
-          height: 56,
-          borderRadius: 999,
-          background: "linear-gradient(135deg,#25D366,#128C7E)",
-          color: "#fff",
-          border: 0,
-          cursor: "pointer",
-          boxShadow: "0 10px 30px rgba(37,211,102,.45), 0 0 0 4px rgba(37,211,102,.12)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: "transform .2s cubic-bezier(.34,1.56,.64,1)",
           transform: open ? "rotate(45deg)" : "rotate(0deg)",
         }}
       >
         {open ? (
           <span style={{ fontSize: "1.6rem", fontWeight: 300, lineHeight: 1 }}>+</span>
         ) : (
-          <MessageCircle size={26} />
+          <MessageCircle size={22} />
         )}
       </button>
     </>

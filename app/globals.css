@@ -404,9 +404,18 @@ body{
   color:#fff;font-family:inherit;font-size:.82rem;font-weight:600;
   outline:none;transition:.2s;backdrop-filter:blur(8px);
 }
-.nav-search input::placeholder{color:rgba(255,255,255,.55)}
+.nav-search input::placeholder{color:rgba(255,255,255,.72)}
 .nav-search input:focus{border-color:#7bc3ff;background:rgba(255,255,255,.22)}
-.nav-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7}
+/* Crisp lucide-style search glyph as an SVG mask — matches the rest of the
+   nav's icon set and renders identically across Mac / Windows / Linux,
+   unlike the native emoji glyph that used to live here. */
+.nav-search::before{
+  content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;background-color:rgba(255,255,255,.75);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") center/contain no-repeat;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") center/contain no-repeat;
+  pointer-events:none;
+}
 .nav-cta{
   padding:10px 22px;border-radius:99px;
   background:linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary));
@@ -445,7 +454,7 @@ body{
   color:#fff;font-family:inherit;font-size:.9rem;font-weight:600;
   outline:none;
 }
-.nav-mobile-search input::placeholder{color:rgba(255,255,255,.55)}
+.nav-mobile-search input::placeholder{color:rgba(255,255,255,.72)}
 .nav-mobile-search button{
   width:34px;height:34px;border-radius:9px;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
@@ -659,7 +668,7 @@ body{
 .gg-badge.new{background:linear-gradient(135deg,var(--success),#059669)}
 .gg-badge.pop{background:linear-gradient(135deg,var(--brand-purple),var(--brand-pink))}
 .gg-badge.variants{background:linear-gradient(135deg,#6366f1,#8b5cf6);top:auto;bottom:8px;right:8px}
-.gg-info{padding:11px 13px 14px;background:#fff;border-top:1px solid #f1f5f9}
+.gg-info{padding:11px 13px 14px;background:#fff;border-top:2px solid rgba(123,195,255,.22)}
 .gg-name{font-size:.86rem;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gg-pub{font-size:.66rem;color:var(--text-dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -688,7 +697,7 @@ body{
   width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
   background:linear-gradient(135deg,var(--blue-soft),var(--purple-soft));
 }
-.sp-card .sp-info{padding:14px 14px 16px;background:#fff;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-top:1px solid #f1f5f9}
+.sp-card .sp-info{padding:14px 14px 16px;background:#fff;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-top:2px solid rgba(123,195,255,.22)}
 .sp-card .sp-name{font-size:.95rem;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:4px}
 .sp-card .sp-desc{font-size:.68rem;color:var(--text-dim);font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sp-card .sp-btn{
@@ -769,6 +778,24 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
 .foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:2px 0}
 .foot-legal a:hover{color:#a78bfa;text-decoration:underline}
+
+/* ═══════════ CS FLOATING ACTION BUTTON (WhatsApp) ═══════════
+   Shrinks on desktop so it stops dominating the corner. Sizing + base
+   styling lives here; cs-button.tsx only passes the open-state rotation
+   via inline style. */
+.cs-fab{
+  position:fixed;right:20px;bottom:20px;z-index:999;
+  width:50px;height:50px;border-radius:999px;
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;border:0;cursor:pointer;
+  box-shadow:0 10px 26px rgba(37,211,102,.4),0 0 0 4px rgba(37,211,102,.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+}
+.cs-fab:hover{box-shadow:0 14px 32px rgba(37,211,102,.55),0 0 0 5px rgba(37,211,102,.14)}
+@media(max-width:720px){
+  .cs-fab{width:56px;height:56px;right:16px;bottom:16px}
+}
 
 /* ═══════════ LEGAL PAGES (Terms / Privacy) ═══════════
    Inherits the body's aurora (navy → blue → pink-purple fade). Content
