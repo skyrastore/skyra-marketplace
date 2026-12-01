@@ -3,10 +3,16 @@
 @tailwind utilities;
 
 *{margin:0;padding:0;box-sizing:border-box}
+/* color-scheme tells the browser (scrollbars, native controls, form
+   defaults) that this app is dark. Prevents the white OS scrollbar track
+   over the aurora page. */
+:root{color-scheme:dark}
 /* overflow-x:clip instead of :hidden — hides horizontal overflow WITHOUT
    creating a scroll container that would break position:sticky on nav/
    search bar. */
-html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter',system-ui,-apple-system,sans-serif;color:#fff;background:#3a8ee8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:'cv11','ss01','ss03'}
+html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter',system-ui,-apple-system,sans-serif;color:#fff;background:#091840;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:'cv11','ss01','ss03'}
+/* Branded text selection so highlighting feels part of the UI, not the OS */
+::selection{background:rgba(123,195,255,.35);color:#fff}
 
 /* ═══════════ shadcn/ui CSS variables (HSL) ═══════════ */
 @layer base {
@@ -56,14 +62,19 @@ html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter'
   --danger:#ef4444;
 }
 
-/* ═══════════ BRAND DARK BACKGROUND (original) — cards on top are white ═══════════ */
+/* ═══════════ BRAND DARK BACKGROUND (original) — cards on top are white ═══════════
+   Aurora stops dialled down to translucent values so the deep-navy base
+   stays dominant. White section headings and brand text need at least
+   3:1 against the background (WCAG 1.4.11); the old #3a8ee8 base plus
+   pale pink-purple bottom gradient left h2 on ~1.5:1 at the bottom of
+   the page. Bottom aurora now just tints, doesn't overwhelm. */
 body{
   background:
     radial-gradient(ellipse 130% 50% at 50% 0%,   #091840 0%, #112060 28%, transparent 60%),
-    radial-gradient(ellipse 90%  65% at 25% 42%,  #1452b4 0%, transparent 55%),
-    radial-gradient(ellipse 90%  65% at 75% 42%,  #2272dc 0%, transparent 55%),
-    radial-gradient(ellipse 120% 55% at 50% 100%, #f0c0de 0%, #d0b8f5 35%, #b8d8f8 65%, transparent 100%);
-  background-color:#3a8ee8;
+    radial-gradient(ellipse 90%  65% at 25% 42%,  rgba(20,82,180,.55) 0%, transparent 55%),
+    radial-gradient(ellipse 90%  65% at 75% 42%,  rgba(34,114,220,.45) 0%, transparent 55%),
+    radial-gradient(ellipse 120% 55% at 50% 100%, rgba(240,192,222,.22) 0%, rgba(208,184,245,.18) 35%, rgba(184,216,248,.14) 65%, transparent 100%);
+  background-color:#091840;
   background-attachment:fixed;
   color:#fff;
 }
@@ -801,7 +812,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .foot-bottom{padding-top:22px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center}
 .foot-copy{color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:10px}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
-.foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:2px 0}
+.foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:10px 4px;display:inline-block;line-height:1}
 .foot-legal a:hover{color:#a78bfa;text-decoration:underline}
 
 /* ═══════════ CS FLOATING ACTION BUTTON (WhatsApp) ═══════════

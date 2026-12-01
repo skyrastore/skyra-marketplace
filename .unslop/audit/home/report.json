@@ -1,0 +1,2093 @@
+{
+  "url": "https://skyra.id",
+  "widths": {
+    "390": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\home\\w390.png",
+      "overflow": {
+        "viewport": 390,
+        "scrollWidth": 390,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "8 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FARLIGHT"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Playkot LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "UniuGame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Hong Kong Pixel Peak Technolog"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Skywork AI Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FingerFun"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Nuverse"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cold River Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FunPlus International AG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "ZLOONG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "SGRA Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Koei Tecmo Holdings Co., Ltd."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Exptional Global"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Eureka Creation Limited"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "REEF GAMES LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TiMi Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Capcom"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cherry Credits"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT FOLAGO DIGITAL MEDIA"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Zepetto"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Roblox Corporation"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "LYTO"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tencent Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Riot Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Wavegame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PlayStation Network"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Steam"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Google Play"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Razer"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Bilibili Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "STORYMATRIX"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Flextech Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TikTok Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tinder LLC"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Innovative Connecting"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT Vidio Dot Com"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Image Future"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "768": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\home\\w768.png",
+      "overflow": {
+        "viewport": 768,
+        "scrollWidth": 768,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "8 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FARLIGHT"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Playkot LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "UniuGame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Hong Kong Pixel Peak Technolog"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Skywork AI Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FingerFun"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Nuverse"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cold River Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FunPlus International AG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "ZLOONG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "SGRA Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Koei Tecmo Holdings Co., Ltd."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Exptional Global"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Eureka Creation Limited"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "REEF GAMES LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TiMi Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Capcom"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cherry Credits"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT FOLAGO DIGITAL MEDIA"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Zepetto"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Roblox Corporation"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "LYTO"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tencent Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Riot Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Wavegame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PlayStation Network"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Steam"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Google Play"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Razer"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Bilibili Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "STORYMATRIX"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Flextech Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TikTok Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tinder LLC"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Innovative Connecting"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT Vidio Dot Com"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Image Future"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    },
+    "1280": {
+      "screenshot": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\home\\w1280.png",
+      "overflow": {
+        "viewport": 1280,
+        "scrollWidth": 1280,
+        "culprits": []
+      },
+      "tinyText": [
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "8 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "FLASHSALE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "3 METHODS"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "2 METHODS"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-ext-badge",
+          "size": 9.3,
+          "text": "EXTERNAL"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "span.sp-hot-badge",
+          "size": 9.3,
+          "text": "SERVICE"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FARLIGHT"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Playkot LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "UniuGame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Hong Kong Pixel Peak Technolog"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Skywork AI Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FingerFun"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Nuverse"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cold River Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "EYOUGAME(US)"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "FunPlus International AG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "NetEase"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "ZLOONG"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "SGRA Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Koei Tecmo Holdings Co., Ltd."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Exptional Global"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Eureka Creation Limited"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Yoozoo (Singapore) Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "REEF GAMES LTD"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TiMi Studio"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Capcom"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Blizzard"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Cherry Credits"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT FOLAGO DIGITAL MEDIA"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Zepetto"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Roblox Corporation"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Garena"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "LYTO"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tencent Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Riot Games"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Wavegame"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PlayStation Network"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Steam"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Google Play"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Razer"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Bilibili Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "STORYMATRIX"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Flextech Inc."
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "TikTok Pte. Ltd"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Tinder LLC"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Innovative Connecting"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "PT Vidio Dot Com"
+        },
+        {
+          "el": "div.gg-pub",
+          "size": 10.6,
+          "text": "Image Future"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Auto-processed in under 5 minu"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Bank-grade SSL encryption"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Failed order = money back"
+        },
+        {
+          "el": "div",
+          "size": 10.9,
+          "text": "Response in under 5 minutes"
+        }
+      ]
+    }
+  },
+  "generated": "2026-12-01T05:24:45.088Z",
+  "devices": {},
+  "measure": {
+    "title": "Skyra Store — Cheapest & Most Trusted Game Top-Up",
+    "census": {
+      "fontSizes": [
+        {
+          "value": "13.76px",
+          "n": 50,
+          "sample": "div.gg-name \"Ace Racer\""
+        },
+        {
+          "value": "10.56px",
+          "n": 50,
+          "sample": "div.gg-pub \"NetEase\""
+        },
+        {
+          "value": "13.12px",
+          "n": 26,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "9.28px",
+          "n": 14,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": "15.2px",
+          "n": 12,
+          "sample": "div.sp-name \"Call of Duty Mobile ID\""
+        },
+        {
+          "value": "24px",
+          "n": 7,
+          "sample": "h2 \"Special Offer\""
+        },
+        {
+          "value": "11.2px",
+          "n": 5,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "12.48px",
+          "n": 4,
+          "sample": "div \"Instant Delivery\""
+        },
+        {
+          "value": "10.88px",
+          "n": 4,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "14.4px",
+          "n": 3,
+          "sample": "span.legal-support-value \"support@skyra.id\""
+        },
+        {
+          "value": "13.44px",
+          "n": 2,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": "38.4px",
+          "n": 1,
+          "sample": "div.splash-title \"SKYRA STORE\""
+        },
+        {
+          "value": "18.4px",
+          "n": 1,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "11.52px",
+          "n": 1,
+          "sample": "div.slide-brand \"SKYRA STORE\""
+        },
+        {
+          "value": "40.96px",
+          "n": 1,
+          "sample": "div.slide-title \"Top Up Your Favorite Games\""
+        },
+        {
+          "value": "16px",
+          "n": 1,
+          "sample": "div.slide-sub \"Cheap · Fast · Secure. QRIS, PayPal, Wis\""
+        },
+        {
+          "value": "14.72px",
+          "n": 1,
+          "sample": "button \"See 24 more games\""
+        },
+        {
+          "value": "21.6px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        },
+        {
+          "value": "11.84px",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"Online 24/7, response under 5 minutes\""
+        }
+      ],
+      "fontWeights": [
+        {
+          "value": "600",
+          "n": 79,
+          "sample": "div.slide-sub \"Cheap · Fast · Secure. QRIS, PayPal, Wis\""
+        },
+        {
+          "value": "800",
+          "n": 78,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": "900",
+          "n": 15,
+          "sample": "div.slide-brand \"SKYRA STORE\""
+        },
+        {
+          "value": "700",
+          "n": 7,
+          "sample": "div.splash-title \"SKYRA STORE\""
+        },
+        {
+          "value": "500",
+          "n": 6,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        }
+      ],
+      "fontFamilies": [
+        {
+          "value": "Inter",
+          "n": 161,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": "Fredoka",
+          "n": 24,
+          "sample": "div.splash-title \"SKYRA STORE\""
+        }
+      ],
+      "textColors": [
+        {
+          "value": "rgb(15, 23, 42)",
+          "n": 62,
+          "sample": "div.sp-name \"Call of Duty Mobile ID\""
+        },
+        {
+          "value": "rgb(100, 116, 139)",
+          "n": 50,
+          "sample": "div.gg-pub \"NetEase\""
+        },
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 44,
+          "sample": "span.brand \"SKYRA STORE\""
+        },
+        {
+          "value": "rgb(51, 65, 85)",
+          "n": 7,
+          "sample": "button.cat \"Mobile Games\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.65)",
+          "n": 4,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.55)",
+          "n": 3,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "rgba(197, 214, 255, 0.65)",
+          "n": 3,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "rgb(230, 238, 255)",
+          "n": 3,
+          "sample": "span.legal-support-value \"support@skyra.id\""
+        },
+        {
+          "value": "rgb(123, 195, 255)",
+          "n": 3,
+          "sample": "a \"Website Terms and Conditions\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0)",
+          "n": 1,
+          "sample": "div.splash-title \"SKYRA STORE\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.9)",
+          "n": 1,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.95)",
+          "n": 1,
+          "sample": "div.slide-brand \"SKYRA STORE\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.72)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.7)",
+          "n": 1,
+          "sample": "p.jsx-5ccfdd736335030b \"For suggestions, questions or complaints\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.6)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.foot-copy \"© 2026 Skyra Store. All Rights Reserved.\""
+        }
+      ],
+      "backgrounds": [
+        {
+          "value": "rgb(255, 255, 255)",
+          "n": 142,
+          "sample": "button.cat \"Mobile Games\""
+        },
+        {
+          "value": "rgb(241, 245, 249)",
+          "n": 50,
+          "sample": "div.gg-ic"
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.04)",
+          "n": 3,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "rgb(6, 10, 31)",
+          "n": 1,
+          "sample": "div.splash \"SKYRA STORE Happy shopping\""
+        },
+        {
+          "value": "rgba(9, 24, 64, 0.6)",
+          "n": 1,
+          "sample": "nav.nav \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.15)",
+          "n": 1,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.12)",
+          "n": 1,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.1)",
+          "n": 1,
+          "sample": "button \"See 24 more games\""
+        },
+        {
+          "value": "rgba(255, 255, 255, 0.06)",
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b.trust-grid \"Instant Delivery Auto-processed in under\""
+        }
+      ],
+      "radii": [
+        {
+          "value": "16px",
+          "n": 50,
+          "sample": "a.gg-card \"Ace Racer NetEase\""
+        },
+        {
+          "value": "7px",
+          "n": 25,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": "10px",
+          "n": 17,
+          "sample": "img"
+        },
+        {
+          "value": "18px",
+          "n": 13,
+          "sample": "a.sp-card \"FLASHSALE Call of Duty Mobile ID TOP UP \""
+        },
+        {
+          "value": "99px",
+          "n": 10,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": "12px",
+          "n": 5,
+          "sample": "button.nav-burger \"Open menu\""
+        },
+        {
+          "value": "14px",
+          "n": 3,
+          "sample": "a.legal-support-card \"EMAIL support@skyra.id\""
+        },
+        {
+          "value": "50%",
+          "n": 2,
+          "sample": "div.splash-logo-inner"
+        },
+        {
+          "value": "24px",
+          "n": 1,
+          "sample": "div.hero-slider \"SKYRA STORE Top Up Your Favorite Games C\""
+        },
+        {
+          "value": "11px",
+          "n": 1,
+          "sample": "img.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "999px",
+          "n": 1,
+          "sample": "button.cs-fab \"Contact Admin\""
+        }
+      ],
+      "shadows": [
+        {
+          "value": "rgba(15, 23, 42, 0.06) 0px 2px 10px 0px",
+          "n": 50,
+          "sample": "a.gg-card \"Ace Racer NetEase\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.25) 0px 3px 10px 0px",
+          "n": 14,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.07) 0px 4px 14px 0px",
+          "n": 12,
+          "sample": "a.sp-card \"FLASHSALE Call of Duty Mobile ID TOP UP \""
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.3) 0px 4px 12px 0px",
+          "n": 12,
+          "sample": "div.sp-btn \"TOP UP NOW\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.18) 0px 2px 8px 0px",
+          "n": 11,
+          "sample": "span.jsx-5ccfdd736335030b"
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.04) 0px 2px 6px 0px",
+          "n": 7,
+          "sample": "button.cat \"Mobile Games\""
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.25) 0px 6px 16px 0px",
+          "n": 3,
+          "sample": "span.legal-support-icon"
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.55) 0px 20px 60px 0px, rgba(255, 255, 255, 0.28) 0px 0px 0px 1px, rgba(255, 255, 255, 0.4) 0px 1px 0px 0px inset",
+          "n": 1,
+          "sample": "div.splash-logo-inner"
+        },
+        {
+          "value": "rgba(123, 195, 255, 0.4) 0px 2px 12px 0px",
+          "n": 1,
+          "sample": "img"
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.3) 0px 4px 16px 0px",
+          "n": 1,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "rgba(15, 23, 42, 0.1) 0px 14px 40px 0px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+          "n": 1,
+          "sample": "div.hero-slider \"SKYRA STORE Top Up Your Favorite Games C\""
+        },
+        {
+          "value": "rgba(34, 114, 220, 0.35) 0px 6px 18px 0px",
+          "n": 1,
+          "sample": "button.cat.on \"All\""
+        },
+        {
+          "value": "rgba(37, 211, 102, 0.4) 0px 10px 26px 0px, rgba(37, 211, 102, 0.1) 0px 0px 0px 4px",
+          "n": 1,
+          "sample": "button.cs-fab \"Contact Admin\""
+        }
+      ],
+      "letterSpacing": [
+        {
+          "value": "0.464px",
+          "n": 14,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": "0.5px",
+          "n": 12,
+          "sample": "div.sp-btn \"TOP UP NOW\""
+        },
+        {
+          "value": "0.3px",
+          "n": 9,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": "1.12px",
+          "n": 3,
+          "sample": "span.legal-support-label \"EMAIL\""
+        },
+        {
+          "value": "3px",
+          "n": 2,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": "1.68px",
+          "n": 2,
+          "sample": "div.jsx-5ccfdd736335030b \"PAYMENT METHODS\""
+        },
+        {
+          "value": "7px",
+          "n": 1,
+          "sample": "div.splash-title \"SKYRA STORE\""
+        },
+        {
+          "value": "3.456px",
+          "n": 1,
+          "sample": "div.slide-brand \"SKYRA STORE\""
+        },
+        {
+          "value": "2px",
+          "n": 1,
+          "sample": "span.jsx-5ccfdd736335030b \"SKYRA STORE\""
+        }
+      ],
+      "spacing": [
+        {
+          "value": 14,
+          "n": 130,
+          "sample": "div.sp-info \"Call of Duty Mobile ID TOP UP NOW\""
+        },
+        {
+          "value": 13,
+          "n": 100,
+          "sample": "div.gg-info \"Ace Racer NetEase\""
+        },
+        {
+          "value": 10,
+          "n": 82,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": 9,
+          "n": 52,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": 11,
+          "n": 50,
+          "sample": "div.gg-info \"Ace Racer NetEase\""
+        },
+        {
+          "value": 3,
+          "n": 50,
+          "sample": "div.gg-name \"Ace Racer\""
+        },
+        {
+          "value": 4,
+          "n": 45,
+          "sample": "div.splash-logo-inner"
+        },
+        {
+          "value": 6,
+          "n": 40,
+          "sample": "button.cat.on \"All\""
+        },
+        {
+          "value": 8,
+          "n": 35,
+          "sample": "div \"LOG IN\""
+        },
+        {
+          "value": 20,
+          "n": 29,
+          "sample": "div.hero-wrap \"SKYRA STORE Top Up Your Favorite Games C\""
+        },
+        {
+          "value": 24,
+          "n": 27,
+          "sample": "div.splash \"SKYRA STORE Happy shopping\""
+        },
+        {
+          "value": 16,
+          "n": 27,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 12,
+          "n": 15,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 2,
+          "n": 13,
+          "sample": "div \"Auto-processed in under 5 minutes\""
+        },
+        {
+          "value": 36,
+          "n": 10,
+          "sample": "div.section \"Special Offer FLASHSALE Call of Duty Mob\""
+        },
+        {
+          "value": 18,
+          "n": 6,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 22,
+          "n": 4,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 60,
+          "n": 3,
+          "sample": "div.slide.slide-default \"SKYRA STORE Top Up Your Favorite Games C\""
+        },
+        {
+          "value": 28,
+          "n": 3,
+          "sample": "div.cats-wrap \"All Mobile Games PC Games Service Vouche\""
+        },
+        {
+          "value": 40,
+          "n": 1,
+          "sample": "input \"Search games, vouchers, or services…\""
+        },
+        {
+          "value": 32,
+          "n": 1,
+          "sample": "div.jsx-5ccfdd736335030b \"SKYRA STORE Indonesia's cheapest and mos\""
+        }
+      ],
+      "offScaleSpacing": [
+        {
+          "value": 14,
+          "n": 130,
+          "sample": "div.sp-info \"Call of Duty Mobile ID TOP UP NOW\""
+        },
+        {
+          "value": 13,
+          "n": 100,
+          "sample": "div.gg-info \"Ace Racer NetEase\""
+        },
+        {
+          "value": 10,
+          "n": 82,
+          "sample": "div.splash-sub \"Happy shopping\""
+        },
+        {
+          "value": 9,
+          "n": 52,
+          "sample": "span.sp-hot-badge \"FLASHSALE\""
+        },
+        {
+          "value": 11,
+          "n": 50,
+          "sample": "div.gg-info \"Ace Racer NetEase\""
+        },
+        {
+          "value": 3,
+          "n": 50,
+          "sample": "div.gg-name \"Ace Racer\""
+        },
+        {
+          "value": 6,
+          "n": 40,
+          "sample": "button.cat.on \"All\""
+        },
+        {
+          "value": 36,
+          "n": 10,
+          "sample": "div.section \"Special Offer FLASHSALE Call of Duty Mob\""
+        },
+        {
+          "value": 18,
+          "n": 6,
+          "sample": "div.nav-inner \"SKYRA STORE LOG IN\""
+        },
+        {
+          "value": 22,
+          "n": 4,
+          "sample": "a.nav-cta \"LOG IN\""
+        },
+        {
+          "value": 60,
+          "n": 3,
+          "sample": "div.slide.slide-default \"SKYRA STORE Top Up Your Favorite Games C\""
+        },
+        {
+          "value": 28,
+          "n": 3,
+          "sample": "div.cats-wrap \"All Mobile Games PC Games Service Vouche\""
+        }
+      ]
+    },
+    "contrastFails": [
+      {
+        "el": "span.brand \"SKYRA STORE\"",
+        "ratio": 1.48,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "18.4px",
+        "estimated": true
+      },
+      {
+        "el": "div.slide-brand \"SKYRA STORE\"",
+        "ratio": 1.84,
+        "need": 4.5,
+        "color": "rgba(255, 255, 255, 0.95)",
+        "size": "11.5px",
+        "estimated": true
+      },
+      {
+        "el": "div.slide-title \"Top Up Your Favorite Games\"",
+        "ratio": 1.89,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "41px",
+        "estimated": true
+      },
+      {
+        "el": "div.slide-sub \"Cheap · Fast · Secure. QRIS, PayPal, Wis\"",
+        "ratio": 1.89,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "16px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"Special Offer\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"FLASHSALE\"",
+        "ratio": 2.15,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"3 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"FLASHSALE\"",
+        "ratio": 2.15,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"8 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"3 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"FLASHSALE\"",
+        "ratio": 2.15,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"2 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"3 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"2 METHODS\"",
+        "ratio": 4.23,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"Service\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-ext-badge \"EXTERNAL\"",
+        "ratio": 3.53,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"SERVICE\"",
+        "ratio": 3.53,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-ext-badge \"EXTERNAL\"",
+        "ratio": 3.53,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"SERVICE\"",
+        "ratio": 3.53,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "span.sp-hot-badge \"SERVICE\"",
+        "ratio": 3.53,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "9.3px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"All Mobile Games\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "button \"See 24 more games\"",
+        "ratio": 1.48,
+        "need": 4.5,
+        "color": "rgb(255, 255, 255)",
+        "size": "14.7px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"PC Games\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"In-Game Vouchers\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"Platform & Wallet\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      },
+      {
+        "el": "h2 \"Apps & Streaming\"",
+        "ratio": 1.48,
+        "need": 3,
+        "color": "rgb(255, 255, 255)",
+        "size": "24px",
+        "estimated": true
+      }
+    ],
+    "contrastUnknown": 0,
+    "graphicsFails": [],
+    "emoji": [],
+    "smallTargets": [
+      {
+        "el": "a \"Website Terms and Conditions\"",
+        "w": 194,
+        "h": 24
+      },
+      {
+        "el": "a \"User Terms & Conditions\"",
+        "w": 157,
+        "h": 24
+      },
+      {
+        "el": "a \"Privacy Policy\"",
+        "w": 89,
+        "h": 24
+      }
+    ],
+    "gradientText": [
+      "div.splash-title \"SKYRA STORE\""
+    ],
+    "glow": [
+      "div.splash-logo-inner",
+      "img",
+      "a.nav-cta \"LOG IN\"",
+      "button.cat.on \"All\"",
+      "div.sp-btn \"TOP UP NOW\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"TOP UP NOW\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"TOP UP NOW\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"CHOOSE METHOD\"",
+      "div.sp-btn \"ORDER NOW\"",
+      "div.sp-btn \"ORDER NOW\"",
+      "div.sp-btn \"ORDER NOW\"",
+      "button.cs-fab \"Contact Admin\""
+    ],
+    "longLines": [],
+    "alignedText": [
+      {
+        "el": "p.jsx-5ccfdd736335030b \"Indonesia's cheapest and most trusted ga\"",
+        "align": "center"
+      }
+    ],
+    "emptyBlocks": [
+      {
+        "el": "div.splash-grid",
+        "w": 1280,
+        "h": 900
+      }
+    ],
+    "defaultMargins": [],
+    "focusableCount": 82,
+    "leftEdges": [
+      {
+        "value": 36,
+        "n": 20,
+        "sample": "div.gg-name \"Ace Racer\""
+      },
+      {
+        "value": 40,
+        "n": 4,
+        "sample": "div.sp-name \"Call of Duty Mobile ID\""
+      },
+      {
+        "value": 44,
+        "n": 1,
+        "sample": "span.sp-ext-badge \"EXTERNAL\""
+      },
+      {
+        "value": 56,
+        "n": 7,
+        "sample": "h2 \"Special Offer\""
+      },
+      {
+        "value": 84,
+        "n": 3,
+        "sample": "div.slide-brand \"SKYRA STORE\""
+      },
+      {
+        "value": 240,
+        "n": 3,
+        "sample": "span.sp-hot-badge \"FLASHSALE\""
+      },
+      {
+        "value": 256,
+        "n": 1,
+        "sample": "span.sp-hot-badge \"SERVICE\""
+      },
+      {
+        "value": 480,
+        "n": 1,
+        "sample": "div.splash-title \"SKYRA STORE\""
+      },
+      {
+        "value": 564,
+        "n": 1,
+        "sample": "div.splash-sub \"Happy shopping\""
+      }
+    ],
+    "craft": {
+      "colorScheme": "normal",
+      "selectionThemed": false,
+      "transitionAll": [
+        "input \"Search games, vouchers, or services…\"",
+        "a.nav-cta \"LOG IN\"",
+        "button.nav-burger \"Open menu\"",
+        "button.cat.on \"All\"",
+        "button.cat \"Mobile Games\"",
+        "button.cat \"PC Games\"",
+        "button.cat \"Service\"",
+        "button.cat \"Vouchers\"",
+        "button.cat \"Platform & Wallet\"",
+        "button.cat \"Apps & Streaming\"",
+        "button.cat \"Bills & Credits\"",
+        "a.sp-card \"FLASHSALE Call of Duty Mobile ID TOP UP \"",
+        "div.sp-btn \"TOP UP NOW\"",
+        "button.sp-card \"3 METHODS Free Fire CHOOSE METHOD\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "a.sp-card \"FLASHSALE Honor of Kings TOP UP NOW\"",
+        "div.sp-btn \"TOP UP NOW\"",
+        "button.sp-card \"8 METHODS Mobile Legends: Bang Bang CHOO\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "button.sp-card \"3 METHODS PUBG Mobile CHOOSE METHOD\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "a.sp-card \"FLASHSALE Wuthering Waves TOP UP NOW\"",
+        "div.sp-btn \"TOP UP NOW\"",
+        "button.sp-card \"2 METHODS Roblox CHOOSE METHOD\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "button.sp-card \"3 METHODS Sky: Children of the Light CHO\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "button.sp-card \"2 METHODS Heartopia CHOOSE METHOD\"",
+        "div.sp-btn \"CHOOSE METHOD\"",
+        "a.sp-card \"EXTERNAL SERVICE Heart Sky Service ORDER\"",
+        "div.sp-btn \"ORDER NOW\"",
+        "a.sp-card \"EXTERNAL SERVICE Joki Sky Service ORDER \"",
+        "div.sp-btn \"ORDER NOW\"",
+        "a.sp-card \"SERVICE Joki Mobile Legends ORDER NOW\"",
+        "div.sp-btn \"ORDER NOW\"",
+        "a.gg-card \"Ace Racer NetEase\"",
+        "a.gg-card \"AFK Journey FARLIGHT\"",
+        "a.gg-card \"Age of Magic Playkot LTD\"",
+        "a.gg-card \"Arena Of Valor (All Bind) Garena\"",
+        "a.gg-card \"Astral Guardians : Cyber Fantasy EYOUGAM\"",
+        "a.gg-card \"AU2 Mobile UniuGame\"",
+        "a.gg-card \"Be The King Hong Kong Pixel Peak Technol\"",
+        "a.gg-card \"BLEACH Mobile 3D Skywork AI Pte. Ltd\"",
+        "a.gg-card \"Blood Strike NetEase\"",
+        "a.gg-card \"City of Crime: Gang Wars FingerFun\"",
+        "a.gg-card \"Crystal of Atlan Nuverse\"",
+        "a.gg-card \"Crystalfall Cold River Games\"",
+        "a.gg-card \"Culinary Tour EYOUGAME(US)\"",
+        "a.gg-card \"DC: Dark Legion FunPlus International AG\"",
+        "a.gg-card \"Delta Force Mobile Garena\"",
+        "a.gg-card \"Destiny: Rising NetEase\"",
+        "a.gg-card \"Dragon Raja (SEA) ZLOONG\"",
+        "a.gg-card \"Dragonheir: Silent Gods SGRA Studio\"",
+        "a.gg-card \"Dynasty Warriors: Overlords Koei Tecmo H\"",
+        "a.gg-card \"Echocalypse Yoozoo (Singapore) Pte. Ltd\"",
+        "a.gg-card \"Eggy Party Exptional Global\"",
+        "a.gg-card \"Ensemble Stars Music Eureka Creation Lim\"",
+        "a.gg-card \"Era of Celestials Yoozoo (Singapore) Pte\"",
+        "a.gg-card \"Fable Town REEF GAMES LTD\"",
+        "button \"See 24 more games\"",
+        "a.gg-card \"Delta Force Delta Coin Redeem Code TiMi \"",
+        "a.gg-card \"Diablo IV Blizzard\"",
+        "a.gg-card \"Resident Evil Requiem CD Keys Capcom\"",
+        "a.gg-card \"Blizzard Gift Card Blizzard\"",
+        "a.gg-card \"Cherry Credits Cherry Credits\"",
+        "a.gg-card \"Fola Play PT FOLAGO DIGITAL MEDIA\"",
+        "a.gg-card \"Garena Shell Garena\"",
+        "a.gg-card \"Point Blank (Cash Voucher) Zepetto\"",
+        "a.gg-card \"Roblox Roblox Corporation\"",
+        "a.gg-card \"Voucher Free Fire Global Garena\"",
+        "a.gg-card \"Voucher Megaxus LYTO\"",
+        "a.gg-card \"Voucher PUBG Mobile Tencent Games\"",
+        "a.gg-card \"Voucher Valorant Riot Games\"",
+        "a.gg-card \"Wave Game Wavegame\"",
+        "a.gg-card \"PSN Money Voucher (ID) PlayStation Netwo\"",
+        "a.gg-card \"Steam Wallet Steam\"",
+        "a.gg-card \"Voucher Google Play Google Play\"",
+        "a.gg-card \"Voucher Razer Gold Razer\"",
+        "a.gg-card \"Bstation Bilibili Inc.\"",
+        "a.gg-card \"Dramabox Voucher STORYMATRIX\"",
+        "a.gg-card \"TeraBox Gift Card Flextech Inc.\"",
+        "a.gg-card \"TikTok Koin Gift Card TikTok Pte. Ltd\"",
+        "a.gg-card \"Tinder Voucher Tinder LLC\"",
+        "a.gg-card \"Turbo VPN Innovative Connecting\"",
+        "a.gg-card \"Vidio PT Vidio Dot Com\"",
+        "a.gg-card \"Voucher WeTV VIP Image Future\"",
+        "a.legal-support-card \"EMAIL support@skyra.id\"",
+        "a.legal-support-card \"INSTAGRAM @skyra_store2\"",
+        "a.legal-support-card \"WHATSAPP +62 851-8334-6300\"",
+        "a \"Website Terms and Conditions\"",
+        "a \"User Terms & Conditions\"",
+        "a \"Privacy Policy\""
+      ],
+      "dots": []
+    }
+  },
+  "focus": {
+    "checked": 40,
+    "missing": []
+  },
+  "textScale": {
+    "checked": 80,
+    "grew": 58,
+    "fixed": [
+      "a.nav-cta",
+      "div.slide-title",
+      "button.cat",
+      "button.cat",
+      "button.cat",
+      "button.cat"
+    ]
+  },
+  "grayscale": "C:\\Users\\Hera Ayu\\Documents\\skyra-marketplace\\.unslop\\audit\\home\\w1280-grayscale.png"
+}

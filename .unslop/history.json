@@ -727,5 +727,44 @@
         "points": 3
       }
     ]
+  },
+  {
+    "date": "2026-12-01T12:28:09",
+    "commit": "e8b7394",
+    "score": 77,
+    "files": 51,
+    "audit": false,
+    "allowed": [
+      "gradient-text ×2",
+      "glow ×12",
+      "emoji ×18",
+      "gradient ×128",
+      "title-case ×10",
+      "blur-content ×13",
+      "tracked-caps ×1",
+      "bounce-easing ×5"
+    ],
+    "penalties": [
+      {
+        "rule": "[#3] Raw colors outside tokens",
+        "count": 722,
+        "points": 8
+      },
+      {
+        "rule": "[#1] Values off the spacing scale",
+        "count": 109,
+        "points": 8
+      },
+      {
+        "rule": "[#22] Semi-transparent white text",
+        "count": 16,
+        "points": 4
+      },
+      {
+        "rule": "[#6] Starter kit at its defaults",
+        "count": 1,
+        "points": 3
+      }
+    ]
   }
 ]
