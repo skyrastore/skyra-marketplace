@@ -14,11 +14,15 @@ export async function POST(req: Request) {
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
   if (!token) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
-  const body = (await req.json().catch(() => ({}))) as { amount?: number };
+  const body = (await req.json().catch(() => ({}))) as {
+    amount?: number;
+    paymentMethod?: "doku" | "paypal" | "wise";
+  };
   const amount = Number(body.amount ?? 0);
   if (!ALLOWED_AMOUNTS.has(amount)) {
     return NextResponse.json({ error: "invalid_amount", allowed: [...ALLOWED_AMOUNTS] }, { status: 400 });
   }
+  const paymentMethod = body.paymentMethod ?? "doku";
 
   // Auth: resolve user from their JWT
   const userClient = createClient(env("NEXT_PUBLIC_SUPABASE_URL")!, env("NEXT_PUBLIC_SUPABASE_ANON_KEY")!, {
@@ -33,13 +37,53 @@ export async function POST(req: Request) {
   const nonce = crypto.randomUUID().replace(/-/g, "").slice(0, 10);
   const invoiceNumber = `WLT-${nonce}-${Date.now().toString(36)}`;
 
-  // Pre-register the topup so webhook can trust the amount / user binding.
   const admin = getSupabaseAdmin();
+
+  // ═══ BRANCH: PayPal / Wise (manual confirmation by admin) ═══
+  // Wallet always credits in IDR. PayPal amount is shown in USD (incl.
+  // 5% + $0.30 fee); once admin confirms transfer, the IDR amount is
+  // what lands in the wallet.
+  if (paymentMethod === "paypal" || paymentMethod === "wise") {
+    let usdAmount: number | null = null;
+    if (paymentMethod === "paypal") {
+      const { data: sRows } = await admin.from("settings").select("key,value");
+      const s: Record<string, string> = Object.fromEntries(
+        (sRows ?? []).map((r: { key: string; value: string }) => [r.key, r.value]),
+      );
+      const rate = Number(s.usd_rate) || 15500;
+      const pct = Number(s.paypal_fee_pct) || 0.05;
+      const flat = Number(s.paypal_fee_flat_usd) || 0.3;
+      const base = amount / rate;
+      const fee = base * pct + flat;
+      usdAmount = Math.round((base + fee) * 100) / 100;
+    }
+
+    const { error: insErr } = await admin.from("wallet_topups").insert({
+      midtrans_order_id: invoiceNumber,
+      user_id: u.user.id,
+      amount_idr: amount,
+      status: "pending",
+      payment_method: paymentMethod,
+      payment_meta: {
+        method: paymentMethod,
+        usd_total: usdAmount,
+        idr_total: amount,
+        non_refundable: true,
+      },
+    });
+    if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 });
+
+    return NextResponse.json({ manual: true, order_id: invoiceNumber, usdTotal: usdAmount });
+  }
+
+  // ═══ BRANCH: DOKU auto checkout ═══
+  // Pre-register the topup so webhook can trust the amount / user binding.
   const { error: insErr } = await admin.from("wallet_topups").insert({
     midtrans_order_id: invoiceNumber,
     user_id: u.user.id,
     amount_idr: amount,
     status: "pending",
+    payment_method: "doku",
   });
   if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 });
 

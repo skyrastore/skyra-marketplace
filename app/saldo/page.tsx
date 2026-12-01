@@ -7,7 +7,8 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { useAuth } from "@/components/auth-provider";
 import { supabase } from "@/lib/supabase";
-import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw } from "lucide-react";
+import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw, Copy } from "lucide-react";
+import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
 
 export const runtime = "edge";
 
@@ -33,6 +34,11 @@ export default function SaldoPage() {
   const [topupLoading, setTopupLoading] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [customAmt, setCustomAmt] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"doku" | "paypal" | "wise">("doku");
+  const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
+  const [manualOrder, setManualOrder] = useState<{ invoiceId: string; method: "paypal" | "wise"; idr: number; usd: number | null } | null>(null);
+
+  useEffect(() => { getSettings().then(setSettings); }, []);
 
   useEffect(() => {
     if (!authLoading && !user) router.replace("/login?next=/saldo");
@@ -59,20 +65,51 @@ export default function SaldoPage() {
     const res = await fetch("/api/wallet/topup", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token ?? ""}` },
-      body: JSON.stringify({ amount }),
+      body: JSON.stringify({ amount, paymentMethod }),
     });
     const data = await res.json();
     setTopupLoading(false);
-    if (!res.ok || !data.paymentUrl) {
+    if (!res.ok) {
       toast.error("Failed to start top-up", { description: data.error || "Please try again in a moment." });
       return;
     }
 
+    // Manual (PayPal / Wise): swap the sheet contents for inline transfer
+    // instructions. The modal stays open so the customer has the payment
+    // info one tap away.
+    if (data.manual) {
+      setManualOrder({
+        invoiceId: data.order_id as string,
+        method: paymentMethod as "paypal" | "wise",
+        idr: amount,
+        usd: data.usdTotal ?? null,
+      });
+      return;
+    }
+
+    if (!data.paymentUrl) {
+      toast.error("Failed to start top-up", { description: data.error || "Please try again in a moment." });
+      return;
+    }
     setSheetOpen(false);
     // DOKU Checkout → full-page redirect. callback_url (set server-side)
     // sends the user back to /saldo after payment; the webhook credits
     // the wallet before that redirect completes in practice.
     window.location.href = data.paymentUrl;
+  };
+
+  const resetTopupSheet = () => {
+    setManualOrder(null);
+    setPaymentMethod("doku");
+    setCustomAmt("");
+    setSheetOpen(false);
+  };
+
+  const copy = (text: string, label: string) => () => {
+    navigator.clipboard.writeText(text).then(
+      () => toast.success(`${label} copied`),
+      () => toast.error("Copy failed — select manually"),
+    );
   };
 
   if (authLoading || !user) return null;
@@ -164,7 +201,7 @@ export default function SaldoPage() {
       {/* Topup modal — centered on all viewports */}
       {sheetOpen && (
         <div
-          onClick={() => setSheetOpen(false)}
+          onClick={resetTopupSheet}
           style={{
             position: "fixed",
             inset: 0,
@@ -192,44 +229,162 @@ export default function SaldoPage() {
               animation: "popIn .25s cubic-bezier(.2,0,0,1)",
             }}
           >
+            {/* ═══ INSTRUCTIONS VIEW — swapped in once manual topup is created ═══ */}
+            {manualOrder ? (
+              <>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
+                  <div>
+                    <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>
+                      {manualOrder.method === "paypal" ? "PayPal payment" : "Wise / bank transfer"}
+                    </h3>
+                    <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
+                      Transfer the exact amount below and WhatsApp the receipt to admin. Balance credits within 15 minutes of confirmation.
+                    </p>
+                  </div>
+                  <button onClick={resetTopupSheet} aria-label="Close" style={{ background: "#f1f5f9", border: 0, width: 32, height: 32, borderRadius: 8, color: "#475569", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1 }}>×</button>
+                </div>
+                {manualOrder.method === "paypal" ? (
+                  <>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>PAYPAL EMAIL</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: ".92rem", fontWeight: 700, color: "#1e293b", wordBreak: "break-all" }}>
+                          {settings.paypal_email || <span style={{ color: "#dc2626" }}>Not configured</span>}
+                        </div>
+                      </div>
+                      {settings.paypal_email && (
+                        <button onClick={copy(settings.paypal_email, "Email")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
+                      )}
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT (incl. 5% + $0.30 fee)</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
+                          {manualOrder.usd !== null ? fmtUSD(manualOrder.usd) : "—"}
+                        </div>
+                      </div>
+                      {manualOrder.usd !== null && (
+                        <button onClick={copy(manualOrder.usd.toFixed(2), "Amount")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                      <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>BANK</div>
+                      <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{settings.wise_bank || "Not configured"}</div>
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                      <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NAME</div>
+                      <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{settings.wise_name || "Not configured"}</div>
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NUMBER</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1rem", fontWeight: 900, color: "#1a52b8", letterSpacing: ".04em" }}>{settings.wise_account || "Not configured"}</div>
+                      </div>
+                      {settings.wise_account && (
+                        <button onClick={copy(settings.wise_account, "Account")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
+                      )}
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>Rp {manualOrder.idr.toLocaleString("id-ID")}</div>
+                      </div>
+                      <button onClick={copy(String(manualOrder.idr), "Amount")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer" }}>Copy</button>
+                    </div>
+                  </>
+                )}
+                <div style={{ marginTop: 12, padding: "10px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, fontSize: ".72rem", color: "#991b1b", fontWeight: 600, lineHeight: 1.5 }}>
+                  ⚠ International top-ups are <b>non-refundable</b>. Double-check the amount before you transfer.
+                </div>
+                <a
+                  href={`https://wa.me/6285183346300?text=${encodeURIComponent(`Hi admin, I just transferred Rp ${manualOrder.idr.toLocaleString("id-ID")}${manualOrder.method === "paypal" && manualOrder.usd ? ` (PayPal $${manualOrder.usd.toFixed(2)})` : ""} to top up my Skyra wallet. Invoice ${manualOrder.invoiceId}. Receipt attached.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ marginTop: 12, display: "block", padding: "12px 16px", borderRadius: 10, background: "linear-gradient(135deg,#25D366,#128C7E)", color: "#fff", textAlign: "center", fontFamily: "'Fredoka'", fontWeight: 600, fontSize: ".92rem", textDecoration: "none", boxShadow: "0 4px 14px rgba(37,211,102,.4)" }}
+                >
+                  I&apos;ve transferred — send receipt to admin
+                </a>
+              </>
+            ) : (
+              <>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div>
                 <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose top-up amount</h3>
                 <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
-                  QRIS / E-Wallet / Bank. Balance credits automatically.
+                  {paymentMethod === "doku" ? "QRIS / E-Wallet / Bank. Balance credits automatically." : "Transfer manually. Admin confirms within 15 minutes."}
                 </p>
               </div>
               <button
-                onClick={() => setSheetOpen(false)}
+                onClick={resetTopupSheet}
                 aria-label="Close"
                 style={{ background: "#f1f5f9", border: 0, width: 32, height: 32, borderRadius: 8, color: "#475569", cursor: "pointer", fontSize: "1.1rem", lineHeight: 1 }}
               >
                 ×
               </button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
-              {TOPUP_OPTIONS.map((amt) => (
+
+            {/* Payment method tabs — Local (DOKU) / International (PayPal | Wise) */}
+            <div style={{ marginBottom: 14, padding: 4, background: "#f1f5f9", borderRadius: 10, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 4 }}>
+              {([
+                ["doku", "Local"],
+                ["paypal", "PayPal"],
+                ["wise", "Wise"],
+              ] as const).map(([id, label]) => (
                 <button
-                  key={amt}
-                  onClick={() => startTopup(amt)}
-                  disabled={topupLoading}
+                  key={id}
+                  type="button"
+                  onClick={() => setPaymentMethod(id)}
                   style={{
-                    padding: "14px 6px",
-                    borderRadius: 11,
-                    border: "1.5px solid #e2e8ff",
-                    background: "#f8fafc",
-                    color: "#0f172a",
+                    padding: "9px 6px",
+                    borderRadius: 8,
+                    border: 0,
+                    background: paymentMethod === id ? "#fff" : "transparent",
+                    color: paymentMethod === id ? "#1a52b8" : "#475569",
                     fontFamily: "inherit",
-                    fontSize: ".85rem",
+                    fontSize: ".78rem",
                     fontWeight: 800,
-                    cursor: topupLoading ? "wait" : "pointer",
-                    transition: "all .15s",
-                    lineHeight: 1.2,
+                    cursor: "pointer",
+                    boxShadow: paymentMethod === id ? "0 2px 6px rgba(15,23,42,.08)" : "none",
                   }}
                 >
-                  Rp {(amt / 1000) >= 1000 ? `${amt / 1_000_000}jt` : `${amt / 1000}k`}
+                  {label}
                 </button>
               ))}
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
+              {TOPUP_OPTIONS.map((amt) => {
+                const pp = paymentMethod === "paypal" ? computePayPalAmount(amt, settings) : null;
+                return (
+                  <button
+                    key={amt}
+                    onClick={() => startTopup(amt)}
+                    disabled={topupLoading}
+                    style={{
+                      padding: "12px 6px",
+                      borderRadius: 11,
+                      border: "1.5px solid #e2e8ff",
+                      background: "#f8fafc",
+                      color: "#0f172a",
+                      fontFamily: "inherit",
+                      fontSize: ".85rem",
+                      fontWeight: 800,
+                      cursor: topupLoading ? "wait" : "pointer",
+                      transition: "all .15s",
+                      lineHeight: 1.2,
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 2,
+                    }}
+                  >
+                    <span>Rp {(amt / 1000) >= 1000 ? `${amt / 1_000_000}jt` : `${amt / 1000}k`}</span>
+                    {pp && <span style={{ fontSize: ".65rem", color: "#1a52b8", fontWeight: 700 }}>{fmtUSD(pp.total)}</span>}
+                  </button>
+                );
+              })}
             </div>
 
             {/* Custom amount */}
@@ -286,6 +441,8 @@ export default function SaldoPage() {
 
             {topupLoading && (
               <div style={{ textAlign: "center", marginTop: 14, fontSize: ".82rem", color: "#2970ff", fontWeight: 600 }}>Creating transaction…</div>
+            )}
+              </>
             )}
           </div>
           <style>{`
