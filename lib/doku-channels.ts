@@ -20,10 +20,10 @@ export type DokuChannel = {
 
 export const DOKU_CHANNELS: DokuChannel[] = [
   { id: "QRIS",                   label: "QRIS",       icon: "/payment/qris.svg",      category: "qris",    feeType: "pct",  feeValue: 0.015 },
+  { id: "DIRECT_DEBIT_GOPAY",     label: "GoPay",      icon: "/payment/gopay.svg",     category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "EMONEY_SHOPEEPAY",       label: "ShopeePay",  icon: "/payment/shopeepay.svg", category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "EMONEY_OVO",             label: "OVO",        icon: "/payment/ovo.svg",       category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "EMONEY_DANA",            label: "DANA",       icon: "/payment/dana.svg",      category: "ewallet", feeType: "pct",  feeValue: 0.015 },
-  { id: "EMONEY_LINKAJA",         label: "LinkAja",    icon: "/payment/qris.svg",      category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "VIRTUAL_ACCOUNT_BCA",      label: "VA BCA",      icon: "/payment/bca.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
   { id: "VIRTUAL_ACCOUNT_BNI",      label: "VA BNI",      icon: "/payment/bni.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
   { id: "VIRTUAL_ACCOUNT_BRI",      label: "VA BRI",      icon: "/payment/bri.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
