@@ -176,7 +176,7 @@ export function ReviewSubmitForm({ orderCode, onSubmitted }: { orderCode: string
           boxShadow: !rating || submitting ? "none" : "0 6px 18px rgba(16,185,129,.35)",
         }}
       >
-        <Send size={14} /> {submitting ? "Mengirim..." : "Kirim Review"}
+        <Send size={14} /> {submitting ? "Sending…" : "Submit review"}
       </button>
     </div>
   );

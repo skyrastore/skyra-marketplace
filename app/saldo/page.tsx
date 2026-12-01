@@ -148,7 +148,7 @@ export default function SaldoPage() {
           </div>
 
           {loading ? (
-            <EmptyState text="Loading history..." />
+            <EmptyState text="Loading history…" />
           ) : history.length === 0 ? (
             <EmptyState text="No transactions yet. Make your first top-up!" />
           ) : (
@@ -189,7 +189,7 @@ export default function SaldoPage() {
               maxHeight: "90vh",
               overflowY: "auto",
               boxShadow: "0 25px 60px rgba(0,0,0,.35)",
-              animation: "popIn .25s cubic-bezier(.34,1.56,.64,1)",
+              animation: "popIn .25s cubic-bezier(.2,0,0,1)",
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>

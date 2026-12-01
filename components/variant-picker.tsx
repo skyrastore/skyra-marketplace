@@ -264,7 +264,7 @@ function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayNa
     textDecoration: "none",
     color: "#0f172a",
     cursor: "pointer",
-    transition: "transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s",
+    transition: "transform .2s cubic-bezier(.2,0,0,1), box-shadow .2s",
     boxShadow: "0 10px 26px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.08)",
   };
 

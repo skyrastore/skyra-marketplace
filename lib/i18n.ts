@@ -230,8 +230,8 @@ const T: Record<string, string> = {
 
   // ─── Splash ───
   "splash.title": "SKYRA STORE",
-  "splash.returning": "WELCOME BACK — HAPPY SHOPPING",
-  "splash.new": "WELCOME, GAMER",
+  "splash.returning": "Happy shopping",
+  "splash.new": "Welcome, gamer",
 };
 
 // lang param kept for signature compatibility (useI18n still

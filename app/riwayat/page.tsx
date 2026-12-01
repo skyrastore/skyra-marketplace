@@ -142,7 +142,7 @@ export default function RiwayatPage() {
           </div>
 
           {loading ? (
-            <EmptyState text="Loading history..." />
+            <EmptyState text="Loading history…" />
           ) : filtered.length === 0 ? (
             <EmptyState
               text={filter === "all" ? "No orders yet. Make your first purchase!" : "No orders in this category."}

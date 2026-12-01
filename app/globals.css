@@ -338,6 +338,7 @@ body{
 }
 .search-bar input::placeholder{color:var(--text-mute)}
 .search-bar input:focus{border-color:var(--brand-primary);box-shadow:0 6px 24px rgba(34,114,220,.18),0 0 0 4px rgba(34,114,220,.1)}
+.search-bar input:focus-visible{outline:2px solid var(--brand-primary);outline-offset:2px}
 .search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem;z-index:2;pointer-events:none}
 .search-clear{
   position:absolute;right:12px;top:50%;transform:translateY(-50%);
@@ -405,7 +406,8 @@ body{
   outline:none;transition:.2s;backdrop-filter:blur(8px);
 }
 .nav-search input::placeholder{color:rgba(255,255,255,.72)}
-.nav-search input:focus{border-color:#7bc3ff;background:rgba(255,255,255,.22)}
+.nav-search input:focus{border-color:var(--brand-primary-light);background:rgba(255,255,255,.22)}
+.nav-search input:focus-visible{outline:2px solid var(--brand-primary-light);outline-offset:2px}
 /* Crisp lucide-style search glyph as an SVG mask — matches the rest of the
    nav's icon set and renders identically across Mac / Windows / Linux,
    unlike the native emoji glyph that used to live here. */
@@ -455,6 +457,7 @@ body{
   outline:none;
 }
 .nav-mobile-search input::placeholder{color:rgba(255,255,255,.72)}
+.nav-mobile-search input:focus-visible{outline:2px solid var(--brand-primary-light);outline-offset:2px}
 .nav-mobile-search button{
   width:34px;height:34px;border-radius:9px;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
@@ -640,7 +643,7 @@ body{
 .gg-card{
   cursor:pointer;background:#ffffff;
   border:1px solid var(--border);
-  border-radius:16px;overflow:hidden;transition:.25s cubic-bezier(.34,1.56,.64,1);
+  border-radius:16px;overflow:hidden;transition:.25s cubic-bezier(.2,0,0,1);
   position:relative;text-decoration:none;color:inherit;
   box-shadow:0 2px 10px rgba(15,23,42,.06);
   display:block;
@@ -684,7 +687,7 @@ body{
 .sp-card{
   cursor:pointer;background:#fff;
   border:1px solid var(--border);
-  border-radius:18px;overflow:hidden;transition:.3s cubic-bezier(.34,1.56,.64,1);
+  border-radius:18px;overflow:hidden;transition:.3s cubic-bezier(.2,0,0,1);
   position:relative;text-decoration:none;color:inherit;display:flex;flex-direction:column;
   box-shadow:0 4px 14px rgba(15,23,42,.07);
 }
@@ -790,7 +793,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
   color:#fff;border:0;cursor:pointer;
   box-shadow:0 10px 26px rgba(37,211,102,.4),0 0 0 4px rgba(37,211,102,.1);
   display:flex;align-items:center;justify-content:center;
-  transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s;
+  transition:transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s;
 }
 .cs-fab:hover{box-shadow:0 14px 32px rgba(37,211,102,.55),0 0 0 5px rgba(37,211,102,.14)}
 @media(max-width:720px){

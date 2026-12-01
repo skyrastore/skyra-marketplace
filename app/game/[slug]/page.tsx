@@ -1092,7 +1092,7 @@ export default function GameDetailPage() {
                       opacity: voucherCode.trim() ? 1 : 0.5,
                     }}
                   >
-                    {voucherChecking ? "..." : t("detail.voucher_check")}
+                    {voucherChecking ? "…" : t("detail.voucher_check")}
                   </button>
                 )}
               </div>
