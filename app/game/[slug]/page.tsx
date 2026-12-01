@@ -15,6 +15,7 @@ import { ReviewCard, StarRow, type ReviewData } from "@/components/review-card";
 import { DEFAULT_COUNTRY } from "@/lib/countryCodes";
 import { useAuth } from "@/components/auth-provider";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
+import { DOKU_CHANNELS, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import {
   Gift, Calendar, CalendarDays, Moon, Star, Trophy, CreditCard, Package, Gem,
   CheckCircle2, Zap, Lock, Clock, Phone, Ticket, Pencil, ClipboardList,
@@ -97,6 +98,7 @@ export default function GameDetailPage() {
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [claimedVouchers, setClaimedVouchers] = useState<ClaimedVoucher[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet" | "paypal" | "wise">("doku");
+  const [dokuChannel, setDokuChannel] = useState<string>("QRIS");
   const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
   // Inline validation flip: stays false until the first Pay attempt, then
@@ -364,6 +366,7 @@ export default function GameDetailPage() {
           voucherCode: voucherApplied?.code || undefined,
           qty: effectiveQty,
           paymentMethod,
+          dokuChannel: paymentMethod === "doku" ? dokuChannel : undefined,
         }),
       });
 
@@ -1292,12 +1295,74 @@ export default function GameDetailPage() {
                       {tabBtn("wallet", `Wallet${user && walletBalance !== null ? " · " + fmtIDR(walletBalance) : ""}`, !!walletReady)}
                     </div>
 
-                    {activeTab === "local" && (
-                      <div style={{ marginTop: 10, padding: "10px 12px", background: "#eff6ff", border: "1px solid #dbeafe", borderRadius: 10, fontSize: ".78rem", color: "#1e293b", display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
-                        <CreditCard size={16} color="#1a52b8" />
-                        <span>QRIS · Bank VA · E-Wallet · Credit Card — processed automatically</span>
-                      </div>
-                    )}
+                    {activeTab === "local" && (() => {
+                      const picked = DOKU_CHANNELS.find((c) => c.id === dokuChannel) ?? DOKU_CHANNELS[0];
+                      const pickedFee = isChannelEligible(picked, finalPrice) ? computeChannelFee(picked, finalPrice) : 0;
+                      const pickedTotal = finalPrice + pickedFee;
+                      return (
+                        <div style={{ marginTop: 10 }}>
+                          {/* Channel grid — 3 cols. Each tile shows the logo
+                              plus the fee for this specific cart total so the
+                              customer picks with eyes open. Ineligible tiles
+                              (VA under min amount) render disabled. */}
+                          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
+                            {DOKU_CHANNELS.map((c) => {
+                              const eligible = isChannelEligible(c, finalPrice);
+                              const fee = eligible ? computeChannelFee(c, finalPrice) : 0;
+                              const active = dokuChannel === c.id && eligible;
+                              return (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  disabled={!eligible}
+                                  onClick={() => eligible && setDokuChannel(c.id)}
+                                  title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
+                                  style={{
+                                    padding: "10px 6px",
+                                    borderRadius: 10,
+                                    border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                                    background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
+                                    opacity: eligible ? 1 : 0.5,
+                                    cursor: eligible ? "pointer" : "not-allowed",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    gap: 4,
+                                    fontFamily: "inherit",
+                                  }}
+                                >
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={c.icon} alt={c.label} style={{ height: 20, maxWidth: "80%", objectFit: "contain", filter: eligible ? "none" : "grayscale(100%)" }} />
+                                  <span style={{ fontSize: ".66rem", fontWeight: 700, color: eligible ? "#1e293b" : "#94a3b8", textAlign: "center", lineHeight: 1.1 }}>{c.label}</span>
+                                  <span style={{ fontSize: ".6rem", fontWeight: 700, color: eligible ? "#1a52b8" : "#94a3b8" }}>
+                                    {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {/* Fee breakdown for picked channel. Hidden when the
+                              picked tile is ineligible (edge: customer chose
+                              VA, then voucher brought price below min). */}
+                          {isChannelEligible(picked, finalPrice) && (
+                            <div style={{ marginTop: 10, padding: "10px 12px", background: "#f8fafc", border: "1px solid #e2e8ff", borderRadius: 10, fontSize: ".78rem", color: "#334155" }}>
+                              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
+                                <span>Subtotal</span>
+                                <span style={{ fontWeight: 700 }}>{fmtIDR(finalPrice)}</span>
+                              </div>
+                              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
+                                <span>Admin fee ({picked.label})</span>
+                                <span style={{ fontWeight: 700 }}>+{fmtIDR(pickedFee)}</span>
+                              </div>
+                              <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 6, borderTop: "1px dashed #cbd5e1", fontSize: ".86rem" }}>
+                                <span style={{ fontWeight: 800, color: "#0f172a" }}>Total</span>
+                                <span style={{ fontWeight: 900, color: "#1a52b8" }}>{fmtIDR(pickedTotal)}</span>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {activeTab === "international" && (
                       <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>

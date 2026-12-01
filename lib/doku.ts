@@ -92,6 +92,10 @@ export type DokuCheckoutInput = {
   callbackUrl?: string; // "Back to Merchant" button URL
   notificationUrlOverride?: string;
   expiryMinutes?: number;
+  // DOKU payment_method_types filter. When a single method is passed,
+  // the hosted checkout opens directly on that method's instructions
+  // instead of the method picker. Customer already picked in Skyra UI.
+  paymentMethodTypes?: string[];
 };
 
 export type DokuCheckoutResult = {
@@ -130,6 +134,9 @@ export async function createCheckoutSession(input: DokuCheckoutInput): Promise<D
     },
     payment: {
       payment_due_date: input.expiryMinutes || 60,
+      ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
+        ? { payment_method_types: input.paymentMethodTypes }
+        : {}),
     },
   };
   if (input.callbackUrl) {

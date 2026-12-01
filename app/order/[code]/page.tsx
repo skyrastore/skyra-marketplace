@@ -35,6 +35,8 @@ type Order = {
   supplier: string;
   payment_method: string | null;
   payment_channel: string | null;
+  doku_channel: string | null;
+  admin_fee_idr: number | null;
   uniplay_order_id: string | null;
   notes: string | null;
   created_at: string;
@@ -253,10 +255,11 @@ export default function OrderStatusPage() {
             [t("detail.package"), order!.product_name],
             [t("status.wa_number"), order!.phone],
             ...(order!.voucher_code ? [[t("detail.voucher_label"), order!.voucher_code]] : []),
-            ...(order!.payment_channel ? [[t("status.method"), order!.payment_channel.toUpperCase()]] : []),
+            ...(order!.doku_channel ? [[t("status.method"), order!.doku_channel.replace(/_/g, " ")]] : order!.payment_channel ? [[t("status.method"), order!.payment_channel.toUpperCase()]] : []),
             ...(order!.uniplay_order_id ? [["Reference ID", order!.uniplay_order_id]] : []),
             [t("detail.price"), fmtIDR(order!.subtotal_idr)],
             ...(order!.voucher_discount_idr ? [[t("status.diskon"), `-${fmtIDR(order!.voucher_discount_idr)}`]] : []),
+            ...(order!.admin_fee_idr && order!.admin_fee_idr > 0 ? [["Admin fee", `+${fmtIDR(order!.admin_fee_idr)}`]] : []),
           ].map(([k, v]) => (
             <div
               key={k}

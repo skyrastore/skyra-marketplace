@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { createCheckoutSession } from "@/lib/doku";
+import { findChannel, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import { env } from "@/lib/env";
 
 export const runtime = "edge";
@@ -17,6 +18,7 @@ export async function POST(req: Request) {
   const body = (await req.json().catch(() => ({}))) as {
     amount?: number;
     paymentMethod?: "doku" | "paypal" | "wise";
+    dokuChannel?: string;
   };
   const amount = Number(body.amount ?? 0);
   if (!ALLOWED_AMOUNTS.has(amount)) {
@@ -77,6 +79,24 @@ export async function POST(req: Request) {
   }
 
   // ═══ BRANCH: DOKU auto checkout ═══
+  // Customer picked a channel in Skyra UI; look it up, add admin fee to the
+  // DOKU gross amount so the wallet still credits the full `amount` IDR.
+  if (!body.dokuChannel) {
+    return NextResponse.json({ error: "Choose a payment channel first" }, { status: 400 });
+  }
+  const channel = findChannel(body.dokuChannel);
+  if (!channel) {
+    return NextResponse.json({ error: `Unknown payment channel: ${body.dokuChannel}` }, { status: 400 });
+  }
+  if (!isChannelEligible(channel, amount)) {
+    return NextResponse.json(
+      { error: `${channel.label} requires a minimum of Rp ${channel.minAmount!.toLocaleString("id-ID")}` },
+      { status: 400 },
+    );
+  }
+  const adminFee = computeChannelFee(channel, amount);
+  const grossWithFee = amount + adminFee;
+
   // Pre-register the topup so webhook can trust the amount / user binding.
   const { error: insErr } = await admin.from("wallet_topups").insert({
     midtrans_order_id: invoiceNumber,
@@ -84,6 +104,8 @@ export async function POST(req: Request) {
     amount_idr: amount,
     status: "pending",
     payment_method: "doku",
+    doku_channel: channel.id,
+    admin_fee_idr: adminFee,
   });
   if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 });
 
@@ -94,15 +116,23 @@ export async function POST(req: Request) {
     const origin = new URL(req.url).origin;
     const checkout = await createCheckoutSession({
       orderCode: invoiceNumber,
-      grossAmount: amount,
+      grossAmount: grossWithFee,
       itemName: `Topup Saldo Skyra Rp${amount.toLocaleString("id-ID")}`,
       customerName: name,
       customerEmail: email,
       expiryMinutes: 60,
       callbackUrl: `${origin}/saldo`,
       notificationUrlOverride: `${origin}/api/doku/notification`,
+      paymentMethodTypes: [channel.id],
     });
-    return NextResponse.json({ paymentUrl: checkout.paymentUrl, order_id: invoiceNumber });
+    return NextResponse.json({
+      paymentUrl: checkout.paymentUrl,
+      order_id: invoiceNumber,
+      baseIdr: amount,
+      adminFee,
+      totalIdr: grossWithFee,
+      channel: channel.id,
+    });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ error: msg }, { status: 500 });

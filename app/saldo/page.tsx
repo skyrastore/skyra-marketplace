@@ -9,6 +9,7 @@ import { useAuth } from "@/components/auth-provider";
 import { supabase } from "@/lib/supabase";
 import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw, Copy } from "lucide-react";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
+import { DOKU_CHANNELS, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 
 export const runtime = "edge";
 
@@ -35,6 +36,7 @@ export default function SaldoPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [customAmt, setCustomAmt] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"doku" | "paypal" | "wise">("doku");
+  const [dokuChannel, setDokuChannel] = useState<string>("QRIS");
   const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
   const [manualOrder, setManualOrder] = useState<{ invoiceId: string; method: "paypal" | "wise"; idr: number; usd: number | null } | null>(null);
 
@@ -65,7 +67,7 @@ export default function SaldoPage() {
     const res = await fetch("/api/wallet/topup", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${session?.access_token ?? ""}` },
-      body: JSON.stringify({ amount, paymentMethod }),
+      body: JSON.stringify({ amount, paymentMethod, dokuChannel: paymentMethod === "doku" ? dokuChannel : undefined }),
     });
     const data = await res.json();
     setTopupLoading(false);
@@ -354,24 +356,70 @@ export default function SaldoPage() {
                 </button>
               ))}
             </div>
+            {/* DOKU channel grid — shown only on Local tab. Picking a channel
+                drives the per-amount fee delta on the buttons below. */}
+            {paymentMethod === "doku" && (
+              <div style={{ marginBottom: 12 }}>
+                <div style={{ fontSize: ".7rem", color: "#475569", fontWeight: 700, marginBottom: 6, letterSpacing: ".05em" }}>CHOOSE CHANNEL</div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
+                  {DOKU_CHANNELS.map((c) => {
+                    // Channel grid in top-up is always eligible visually (amount
+                    // buttons enforce min on pick). Still grey the icon so
+                    // customers know VA won't fire on tiny amounts.
+                    const active = dokuChannel === c.id;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setDokuChannel(c.id)}
+                        style={{
+                          padding: "10px 6px",
+                          borderRadius: 10,
+                          border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                          background: active ? "#eff6ff" : "#fff",
+                          cursor: "pointer",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          gap: 3,
+                          fontFamily: "inherit",
+                        }}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={c.icon} alt={c.label} style={{ height: 18, maxWidth: "80%", objectFit: "contain" }} />
+                        <span style={{ fontSize: ".64rem", fontWeight: 700, color: "#1e293b", textAlign: "center", lineHeight: 1.1 }}>{c.label}</span>
+                        <span style={{ fontSize: ".58rem", fontWeight: 700, color: "#1a52b8" }}>
+                          {c.feeType === "flat" ? `+Rp ${c.feeValue.toLocaleString("id-ID")}` : `+${(c.feeValue * 100).toFixed(1)}%`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
               {TOPUP_OPTIONS.map((amt) => {
                 const pp = paymentMethod === "paypal" ? computePayPalAmount(amt, settings) : null;
+                const dokuCh = paymentMethod === "doku" ? DOKU_CHANNELS.find((c) => c.id === dokuChannel) : null;
+                const dokuEligible = dokuCh ? isChannelEligible(dokuCh, amt) : true;
+                const dokuTotal = dokuCh && dokuEligible ? amt + computeChannelFee(dokuCh, amt) : null;
                 return (
                   <button
                     key={amt}
                     onClick={() => startTopup(amt)}
-                    disabled={topupLoading}
+                    disabled={topupLoading || (paymentMethod === "doku" && !dokuEligible)}
                     style={{
                       padding: "12px 6px",
                       borderRadius: 11,
                       border: "1.5px solid #e2e8ff",
-                      background: "#f8fafc",
-                      color: "#0f172a",
+                      background: dokuEligible ? "#f8fafc" : "#f1f5f9",
+                      color: dokuEligible ? "#0f172a" : "#94a3b8",
                       fontFamily: "inherit",
                       fontSize: ".85rem",
                       fontWeight: 800,
-                      cursor: topupLoading ? "wait" : "pointer",
+                      cursor: topupLoading ? "wait" : dokuEligible ? "pointer" : "not-allowed",
+                      opacity: dokuEligible ? 1 : 0.6,
                       transition: "all .15s",
                       lineHeight: 1.2,
                       display: "flex",
@@ -382,6 +430,8 @@ export default function SaldoPage() {
                   >
                     <span>Rp {(amt / 1000) >= 1000 ? `${amt / 1_000_000}jt` : `${amt / 1000}k`}</span>
                     {pp && <span style={{ fontSize: ".65rem", color: "#1a52b8", fontWeight: 700 }}>{fmtUSD(pp.total)}</span>}
+                    {dokuTotal !== null && <span style={{ fontSize: ".62rem", color: "#1a52b8", fontWeight: 700 }}>pay Rp {dokuTotal.toLocaleString("id-ID")}</span>}
+                    {paymentMethod === "doku" && !dokuEligible && <span style={{ fontSize: ".6rem", color: "#94a3b8", fontWeight: 700 }}>min Rp {(dokuCh!.minAmount! / 1000).toFixed(0)}k</span>}
                   </button>
                 );
               })}

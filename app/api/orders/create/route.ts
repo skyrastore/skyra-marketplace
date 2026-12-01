@@ -13,6 +13,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { createCheckoutSession } from "@/lib/doku";
+import { findChannel, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import { env } from "@/lib/env";
 
 export const runtime = "edge";
@@ -30,6 +31,8 @@ type CreateOrderBody = {
   // `useWallet: true` — kept as an alias for `paymentMethod: "wallet"`.
   paymentMethod?: "doku" | "wallet" | "paypal" | "wise";
   useWallet?: boolean;
+  // DOKU channel id (from DOKU_CHANNELS). Required when paymentMethod === "doku".
+  dokuChannel?: string;
 };
 
 export async function POST(req: Request) {
@@ -309,6 +312,25 @@ export async function POST(req: Request) {
     }
 
     // ═══ BRANCH C: DOKU Checkout ═══
+    // Customer picked a specific channel in the Skyra UI; look it up, add
+    // the admin fee to the gross so Hera settles net, and send the
+    // channel to DOKU so the hosted checkout opens on it directly.
+    if (!body.dokuChannel) {
+      return NextResponse.json({ error: "Choose a payment channel first" }, { status: 400 });
+    }
+    const channel = findChannel(body.dokuChannel);
+    if (!channel) {
+      return NextResponse.json({ error: `Unknown payment channel: ${body.dokuChannel}` }, { status: 400 });
+    }
+    if (!isChannelEligible(channel, total)) {
+      return NextResponse.json(
+        { error: `${channel.label} requires a minimum of Rp ${channel.minAmount!.toLocaleString("id-ID")}` },
+        { status: 400 },
+      );
+    }
+    const adminFee = computeChannelFee(channel, total);
+    const grossWithFee = total + adminFee;
+
     let paymentUrl: string | null = null;
     try {
       // Keep itemName ASCII-safe for DOKU's allow-list (em-dash and "×" are
@@ -318,12 +340,13 @@ export async function POST(req: Request) {
       const origin = new URL(req.url).origin;
       const checkout = await createCheckoutSession({
         orderCode,
-        grossAmount: total,
+        grossAmount: grossWithFee,
         itemName: `${game.name} - ${product.name}${qtySuffix}`,
         customerPhone: phoneValid ? cleanPhone : undefined,
         customerEmail: emailValid ? cleanEmail : undefined,
         callbackUrl: `${origin}/order/${orderCode}`,
         notificationUrlOverride: `${origin}/api/doku/notification`,
+        paymentMethodTypes: [channel.id],
       });
       paymentUrl = checkout.paymentUrl;
     } catch (err) {
@@ -335,7 +358,15 @@ export async function POST(req: Request) {
     // during the gateway swap; rename to generic payment_url in a later migration).
     const { data: orderRow, error: insertErr } = await supabaseAdmin
       .from("orders")
-      .insert({ ...baseOrder, payment_method: "doku", midtrans_snap_token: paymentUrl, status: "pending_payment" })
+      .insert({
+        ...baseOrder,
+        total_idr: grossWithFee,
+        admin_fee_idr: adminFee,
+        doku_channel: channel.id,
+        payment_method: "doku",
+        midtrans_snap_token: paymentUrl,
+        status: "pending_payment",
+      })
       .select("id")
       .single();
 
@@ -350,7 +381,16 @@ export async function POST(req: Request) {
       await markVoucherUsed(userId, voucherCode, orderRow.id);
     }
 
-    return NextResponse.json({ orderCode, paymentUrl, totalIdr: total, voucherDiscount, isVip: isVipOrder });
+    return NextResponse.json({
+      orderCode,
+      paymentUrl,
+      totalIdr: grossWithFee,
+      baseIdr: total,
+      adminFee,
+      channel: channel.id,
+      voucherDiscount,
+      isVip: isVipOrder,
+    });
   } catch (err) {
     console.error("Order create error:", err);
     return NextResponse.json({ error: "Server error" }, { status: 500 });
