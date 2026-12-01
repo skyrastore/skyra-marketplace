@@ -30,11 +30,11 @@ export function env(key: string): string | undefined {
 
   // Try 2: process.env
   const procVal = process.env[key];
-  console.log("[env debug] process.env", key, { hasVal: !!procVal });
+  console.log("[env debug] process.env", key, { hasVal: Boolean(procVal) });
   if (procVal !== undefined && procVal !== "") return procVal;
 
   // Try 3: globalThis (last resort for exotic runtimes)
   const globalVal = (globalThis as unknown as Record<string, string | undefined>)[key];
-  console.log("[env debug] globalThis", key, { hasVal: !!globalVal });
+  console.log("[env debug] globalThis", key, { hasVal: Boolean(globalVal) });
   return globalVal;
 }

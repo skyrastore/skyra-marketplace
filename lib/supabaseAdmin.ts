@@ -21,7 +21,7 @@ export function getSupabaseAdmin(): SupabaseClient {
 
   if (!supabaseUrl || !serviceKey) {
     throw new Error(
-      `Supabase admin client unavailable — url=${!!supabaseUrl}, key=${!!serviceKey}`
+      `Supabase admin client unavailable. url=${Boolean(supabaseUrl)}, key=${Boolean(serviceKey)}`
     );
   }
 

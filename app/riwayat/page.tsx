@@ -7,7 +7,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { useAuth } from "@/components/auth-provider";
 import { supabase, fmtIDR } from "@/lib/supabase";
-import { Clock, CheckCircle2, XCircle, Hourglass, Settings, Wallet, CreditCard, Package, Ban, ChevronRight, type LucideIcon } from "lucide-react";
+import { Clock, CheckCircle2, XCircle, Hourglass, Settings, Wallet, CreditCard, Package, Ban, ChevronRight, Ticket, type LucideIcon } from "lucide-react";
 
 export const runtime = "edge";
 
@@ -217,7 +217,7 @@ function OrderCard({ order }: { order: Order }) {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 10, borderTop: "1px dashed #f1f5f9", paddingLeft: 8 }}>
         <div style={{ fontSize: ".7rem", color: "#94a3b8", fontWeight: 600 }}>
           {dt} · {order.payment_method === "wallet" ? <Wallet size={10} style={{ display: "inline", verticalAlign: "-1px" }} /> : <CreditCard size={10} style={{ display: "inline", verticalAlign: "-1px" }} />} {methodLabel}
-          {order.voucher_code && <> · 🎫 {order.voucher_code}</>}
+          {order.voucher_code && <> · <Ticket size={10} style={{ display: "inline", verticalAlign: "-1px" }} /> {order.voucher_code}</>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           <span style={{ fontWeight: 800, fontSize: ".95rem", color: "#0f172a" }}>{fmtIDR(order.total_idr)}</span>

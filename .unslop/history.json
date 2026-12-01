@@ -418,5 +418,185 @@
         "points": 1
       }
     ]
+  },
+  {
+    "date": "2026-12-01T12:11:05",
+    "commit": "0bc725e",
+    "score": 0,
+    "files": 51,
+    "audit": false,
+    "allowed": [],
+    "penalties": [
+      {
+        "rule": "[#55] Gradient text",
+        "count": 2,
+        "points": 12
+      },
+      {
+        "rule": "[#32] Colored glows",
+        "count": 12,
+        "points": 12
+      },
+      {
+        "rule": "[#33] Emoji in the UI",
+        "count": 18,
+        "points": 10
+      },
+      {
+        "rule": "[#30] Gradient fills",
+        "count": 128,
+        "points": 8
+      },
+      {
+        "rule": "[#3] Raw colors outside tokens",
+        "count": 721,
+        "points": 8
+      },
+      {
+        "rule": "[#1] Values off the spacing scale",
+        "count": 109,
+        "points": 8
+      },
+      {
+        "rule": "[#52] Exclamation marks",
+        "count": 3,
+        "points": 6
+      },
+      {
+        "rule": "[#46] Backdrop blur",
+        "count": 13,
+        "points": 6
+      },
+      {
+        "rule": "[#26] Greeting as title",
+        "count": 1,
+        "points": 5
+      },
+      {
+        "rule": "[#22] Semi-transparent white text",
+        "count": 16,
+        "points": 4
+      },
+      {
+        "rule": "[#68] Border and shadow on one card",
+        "count": 5,
+        "points": 4
+      },
+      {
+        "rule": "[#48] Placeholder images",
+        "count": 2,
+        "points": 4
+      },
+      {
+        "rule": "[#25] Title Case in UI text",
+        "count": 13,
+        "points": 3
+      },
+      {
+        "rule": "[#6] Starter kit at its defaults",
+        "count": 1,
+        "points": 3
+      },
+      {
+        "rule": "[#67] Bouncy or elastic easing",
+        "count": 5,
+        "points": 3
+      },
+      {
+        "rule": "[#63] Animation without reduced motion",
+        "count": 1,
+        "points": 3
+      },
+      {
+        "rule": "[#45] Tracked caps labels",
+        "count": 1,
+        "points": 1
+      }
+    ]
+  },
+  {
+    "date": "2026-12-01T12:11:41",
+    "commit": "0bc725e",
+    "score": 11,
+    "files": 51,
+    "audit": false,
+    "allowed": [],
+    "penalties": [
+      {
+        "rule": "[#55] Gradient text",
+        "count": 2,
+        "points": 12
+      },
+      {
+        "rule": "[#32] Colored glows",
+        "count": 12,
+        "points": 12
+      },
+      {
+        "rule": "[#33] Emoji in the UI",
+        "count": 18,
+        "points": 10
+      },
+      {
+        "rule": "[#30] Gradient fills",
+        "count": 128,
+        "points": 8
+      },
+      {
+        "rule": "[#3] Raw colors outside tokens",
+        "count": 721,
+        "points": 8
+      },
+      {
+        "rule": "[#1] Values off the spacing scale",
+        "count": 109,
+        "points": 8
+      },
+      {
+        "rule": "[#46] Backdrop blur",
+        "count": 13,
+        "points": 6
+      },
+      {
+        "rule": "[#22] Semi-transparent white text",
+        "count": 16,
+        "points": 4
+      },
+      {
+        "rule": "[#68] Border and shadow on one card",
+        "count": 5,
+        "points": 4
+      },
+      {
+        "rule": "[#48] Placeholder images",
+        "count": 2,
+        "points": 4
+      },
+      {
+        "rule": "[#25] Title Case in UI text",
+        "count": 13,
+        "points": 3
+      },
+      {
+        "rule": "[#6] Starter kit at its defaults",
+        "count": 1,
+        "points": 3
+      },
+      {
+        "rule": "[#67] Bouncy or elastic easing",
+        "count": 5,
+        "points": 3
+      },
+      {
+        "rule": "[#63] Animation without reduced motion",
+        "count": 1,
+        "points": 3
+      },
+      {
+        "rule": "[#45] Tracked caps labels",
+        "count": 1,
+        "points": 1
+      }
+    ]
   }
 ]

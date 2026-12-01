@@ -96,13 +96,13 @@ body{
 }
 .splash::before{
   top:-20%;left:-15%;
-  width:600px;height:600px;
+  width:80vmin;height:80vmin;
   background:radial-gradient(circle,#2272dc 0%,#7b2cff 45%,transparent 70%);
   animation:splashAuroraA 14s ease-in-out infinite;
 }
 .splash::after{
   bottom:-25%;right:-18%;
-  width:720px;height:720px;
+  width:95vmin;height:95vmin;
   background:radial-gradient(circle,#06b6d4 0%,#ec4899 55%,transparent 72%);
   animation:splashAuroraB 16s ease-in-out infinite;
 }
@@ -252,17 +252,17 @@ body{
 }
 .login-aurora-a{
   top:-45%;left:-25%;
-  width:620px;height:620px;
+  width:80vmin;height:80vmin;
   background:radial-gradient(circle,#2272dc 0%,#7b2cff 40%,transparent 68%);
   opacity:.45;
   animation:loginAuroraA 16s ease-in-out infinite;
 }
 .login-aurora-b{
   /* Pushed well below the overflow-hidden boundary so only the diffuse outer
-     glow bleeds up into the page — the saturated pink core stays off-screen
+     glow bleeds up into the page. The saturated pink core stays off-screen
      instead of getting clipped into a hard pink strip above the footer. */
   bottom:-55%;right:-25%;
-  width:720px;height:720px;
+  width:95vmin;height:95vmin;
   background:radial-gradient(circle,#06b6d4 0%,#8b5cf6 45%,transparent 72%);
   opacity:.38;
   animation:loginAuroraB 18s ease-in-out infinite;
@@ -808,12 +808,14 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .legal-page{min-height:100vh;padding:56px 20px 80px;color:rgba(255,255,255,.92);position:relative;z-index:1}
 .legal-container{
   max-width:880px;margin:0 auto;
-  background:linear-gradient(180deg,rgba(17,32,96,.55) 0%,rgba(9,24,64,.72) 100%);
+  /* Solid gradient (not translucent) so the long-form body copy doesn't
+     fight aurora detail behind it. Blur used to sit here but blur over
+     content is slop (#46); the gradient alone gives the panel enough
+     weight to hold the page. */
+  background:linear-gradient(180deg,#0e1f4d 0%,#091840 100%);
   border:1px solid rgba(123,195,255,.18);
   border-radius:22px;
   padding:40px clamp(20px,4vw,48px);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
   box-shadow:0 24px 70px rgba(5,14,44,.45);
 }
 .legal-back{

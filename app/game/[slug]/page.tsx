@@ -18,6 +18,7 @@ import {
   Gift, Calendar, CalendarDays, Moon, Star, Trophy, CreditCard, Package, Gem,
   CheckCircle2, Zap, Lock, Clock, Phone, Ticket, Pencil, ClipboardList,
   MessageCircle, Flame, ArrowLeft, Minus, Plus, Lightbulb, Eye, EyeOff, Wallet,
+  Ban,
   type LucideIcon,
 } from "lucide-react";
 
@@ -772,9 +773,12 @@ export default function GameDetailPage() {
                       fontSize: ".88rem",
                       fontWeight: 700,
                     }}>
-                      🚫 Out of stock. All options are unavailable right now.<br />
+                      <div style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                        <Ban size={18} /> Out of stock. All options are unavailable right now.
+                      </div>
+                      <br />
                       <span style={{ fontWeight: 600, fontSize: ".78rem", opacity: .85 }}>
-                        Stock is being restocked. Please check again in 15 to 60 minutes 🙏
+                        Stock is being restocked. Please check again in 15 to 60 minutes.
                       </span>
                     </div>
                   ) : (

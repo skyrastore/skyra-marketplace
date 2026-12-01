@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { Menu, X, LogOut, User as UserIcon, Search as SearchIcon } from "lucide-react";
+import { Menu, X, LogOut, User as UserIcon, Search as SearchIcon, Inbox } from "lucide-react";
 import { useI18n } from "./i18n-provider";
 import { useAuth } from "./auth-provider";
 import { supabase, type Game } from "@/lib/supabase";
@@ -114,7 +114,10 @@ export function SiteNav() {
     if (filtered.length === 0) {
       return (
         <div className="search-dropdown" onMouseDown={(e) => e.preventDefault()}>
-          <div className="sd-empty">📭 No results for &quot;{navSearch}&quot;</div>
+          <div className="sd-empty" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+            <Inbox size={22} strokeWidth={1.8} />
+            No results for &quot;{navSearch}&quot;
+          </div>
         </div>
       );
     }

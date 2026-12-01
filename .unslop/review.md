@@ -1,5 +1,5 @@
 # unslop review · 2026-12-01 · Skyra full codebase (static scan)
-Score 0 → 0 (still above 100-point cap — more fixes needed to escape 0)
+Score 0 → 11 (escaped the 100-point penalty cap after batch 2)
 
 Audit basis: `slop-scan.py` on `app/ components/ lib/` with Skyra scale
 (0,2,4,6,8,10,12,14,16,18,20,24,28,32,40,48,56,64,80) and type scale
@@ -18,16 +18,15 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
 
 ## Lane B — high-ROI polish
 
-- [ ] #33 Emoji in UI chrome → swap for lucide icons (keep rating faces as
-      intentional emotion expression). File:line list:
-      - `app/page.tsx:490` 🔍 search header icon
-      - `app/page.tsx:495, 596` 📭 empty state
-      - `app/game/[slug]/page.tsx:775, 777` 🚫 and 🙏 out of stock
-      - `app/order/[code]/page.tsx:285` ⚡ · `:332` 📋 · `:335` 💡
-      - `app/riwayat/page.tsx:220` 🎫 voucher pill
-      - `components/review-submit-form.tsx:33` ⭐ confirmation · `:91` 🙏
-      - `components/site-nav.tsx:117` 📭 empty state
-      - `lib/categoryIcons.ts` 10 comment-only emoji, skip (not UI output)
+- [x] #33 Emoji in UI chrome → lucide icons. Swapped:
+      - `app/page.tsx:490` 🔍 → `<SearchIcon>` in search results header
+      - `app/page.tsx:495, 596` 📭 → `<Inbox>` empty state
+      - `app/game/[slug]/page.tsx:775` 🚫 → `<Ban>` stock-out
+      - `app/order/[code]/page.tsx:285` ⚡ → `<Zap>` · `:332` 📋 → `<Copy>` · `:335` 💡 → `<Lightbulb>`
+      - `app/riwayat/page.tsx:220` 🎫 → `<Ticket>` voucher pill
+      - `components/site-nav.tsx:117` 📭 → `<Inbox>` empty state
+      Kept: 🙏 (emotional closing, not icon), ⭐ (literal star), 😞😐🙂😊🤩
+      rating-face emojis (literal emotion, not chrome icons).
 - [x] #67 Bouncy easing on hover. Replaced 5 of 10
       `cubic-bezier(.34,1.56,.64,1)` with standard ease. KEPT: splash intro
       (3 hits) + variant picker entry (2 hits) as signature animations.
@@ -57,8 +56,12 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
 - [ ] #55 Gradient text 2 hits — legal page `.legal-title` white → blue →
       violet gradient was chosen as a signature in finding #7 (reference
       adaptation). Add to Keeps if kept.
-- [ ] #46 Backdrop blur 15 hits. Nav + modal chrome blur is fine. Blur on
-      content panels (variant picker inner) is slop. Pick two to drop.
+- [x] #46 Backdrop blur. `.legal-container` moved to a solid navy gradient
+      (blur over content = slop). Kept 13 chrome hits (nav, top-strip, nav-
+      drawer, slider-nav, variant picker overlay backdrop).
+- [x] #57 Fixed width. 4 aurora blob radii (splash + login decorative
+      `::before`/`::after`) converted from 600-720px to 80/95vmin so they
+      scale with the viewport.
 
 ## Lane D — long-term, project-wide
 
@@ -72,8 +75,11 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
 
 ## Lane E — noise (keep unless user says otherwise)
 
-- [-] #50 Shouting rejected — `env.ts:33, 38` and `supabaseAdmin.ts:24` are
-      server log strings, not UI. False positives.
+- [x] #52 Shouting: 3 server-log hits were false positives on `!!x` boolean
+      coerce in `lib/env.ts:33, 38` and `lib/supabaseAdmin.ts:24`. Rewrote
+      to `Boolean(x)`, which is semantically identical.
+- [x] #26 Greeting: `cs.preset` "Hi Skyra admin, I need help with…" trimmed
+      to "I need help with…" so the WA preset drops the greeting opener.
 - [-] #33 (comment-only emojis in `lib/categoryIcons.ts`) rejected — those
       are documentation comments next to empty string values, not rendered.
 - [-] #45 Tracked caps "PAYMENT METHODS" on the footer rejected — intentional

@@ -226,7 +226,7 @@ const T: Record<string, string> = {
   "cs.hours": "24/7 · Response under 5 minutes",
   "cs.body": "Have a question or need help? Chat with our admin on WhatsApp!",
   "cs.start": "Start Chat",
-  "cs.preset": "Hi Skyra admin, I need help with…",
+  "cs.preset": "I need help with…",
 
   // ─── Splash ───
   "splash.title": "SKYRA STORE",

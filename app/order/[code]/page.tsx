@@ -8,7 +8,8 @@ import { toast } from "sonner";
 import { supabase, fmtIDR } from "@/lib/supabase";
 import {
   Clock, Wallet, Settings, CheckCircle2, XCircle, Hourglass, Ban,
-  MessageCircle, Home, ClipboardList, Lightbulb, type LucideIcon,
+  MessageCircle, Home, ClipboardList, Lightbulb, Zap, Copy,
+  type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { SiteNav } from "@/components/site-nav";
@@ -282,7 +283,7 @@ export default function OrderStatusPage() {
             }}
           >
             <div style={{ fontSize: ".72rem", fontWeight: 800, color: "#78350f", letterSpacing: ".08em", marginBottom: 6 }}>
-              ⚡ YOUR PLN TOKEN
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Zap size={14} /> YOUR PLN TOKEN</span>
             </div>
             {typeof (order!.custom_data as { pln_customer_name?: string }).pln_customer_name === "string" && (
               <div style={{ fontSize: ".82rem", color: "#78350f", fontWeight: 600, marginBottom: 10 }}>
@@ -329,10 +330,10 @@ export default function OrderStatusPage() {
                 cursor: "pointer",
               }}
             >
-              📋 Copy Token
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Copy size={14} /> Copy token</span>
             </button>
             <div style={{ fontSize: ".72rem", color: "#92400e", marginTop: 10, fontWeight: 600, lineHeight: 1.4 }}>
-              💡 Enter the token on your prepaid meter. Save this token as proof too, we can&apos;t regenerate it.
+              <span style={{ display: "inline-flex", alignItems: "flex-start", gap: 6 }}><Lightbulb size={13} style={{ marginTop: 1, flexShrink: 0 }} /> Enter the token on your prepaid meter. Save this token as proof too, we can&apos;t regenerate it.</span>
             </div>
           </div>
         )}

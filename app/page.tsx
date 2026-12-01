@@ -12,7 +12,7 @@ import { groupGames, expandSearchResults, type GameGroup } from "@/lib/gameGroup
 import {
   Gamepad2, Smartphone, Ticket, Zap, Swords, Sparkles, Star, Flame, Target,
   Wallet, ShieldCheck, Clock, ArrowUpRight, Search as SearchIcon,
-  Monitor, Gem, CreditCard, PlayCircle, Receipt,
+  Monitor, Gem, CreditCard, PlayCircle, Receipt, Inbox,
   type LucideIcon,
 } from "lucide-react";
 
@@ -486,13 +486,14 @@ function Home() {
         /* ─── SEARCH MODE: flat grid of filtered results ─── */
         <div className="section">
           <div className="sec-head">
-            <h2>
-              <span className="ic">🔍</span> Search results: &quot;{search}&quot;
+            <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <SearchIcon size={22} strokeWidth={2.2} /> Search results: &quot;{search}&quot;
             </h2>
           </div>
           {filteredGroups.length === 0 ? (
-            <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>
-              📭 No games match &quot;{search}&quot;. Try another keyword.
+            <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+              <Inbox size={28} strokeWidth={1.8} />
+              No games match &quot;{search}&quot;. Try another keyword.
             </div>
           ) : (
             <PaginatedGrid
@@ -592,8 +593,9 @@ function Home() {
                 </h2>
               </div>
               {filteredGroups.length === 0 ? (
-                <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)" }}>
-                  📭 No games in this category yet.
+                <div style={{ textAlign: "center", padding: 40, color: "rgba(255,255,255,.7)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                  <Inbox size={28} strokeWidth={1.8} />
+                  No games in this category yet.
                 </div>
               ) : (
                 <PaginatedGrid
