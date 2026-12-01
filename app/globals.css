@@ -813,8 +813,21 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
   -webkit-backdrop-filter:blur(14px);
   box-shadow:0 24px 70px rgba(5,14,44,.45);
 }
-.legal-back{display:inline-flex;align-items:center;gap:6px;color:#b9d6ff;font-size:.82rem;text-decoration:none;margin-bottom:22px;font-weight:600;transition:.2s}
-.legal-back:hover{color:#7bc3ff}
+.legal-back{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:999px;
+  color:#ffffff;font-size:.82rem;font-weight:700;text-decoration:none;
+  background:rgba(123,195,255,.12);
+  border:1px solid rgba(123,195,255,.35);
+  margin-bottom:22px;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.legal-back:hover{
+  background:rgba(123,195,255,.22);
+  border-color:#7bc3ff;
+  transform:translateX(-2px);
+}
+.legal-back svg{stroke-width:2.6}
 .legal-title{
   font-family:'Fredoka',system-ui,sans-serif;font-size:2.1rem;font-weight:700;letter-spacing:-.3px;line-height:1.15;margin-bottom:8px;
   background:linear-gradient(120deg,#ffffff 0%,#dbeafe 50%,#c4b5fd 100%);

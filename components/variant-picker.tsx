@@ -80,7 +80,7 @@ export function VariantPicker({
             <div style={{ fontFamily: "'Fredoka'", fontWeight: 700, fontSize: "1.45rem", color: "#fff", lineHeight: 1.15, textShadow: "0 2px 12px rgba(0,0,0,.35)" }}>
               {group.display.name}
             </div>
-            <div style={{ fontSize: ".82rem", color: "rgba(255,255,255,.78)", fontWeight: 600, marginTop: 4 }}>
+            <div style={{ fontSize: ".9rem", color: "rgba(255,255,255,.88)", fontWeight: 600, marginTop: 6 }}>
               Choose your top-up method · {group.variants.length} options
             </div>
           </div>

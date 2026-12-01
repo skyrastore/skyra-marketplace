@@ -732,11 +732,12 @@ export default function GameDetailPage() {
                             style={{
                               padding: "8px 14px",
                               borderRadius: 99,
-                              border: on ? "1.5px solid #2272dc" : "1px solid #e2e8ff",
+                              border: on ? "1.5px solid transparent" : "1px solid #e2e8ff",
                               background: on
-                                ? "linear-gradient(135deg,rgba(34,114,220,.12),rgba(41,112,255,.05))"
+                                ? "linear-gradient(135deg,#1a52b8,#2272dc,#4a8dff)"
                                 : "#fff",
-                              color: on ? "#1a52b8" : "#334155",
+                              color: on ? "#fff" : "#334155",
+                              boxShadow: on ? "0 4px 12px rgba(34,114,220,.35)" : "none",
                               fontFamily: "inherit",
                               fontSize: ".82rem",
                               fontWeight: 800,
