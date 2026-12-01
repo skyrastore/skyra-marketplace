@@ -399,14 +399,19 @@ function Home() {
           <div className="slides" style={{ transform: `translateX(-${slide * 100}%)` }}>
             {promos.length > 0 ? (
               promos.map((p, i) => {
-                const slideInner = (
+                // When a promo ships an image, show ONLY the image. Promo
+                // artwork usually already has its own typography baked in,
+                // so overlaying SKYRA STORE / title / subtitle on top reads
+                // as clutter. Hover applies a dark gradient (see
+                // .slide-bg::after in globals.css) for a touch of mood.
+                // The text-only path stays for promos published without an
+                // image — those still need a readable brand + title.
+                const slideInner = p.image_url ? (
+                  <div className="slide-bg">
+                    <img src={p.image_url} alt={p.title || ""} />
+                  </div>
+                ) : (
                   <>
-                    {p.image_url && (
-                      <div className="slide-bg">
-                        <img src={p.image_url} alt={p.title} />
-                      </div>
-                    )}
-                    {/* Text overlay: always visible when NO image, hover-only when image exists */}
                     <div className="slide-content">
                       <div className="slide-brand">SKYRA STORE</div>
                       <div className="slide-title" style={{ whiteSpace: "pre-line" }}>
@@ -414,7 +419,7 @@ function Home() {
                       </div>
                       {p.subtitle && <div className="slide-sub">{p.subtitle}</div>}
                     </div>
-                    {!p.image_url && <div className="slide-art"><Sparkles size={110} /></div>}
+                    <div className="slide-art"><Sparkles size={110} /></div>
                   </>
                 );
                 const bg = p.background_gradient || "linear-gradient(135deg,#1a52b8,#2272dc,#4a8dff)";
