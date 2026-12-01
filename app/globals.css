@@ -887,7 +887,12 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 }
 .legal-updated{font-size:.88rem;color:rgba(197,214,255,.7);font-weight:500;margin-bottom:22px}
 .legal-divider{border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.35) 20%,rgba(123,195,255,.35) 80%,transparent);margin:0 0 36px}
+/* Narrow the running-text column so line length stays in the 45-75-char
+   comfort zone the web-audit calls out. The surrounding container is
+   880 px for H2 bar width, but paragraphs cap at 68ch (~640px at 16px)
+   so continuous reading stays easy. */
 .legal-body{font-size:.96rem;line-height:1.75;color:rgba(230,238,255,.86);font-weight:400}
+.legal-body p,.legal-body ul,.legal-body ol{max-width:68ch}
 .legal-body h2{
   font-family:'Fredoka',system-ui,sans-serif;font-size:1.22rem;font-weight:700;color:#fff;margin:40px 0 14px;letter-spacing:.1px;line-height:1.3;
   padding-left:12px;border-left:3px solid #7bc3ff;
@@ -936,7 +941,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
 .legal-foot-nav{margin-top:56px;padding-top:24px;border-top:1px solid rgba(123,195,255,.15);display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;font-size:.82rem}
 .legal-foot-nav a{color:#b9d6ff;text-decoration:none;font-weight:600;transition:.2s;padding:8px 6px;display:inline-block;line-height:1.2}
 .legal-foot-nav a:hover{color:#a78bfa}
-.legal-foot-nav span{color:rgba(167,139,250,.75)}
+.legal-foot-nav span{color:#c4b5fd}
 @media(max-width:640px){
   .legal-page{padding:32px 12px 56px}
   .legal-container{padding:28px 20px;border-radius:18px}

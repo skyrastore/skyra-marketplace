@@ -48,11 +48,13 @@ export default function LoginPage() {
               display: "inline-flex",
               alignItems: "center",
               gap: 4,
-              color: "#64748b",
+              color: "#475569",
               textDecoration: "none",
               fontSize: ".85rem",
               fontWeight: 600,
               marginBottom: 20,
+              padding: "6px 8px",
+              marginLeft: -8,
             }}
           >
             <ArrowLeft size={14} /> Home
