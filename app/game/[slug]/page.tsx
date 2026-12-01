@@ -14,6 +14,7 @@ import { ContactInput, type ContactValue, toPhoneString } from "@/components/con
 import { ReviewCard, StarRow, type ReviewData } from "@/components/review-card";
 import { DEFAULT_COUNTRY } from "@/lib/countryCodes";
 import { useAuth } from "@/components/auth-provider";
+import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
 import {
   Gift, Calendar, CalendarDays, Moon, Star, Trophy, CreditCard, Package, Gem,
   CheckCircle2, Zap, Lock, Clock, Phone, Ticket, Pencil, ClipboardList,
@@ -95,7 +96,8 @@ export default function GameDetailPage() {
   const [notes, setNotes] = useState("");
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [claimedVouchers, setClaimedVouchers] = useState<ClaimedVoucher[]>([]);
-  const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet">("doku");
+  const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet" | "paypal" | "wise">("doku");
+  const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
   // Inline validation flip: stays false until the first Pay attempt, then
   // powers red borders + "Required" labels until the user fills everything.
@@ -236,6 +238,12 @@ export default function GameDetailPage() {
   })();
   const finalPrice = Math.max(0, subtotal - discountAmount);
 
+  // Load PayPal / Wise / USD-rate settings for the payment picker.
+  // Cached at module scope so the second visit is free.
+  useEffect(() => {
+    getSettings().then(setSettings);
+  }, []);
+
   useEffect(() => {
     async function load() {
       const { data: g } = await supabase
@@ -355,7 +363,7 @@ export default function GameDetailPage() {
           notes: notes || undefined,
           voucherCode: voucherApplied?.code || undefined,
           qty: effectiveQty,
-          useWallet: paymentMethod === "wallet",
+          paymentMethod,
         }),
       });
 
@@ -371,6 +379,14 @@ export default function GameDetailPage() {
       if (data.paid) {
         toast.success(t("toast.payment_success"), { description: `Balance remaining: ${fmtIDR(data.newBalance ?? 0)}` });
         window.location.href = `/order/${data.orderCode}?status=success`;
+        return;
+      }
+
+      // ─── PayPal / Wise: manual flow. Order is pending_payment with
+      //     payment_method=paypal|wise; the status page shows transfer
+      //     instructions and a "claim paid" button. No redirect.
+      if (data.manual) {
+        window.location.href = `/order/${data.orderCode}`;
         return;
       }
 
@@ -1227,51 +1243,122 @@ export default function GameDetailPage() {
                 <span style={{ color: "#2272dc", fontSize: "1.3rem" }}>{fmtIDR(finalPrice)}</span>
               </div>
 
-              {/* Payment Method Selector — only for signed-in users with a wallet */}
-              {user && walletBalance !== null && (
-                <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              {/* Payment Method Picker — 3 tabs: LOCAL / INTERNATIONAL /
+                  WALLET. LOCAL = DOKU auto-checkout (QRIS, VA, E-wallet, CC);
+                  INTERNATIONAL = PayPal (USD + fee) or Wise (IDR), both
+                  manual confirmation by admin; WALLET = existing Skyra
+                  balance, only when logged-in with enough credit. */}
+              {(() => {
+                const paypal = computePayPalAmount(finalPrice, settings);
+                const activeTab: "local" | "international" | "wallet" =
+                  paymentMethod === "wallet" ? "wallet"
+                  : paymentMethod === "paypal" || paymentMethod === "wise" ? "international"
+                  : "local";
+                const walletReady = user && walletBalance !== null && walletBalance >= finalPrice;
+                const tabBtn = (id: "local" | "international" | "wallet", label: string, enabled = true, onClick?: () => void) => (
                   <button
+                    key={id}
                     type="button"
-                    onClick={() => setPaymentMethod("doku")}
+                    disabled={!enabled}
+                    onClick={() => {
+                      if (!enabled) return;
+                      if (onClick) onClick();
+                      else if (id === "local") setPaymentMethod("doku");
+                      else if (id === "wallet") setPaymentMethod("wallet");
+                      else setPaymentMethod("paypal");
+                    }}
                     style={{
-                      padding: "11px 10px",
-                      borderRadius: 10,
-                      border: paymentMethod === "doku" ? "2px solid #2272dc" : "1.5px solid #e2e8ff",
-                      background: paymentMethod === "doku" ? "#eff6ff" : "#fff",
-                      cursor: "pointer",
-                      textAlign: "left",
+                      padding: "9px 6px",
+                      borderRadius: 8,
+                      border: 0,
+                      background: activeTab === id ? "#fff" : "transparent",
+                      color: enabled ? (activeTab === id ? "#1a52b8" : "#475569") : "#94a3b8",
                       fontFamily: "inherit",
+                      fontSize: ".78rem",
+                      fontWeight: 800,
+                      cursor: enabled ? "pointer" : "not-allowed",
+                      boxShadow: activeTab === id ? "0 2px 6px rgba(15,23,42,.08)" : "none",
                     }}
                   >
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#1a52b8", fontWeight: 800, fontSize: ".8rem" }}>
-                      <CreditCard size={14} /> Automatic Payment
-                    </div>
-                    <div style={{ fontSize: ".68rem", color: "#64748b", marginTop: 2, fontWeight: 600 }}>QRIS · Bank · E-Wallet · CC</div>
+                    {label}
                   </button>
-                  <button
-                    type="button"
-                    disabled={walletBalance < finalPrice}
-                    onClick={() => walletBalance >= finalPrice && setPaymentMethod("wallet")}
-                    style={{
-                      padding: "11px 10px",
-                      borderRadius: 10,
-                      border: paymentMethod === "wallet" ? "2px solid #10b981" : "1.5px solid #e2e8ff",
-                      background: paymentMethod === "wallet" ? "#ecfdf5" : "#fff",
-                      cursor: walletBalance < finalPrice ? "not-allowed" : "pointer",
-                      textAlign: "left",
-                      opacity: walletBalance < finalPrice ? 0.5 : 1,
-                      fontFamily: "inherit",
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#059669", fontWeight: 800, fontSize: ".8rem" }}>
-                      <Wallet size={14} /> Skyra Balance
+                );
+
+                return (
+                  <div style={{ marginTop: 14 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 4, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
+                      {tabBtn("local", "Local")}
+                      {tabBtn("international", "International")}
+                      {tabBtn("wallet", `Wallet${user && walletBalance !== null ? " · " + fmtIDR(walletBalance) : ""}`, !!walletReady)}
                     </div>
-                    <div style={{ fontSize: ".68rem", color: walletBalance < finalPrice ? "#ef4444" : "#64748b", marginTop: 2, fontWeight: 600 }}>
-                      {fmtIDR(walletBalance)} {walletBalance < finalPrice && "· insufficient"}
-                    </div>
-                  </button>
-                </div>
-              )}
+
+                    {activeTab === "local" && (
+                      <div style={{ marginTop: 10, padding: "10px 12px", background: "#eff6ff", border: "1px solid #dbeafe", borderRadius: 10, fontSize: ".78rem", color: "#1e293b", display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
+                        <CreditCard size={16} color="#1a52b8" />
+                        <span>QRIS · Bank VA · E-Wallet · Credit Card — processed automatically</span>
+                      </div>
+                    )}
+
+                    {activeTab === "international" && (
+                      <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("paypal")}
+                          style={{
+                            padding: "11px 12px",
+                            borderRadius: 10,
+                            border: paymentMethod === "paypal" ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                            background: paymentMethod === "paypal" ? "#eff6ff" : "#fff",
+                            cursor: "pointer",
+                            textAlign: "left",
+                            fontFamily: "inherit",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
+                        >
+                          <span style={{ fontWeight: 800, color: "#1e293b", fontSize: ".88rem" }}>PayPal</span>
+                          <span style={{ fontWeight: 800, color: "#1a52b8", fontSize: ".9rem" }}>{fmtUSD(paypal.total)}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPaymentMethod("wise")}
+                          style={{
+                            padding: "11px 12px",
+                            borderRadius: 10,
+                            border: paymentMethod === "wise" ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                            background: paymentMethod === "wise" ? "#eff6ff" : "#fff",
+                            cursor: "pointer",
+                            textAlign: "left",
+                            fontFamily: "inherit",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
+                        >
+                          <span style={{ fontWeight: 800, color: "#1e293b", fontSize: ".88rem" }}>Wise / Bank Transfer</span>
+                          <span style={{ fontWeight: 800, color: "#1a52b8", fontSize: ".9rem" }}>{fmtIDR(finalPrice)}</span>
+                        </button>
+                        <div style={{ fontSize: ".7rem", color: "#92400e", fontWeight: 600, padding: "8px 10px", background: "#fef3c7", borderRadius: 8, lineHeight: 1.4 }}>
+                          ⚠ Manual confirmation by admin after you transfer. International orders are non-refundable.
+                        </div>
+                        {paymentMethod === "paypal" && (
+                          <div style={{ fontSize: ".7rem", color: "#475569", fontWeight: 500, padding: "6px 2px", lineHeight: 1.5 }}>
+                            {fmtIDR(finalPrice)} ÷ {Number(settings.usd_rate || 15500).toLocaleString("id-ID")} = {fmtUSD(paypal.base)} base · fee 5% + $0.30 = {fmtUSD(paypal.fee)} · total <b>{fmtUSD(paypal.total)}</b>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {activeTab === "wallet" && walletReady && (
+                      <div style={{ marginTop: 10, padding: "10px 12px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: 10, fontSize: ".78rem", color: "#064e3b", display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
+                        <Wallet size={16} color="#059669" />
+                        <span>Pay with Skyra balance · remaining {fmtIDR((walletBalance ?? 0) - finalPrice)}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Primary: pay button (DOKU Checkout or Wallet). Always
                   clickable; validateInputs + inline errors handle the

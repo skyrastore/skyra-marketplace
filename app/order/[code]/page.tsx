@@ -2,6 +2,7 @@
 export const runtime = "edge";
 
 import { useEffect, useState } from "react";
+import { getSettings, fmtUSD } from "@/lib/settings";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
@@ -32,6 +33,7 @@ type Order = {
   voucher_discount_idr: number;
   status: string;
   supplier: string;
+  payment_method: string | null;
   payment_channel: string | null;
   uniplay_order_id: string | null;
   notes: string | null;
@@ -96,6 +98,11 @@ export default function OrderStatusPage() {
   const [notFound, setNotFound] = useState(false);
   const [existingReview, setExistingReview] = useState<ReviewData | null>(null);
   const [reviewChecked, setReviewChecked] = useState(false);
+  const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
+
+  useEffect(() => {
+    getSettings().then(setSettings);
+  }, []);
 
   // Fetch & auto-refresh
   useEffect(() => {
@@ -356,7 +363,125 @@ export default function OrderStatusPage() {
 
         {/* Action buttons */}
         <div style={{ display: "grid", gap: 10 }}>
-          {order!.status === "pending_payment" && (
+          {/* PayPal / Wise manual payment instructions. Shown while the
+              order waits on an admin confirming the transfer. */}
+          {order!.status === "pending_payment" && (order!.payment_method === "paypal" || order!.payment_method === "wise") && (() => {
+            const meta = (order!.custom_data as { payment_meta?: { usd_total?: number } } | null)?.payment_meta;
+            const isPayPal = order!.payment_method === "paypal";
+            const usdTotal = meta?.usd_total ?? 0;
+            const paypalEmail = settings.paypal_email || "";
+            const wiseName = settings.wise_name || "";
+            const wiseBank = settings.wise_bank || "";
+            const wiseAccount = settings.wise_account || "";
+            const copy = (text: string, label: string) => () => {
+              navigator.clipboard.writeText(text).then(
+                () => toast.success(`${label} copied`),
+                () => toast.error("Copy failed — select manually"),
+              );
+            };
+            return (
+              <div
+                style={{
+                  padding: 18,
+                  borderRadius: 14,
+                  background: "#fff",
+                  border: "1.5px solid #fde68a",
+                  boxShadow: "0 8px 24px rgba(245,158,11,.15)",
+                }}
+              >
+                <div style={{ fontSize: ".72rem", fontWeight: 800, color: "#78350f", letterSpacing: ".08em", marginBottom: 10 }}>
+                  💳 {isPayPal ? "PAYPAL PAYMENT" : "WISE / BANK TRANSFER"}
+                </div>
+                <div style={{ fontSize: ".84rem", color: "#334155", fontWeight: 500, lineHeight: 1.6, marginBottom: 12 }}>
+                  Transfer the exact amount below. Reply to the admin on WhatsApp with your receipt. We verify within 15 minutes.
+                </div>
+
+                {isPayPal ? (
+                  <>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>PAYPAL EMAIL</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: ".92rem", fontWeight: 700, color: "#1e293b", wordBreak: "break-all" }}>
+                          {paypalEmail || <span style={{ color: "#dc2626" }}>Not configured — contact admin</span>}
+                        </div>
+                      </div>
+                      {paypalEmail && (
+                        <button onClick={copy(paypalEmail, "Email")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
+                      )}
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT (incl. 5% + $0.30 fee)</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
+                          {fmtUSD(usdTotal)}
+                        </div>
+                      </div>
+                      <button onClick={copy(usdTotal.toFixed(2), "Amount")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                      <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>BANK</div>
+                      <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{wiseBank || "Not configured"}</div>
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8 }}>
+                      <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NAME</div>
+                      <div style={{ fontSize: ".9rem", fontWeight: 700, color: "#1e293b" }}>{wiseName || "Not configured"}</div>
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>ACCOUNT NUMBER</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1rem", fontWeight: 900, color: "#1a52b8", letterSpacing: ".04em" }}>
+                          {wiseAccount || "Not configured"}
+                        </div>
+                      </div>
+                      {wiseAccount && (
+                        <button onClick={copy(wiseAccount, "Account")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
+                      )}
+                    </div>
+                    <div style={{ padding: "10px 12px", background: "#fffbeb", border: "1px dashed #f59e0b", borderRadius: 8, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                      <div>
+                        <div style={{ fontSize: ".66rem", fontWeight: 700, color: "#92400e", letterSpacing: ".08em" }}>AMOUNT</div>
+                        <div style={{ fontFamily: "ui-monospace, 'SF Mono', Menlo, monospace", fontSize: "1.15rem", fontWeight: 900, color: "#1a52b8" }}>
+                          {fmtIDR(order!.total_idr)}
+                        </div>
+                      </div>
+                      <button onClick={copy(String(order!.total_idr), "Amount")} style={{ padding: "6px 10px", border: 0, borderRadius: 7, background: "#92400e", color: "#fef3c7", fontFamily: "inherit", fontWeight: 700, fontSize: ".72rem", cursor: "pointer", flexShrink: 0 }}>Copy</button>
+                    </div>
+                  </>
+                )}
+
+                <div style={{ marginTop: 14, padding: "10px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, fontSize: ".72rem", color: "#991b1b", fontWeight: 600, lineHeight: 1.5 }}>
+                  ⚠ International orders are <b>non-refundable</b>. Double-check the amount before you transfer.
+                </div>
+
+                <a
+                  href={`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Hi admin, I just transferred for order ${order!.order_code} (${isPayPal ? "PayPal $" + usdTotal.toFixed(2) : "Wise " + fmtIDR(order!.total_idr)}). Receipt attached.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    marginTop: 12,
+                    display: "block",
+                    padding: "12px 16px",
+                    borderRadius: 10,
+                    background: "linear-gradient(135deg,#25D366,#128C7E)",
+                    color: "#fff",
+                    textAlign: "center",
+                    fontFamily: "'Fredoka'",
+                    fontWeight: 600,
+                    fontSize: ".92rem",
+                    textDecoration: "none",
+                    boxShadow: "0 4px 14px rgba(37,211,102,.4)",
+                  }}
+                >
+                  I&apos;ve transferred — send receipt to admin
+                </a>
+              </div>
+            );
+          })()}
+
+          {order!.status === "pending_payment" && order!.payment_method !== "paypal" && order!.payment_method !== "wise" && (
             <div
               style={{
                 padding: "14px 18px",

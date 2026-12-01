@@ -1,9 +1,12 @@
 // ═══════════════════════════════════════════════════════════
 // POST /api/orders/create
 // Body: { gameSlug, productId, phone?, email?, customData, notes?,
-//         voucherCode?, qty?, useWallet? }
+//         voucherCode?, qty?, paymentMethod? }
+// paymentMethod: "doku" | "wallet" | "paypal" | "wise"  (default: "doku")
 // Response (doku):   { orderCode, paymentUrl, totalIdr, voucherDiscount }
-// Response (wallet): { orderCode, totalIdr, voucherDiscount, paid: true, newBalance }
+// Response (wallet): { orderCode, totalIdr, paid: true, newBalance }
+// Response (paypal): { orderCode, totalIdr, usdTotal, manual: true }
+// Response (wise):   { orderCode, totalIdr, manual: true }
 // ═══════════════════════════════════════════════════════════
 
 import { NextResponse } from "next/server";
@@ -23,6 +26,9 @@ type CreateOrderBody = {
   notes?: string;
   voucherCode?: string;
   qty?: number;
+  // "doku" | "wallet" | "paypal" | "wise". Older clients may still pass
+  // `useWallet: true` — kept as an alias for `paymentMethod: "wallet"`.
+  paymentMethod?: "doku" | "wallet" | "paypal" | "wise";
   useWallet?: boolean;
 };
 
@@ -51,8 +57,13 @@ export async function POST(req: Request) {
       }
     }
 
+    // Resolve payment method once (default DOKU). `useWallet: true` from
+    // older clients is treated as `paymentMethod: "wallet"`.
+    const paymentMethod: "doku" | "wallet" | "paypal" | "wise" =
+      body.paymentMethod ?? (body.useWallet ? "wallet" : "doku");
+
     // Wallet pay requires auth
-    if (body.useWallet && !userId) {
+    if (paymentMethod === "wallet" && !userId) {
       return NextResponse.json({ error: "Log in first to pay with your Balance" }, { status: 401 });
     }
 
@@ -200,7 +211,7 @@ export async function POST(req: Request) {
     };
 
     // ═══ BRANCH A: Pay with Wallet ═══
-    if (body.useWallet) {
+    if (paymentMethod === "wallet") {
       // Insert order first (status=paid), then deduct via RPC. If RPC fails
       // we roll back the order row to keep ledger + orders consistent.
       const { data: orderRow, error: insErr } = await supabaseAdmin
@@ -239,7 +250,67 @@ export async function POST(req: Request) {
       return NextResponse.json({ orderCode, totalIdr: total, voucherDiscount, paid: true, newBalance, isVip: isVipOrder });
     }
 
-    // ═══ BRANCH B: DOKU Checkout ═══
+    // ═══ BRANCH B: PayPal / Wise (manual confirmation by admin) ═══
+    if (paymentMethod === "paypal" || paymentMethod === "wise") {
+      // Fetch settings for USD rate + fee (PayPal only). Wise stays in IDR.
+      let usdAmount: number | null = null;
+      if (paymentMethod === "paypal") {
+        const { data: sRows } = await supabaseAdmin.from("settings").select("key,value");
+        const s: Record<string, string> = Object.fromEntries(
+          (sRows ?? []).map((r: { key: string; value: string }) => [r.key, r.value]),
+        );
+        const rate = Number(s.usd_rate) || 15500;
+        const pct = Number(s.paypal_fee_pct) || 0.05;
+        const flat = Number(s.paypal_fee_flat_usd) || 0.3;
+        const base = total / rate;
+        const fee = base * pct + flat;
+        usdAmount = Math.round((base + fee) * 100) / 100;
+      }
+
+      // Snapshot of the computed amounts into custom_data so the admin
+      // sees exactly what the customer was asked to pay, without re-reading
+      // the settings table. Also non_refundable flag for the order page.
+      const manualMeta = {
+        ...(body.customData || {}),
+        payment_meta: {
+          method: paymentMethod,
+          usd_total: usdAmount,
+          idr_total: total,
+          non_refundable: true,
+        },
+      };
+
+      const { data: orderRow, error: insErr } = await supabaseAdmin
+        .from("orders")
+        .insert({
+          ...baseOrder,
+          custom_data: manualMeta,
+          payment_method: paymentMethod,
+          status: "pending_payment",
+        })
+        .select("id")
+        .single();
+
+      if (insErr || !orderRow) {
+        console.error("Insert manual-order error:", insErr);
+        return NextResponse.json({ error: "Failed to save order" }, { status: 500 });
+      }
+
+      if (voucherCode && userId && !isVipOrder) {
+        await markVoucherUsed(userId, voucherCode, orderRow.id);
+      }
+
+      return NextResponse.json({
+        orderCode,
+        totalIdr: total,
+        usdTotal: usdAmount,
+        voucherDiscount,
+        manual: true,
+        isVip: isVipOrder,
+      });
+    }
+
+    // ═══ BRANCH C: DOKU Checkout ═══
     let paymentUrl: string | null = null;
     try {
       // Keep itemName ASCII-safe for DOKU's allow-list (em-dash and "×" are
