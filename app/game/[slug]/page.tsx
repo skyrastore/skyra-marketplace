@@ -1307,14 +1307,14 @@ export default function GameDetailPage() {
                       const pickedTotal = finalPrice + pickedFee;
                       return (
                         <div style={{ marginTop: 10 }}>
-                          {/* Channel grid — 3 cols. Each tile shows the logo
-                              plus the fee for this specific cart total so the
-                              customer picks with eyes open. Ineligible tiles
-                              (VA under min amount) render disabled. */}
-                          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6 }}>
+                          {/* Stacked radio list — one row per channel, logo on
+                              the left, label center, fee for THIS cart total
+                              right-aligned. More scannable than a 3x3 grid
+                              at mobile widths and has room for longer brand
+                              names ("VA Mandiri" etc) without wrapping. */}
+                          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                             {DOKU_CHANNELS.map((c) => {
                               const eligible = isChannelEligible(c, finalPrice);
-                              const fee = eligible ? computeChannelFee(c, finalPrice) : 0;
                               const active = dokuChannel === c.id && eligible;
                               return (
                                 <button
@@ -1324,23 +1324,24 @@ export default function GameDetailPage() {
                                   onClick={() => eligible && setDokuChannel(c.id)}
                                   title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
                                   style={{
-                                    padding: "10px 6px",
+                                    padding: "10px 12px",
                                     borderRadius: 10,
                                     border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
                                     background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
                                     opacity: eligible ? 1 : 0.5,
                                     cursor: eligible ? "pointer" : "not-allowed",
                                     display: "flex",
-                                    flexDirection: "column",
                                     alignItems: "center",
-                                    gap: 4,
+                                    gap: 12,
                                     fontFamily: "inherit",
                                   }}
                                 >
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={c.icon} alt={c.label} style={{ height: 20, maxWidth: "80%", objectFit: "contain", filter: eligible ? "none" : "grayscale(100%)" }} />
-                                  <span style={{ fontSize: ".66rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)", textAlign: "center", lineHeight: 1.1 }}>{c.label}</span>
-                                  <span style={{ fontSize: ".6rem", fontWeight: 700, color: eligible ? "#1a52b8" : "var(--text-mute)" }}>
+                                  <img src={c.icon} alt={c.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0, filter: eligible ? "none" : "grayscale(100%)" }} />
+                                  <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)" }}>
+                                    {c.label}
+                                  </span>
+                                  <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
                                     {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
                                   </span>
                                 </button>
@@ -1370,56 +1371,55 @@ export default function GameDetailPage() {
                       );
                     })()}
 
-                    {activeTab === "international" && (
-                      <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod("paypal")}
-                          style={{
-                            padding: "11px 12px",
-                            borderRadius: 10,
-                            border: paymentMethod === "paypal" ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
-                            background: paymentMethod === "paypal" ? "#eff6ff" : "#fff",
-                            cursor: "pointer",
-                            textAlign: "left",
-                            fontFamily: "inherit",
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                          }}
-                        >
-                          <span style={{ fontWeight: 800, color: "#1e293b", fontSize: ".88rem" }}>PayPal</span>
-                          <span style={{ fontWeight: 800, color: "#1a52b8", fontSize: ".9rem" }}>{fmtUSD(paypal.total)}</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPaymentMethod("wise")}
-                          style={{
-                            padding: "11px 12px",
-                            borderRadius: 10,
-                            border: paymentMethod === "wise" ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
-                            background: paymentMethod === "wise" ? "#eff6ff" : "#fff",
-                            cursor: "pointer",
-                            textAlign: "left",
-                            fontFamily: "inherit",
-                            display: "flex",
-                            justifyContent: "space-between",
-                            alignItems: "center",
-                          }}
-                        >
-                          <span style={{ fontWeight: 800, color: "#1e293b", fontSize: ".88rem" }}>Wise / Bank Transfer</span>
-                          <span style={{ fontWeight: 800, color: "#1a52b8", fontSize: ".9rem" }}>{fmtIDR(finalPrice)}</span>
-                        </button>
-                        <div style={{ fontSize: ".7rem", color: "#92400e", fontWeight: 600, padding: "8px 10px", background: "#fef3c7", borderRadius: 8, lineHeight: 1.4 }}>
-                          ⚠ Manual confirmation by admin after you transfer. International orders are non-refundable.
-                        </div>
-                        {paymentMethod === "paypal" && (
-                          <div style={{ fontSize: ".7rem", color: "#475569", fontWeight: 500, padding: "6px 2px", lineHeight: 1.5 }}>
-                            {fmtIDR(finalPrice)} ÷ {Number(settings.usd_rate || 15500).toLocaleString("id-ID")} = {fmtUSD(paypal.base)} base · fee 5% + $0.30 = {fmtUSD(paypal.fee)} · total <b>{fmtUSD(paypal.total)}</b>
+                    {activeTab === "international" && (() => {
+                      // Letter-mark badges for PayPal / Wise — official SVG
+                      // assets can swap into /public/payment/ later; the
+                      // coloured badge keeps the stacked list visually
+                      // aligned with the DOKU logos above.
+                      const intlOptions: { id: "paypal" | "wise"; label: string; badge: { bg: string; fg: string; text: string }; fee: string }[] = [
+                        { id: "paypal", label: "PayPal", badge: { bg: "#003087", fg: "#ffc439", text: "PP" }, fee: fmtUSD(paypal.total) },
+                        { id: "wise",   label: "Wise / Bank Transfer", badge: { bg: "#163300", fg: "#9fe870", text: "W" }, fee: fmtIDR(finalPrice) },
+                      ];
+                      return (
+                        <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+                          {intlOptions.map((o) => {
+                            const active = paymentMethod === o.id;
+                            return (
+                              <button
+                                key={o.id}
+                                type="button"
+                                onClick={() => setPaymentMethod(o.id)}
+                                style={{
+                                  padding: "10px 12px",
+                                  borderRadius: 10,
+                                  border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                                  background: active ? "#eff6ff" : "#fff",
+                                  cursor: "pointer",
+                                  fontFamily: "inherit",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 12,
+                                }}
+                              >
+                                <span style={{ width: 40, height: 24, borderRadius: 4, background: o.badge.bg, color: o.badge.fg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: ".72rem", flexShrink: 0 }}>
+                                  {o.badge.text}
+                                </span>
+                                <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: "#1e293b" }}>{o.label}</span>
+                                <span style={{ fontSize: ".78rem", fontWeight: 800, color: "#1a52b8", whiteSpace: "nowrap" }}>{o.fee}</span>
+                              </button>
+                            );
+                          })}
+                          <div style={{ fontSize: ".7rem", color: "#92400e", fontWeight: 600, padding: "8px 10px", background: "#fef3c7", borderRadius: 8, lineHeight: 1.4 }}>
+                            ⚠ Manual confirmation by admin after you transfer. International orders are non-refundable.
                           </div>
-                        )}
-                      </div>
-                    )}
+                          {paymentMethod === "paypal" && (
+                            <div style={{ fontSize: ".7rem", color: "#475569", fontWeight: 500, padding: "6px 2px", lineHeight: 1.5 }}>
+                              {fmtIDR(finalPrice)} ÷ {Number(settings.usd_rate || 15500).toLocaleString("id-ID")} = {fmtUSD(paypal.base)} base · fee 5% + $0.30 = {fmtUSD(paypal.fee)} · total <b>{fmtUSD(paypal.total)}</b>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
 
                     {activeTab === "wallet" && walletReady && (
                       <div style={{ marginTop: 10, padding: "10px 12px", background: "#ecfdf5", border: "1px solid #a7f3d0", borderRadius: 10, fontSize: ".78rem", color: "#064e3b", display: "flex", alignItems: "center", gap: 8, fontWeight: 600 }}>
