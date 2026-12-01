@@ -41,6 +41,12 @@ type Order = {
   paid_at: string | null;
   fulfilled_at: string | null;
   custom_data: Record<string, unknown> | null;
+  payment_meta: {
+    method?: string;
+    usd_total?: number;
+    idr_total?: number;
+    non_refundable?: boolean;
+  } | null;
 };
 
 const STATUS_INFO: Record<string, { label: string; Icon: LucideIcon; color: string; desc: string }> = {
@@ -366,7 +372,7 @@ export default function OrderStatusPage() {
           {/* PayPal / Wise manual payment instructions. Shown while the
               order waits on an admin confirming the transfer. */}
           {order!.status === "pending_payment" && (order!.payment_method === "paypal" || order!.payment_method === "wise") && (() => {
-            const meta = (order!.custom_data as { payment_meta?: { usd_total?: number } } | null)?.payment_meta;
+            const meta = order!.payment_meta;
             const isPayPal = order!.payment_method === "paypal";
             const usdTotal = meta?.usd_total ?? 0;
             const paypalEmail = settings.paypal_email || "";

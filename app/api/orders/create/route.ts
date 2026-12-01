@@ -267,25 +267,23 @@ export async function POST(req: Request) {
         usdAmount = Math.round((base + fee) * 100) / 100;
       }
 
-      // Snapshot of the computed amounts into custom_data so the admin
-      // sees exactly what the customer was asked to pay, without re-reading
-      // the settings table. Also non_refundable flag for the order page.
-      const manualMeta = {
-        ...(body.customData || {}),
-        payment_meta: {
-          method: paymentMethod,
-          usd_total: usdAmount,
-          idr_total: total,
-          non_refundable: true,
-        },
+      // Payment metadata lives on its own column so the Telegram admin bot
+      // can keep iterating custom_data (user form fields like user_id /
+      // server_id) without "payment_meta: [object Object]" leaking into
+      // the notification body.
+      const paymentMeta = {
+        method: paymentMethod,
+        usd_total: usdAmount,
+        idr_total: total,
+        non_refundable: true,
       };
 
       const { data: orderRow, error: insErr } = await supabaseAdmin
         .from("orders")
         .insert({
           ...baseOrder,
-          custom_data: manualMeta,
           payment_method: paymentMethod,
+          payment_meta: paymentMeta,
           status: "pending_payment",
         })
         .select("id")
