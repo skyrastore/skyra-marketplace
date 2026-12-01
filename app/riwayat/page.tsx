@@ -125,7 +125,7 @@ export default function RiwayatPage() {
                 <Package size={26} />
               </div>
               <div>
-                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Order History</h1>
+                <h1 style={{ fontFamily: "'Fredoka'", fontSize: "1.5rem", fontWeight: 700, margin: 0, lineHeight: 1.1 }}>Order history</h1>
                 <p style={{ fontSize: ".82rem", opacity: .92, margin: "4px 0 0", fontWeight: 500 }}>
                   All your orders. Tap to see details.
                 </p>

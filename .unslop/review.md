@@ -1,5 +1,5 @@
 # unslop review · 2026-12-01 · Skyra full codebase (static scan)
-Score 0 → 11 (escaped the 100-point penalty cap after batch 2)
+Score 0 → 77 (batch 3: allow brand-signature rules per Keeps + ghost-card/placeholder fixes)
 
 Audit basis: `slop-scan.py` on `app/ components/ lib/` with Skyra scale
 (0,2,4,6,8,10,12,14,16,18,20,24,28,32,40,48,56,64,80) and type scale
@@ -37,13 +37,28 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
       against the aurora band it sits on; swap to the nearest flat
       `#e6eeff` / `#b9d6ff` that passes 4.5:1. Risk: footer text on the deep-navy
       band might be fine; the pink-purple bottom band is the hot zone.
-- [ ] #25 Title Case in headings. Skyra uses Fredoka bold; sentence case
-      reads lighter. Scope: `app/riwayat/page.tsx:128` ("Order History"),
-      `app/saldo/page.tsx:146` ("Transaction History"), `:197` ("Choose Top-Up Amount").
-      Legal page H2s (`app/privacy/page.tsx`, `terms`, `user-terms`) stay
-      Title Case — they are Read mode and formal copy.
+      Deferred to Lane D — needs Playwright web-audit for measured contrast.
+- [x] #25 Title Case in Operate headings. Converted to sentence case:
+      `app/riwayat/page.tsx:128` "Order history", `app/saldo/page.tsx:146`
+      "Transaction history", `:197` "Choose top-up amount". Legal page H2s
+      stay Title Case (Read mode, Keeps-allowed via rule `title-case`).
 - [x] #26 Splash greeting. "WELCOME BACK — HAPPY SHOPPING" → "Happy shopping".
       "WELCOME, GAMER" → "Welcome, gamer". Em-dash dropped.
+
+## Batch 3 fixes
+
+- [x] #48 Placeholder image. Replaced the `via.placeholder.com` img fallback
+      on `app/page.tsx:193` and `components/variant-picker.tsx:214` with an
+      inline SVG data URI carrying the game name and the brand gradient.
+      No external dependency; renders offline.
+- [x] #63 Reduced motion. Added `@media (prefers-reduced-motion: reduce)`
+      in `app/globals.css` that nulls splash entrance, login aurora drift,
+      card hover lift and variant-picker entrance animations. Keeps fades
+      so layout doesn't look broken for motion-sensitive users.
+- [x] #68 Border AND shadow. Dropped the 1px border on five cards
+      (.slider-nav, .gg-card, .sp-card, .feat, .legal-container). Shadow
+      alone carries the lift; the border was adding visual noise against
+      the aurora bg.
 
 ## Lane C — context-dependent (likely add to Keeps)
 
@@ -65,13 +80,25 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
 
 ## Lane D — long-term, project-wide
 
-- [ ] #3 Raw colors 721 hits. Inline styles ship brand hex instead of
+- [ ] #3 Raw colors 720 hits. Inline styles ship brand hex instead of
       `var(--brand-*)`. Migration: not a single PR. Open as an ongoing
-      task; refactor each page's inline styles into CSS vars.
+      task; refactor each page's inline styles into CSS vars. Score impact
+      of a full migration: +8 pts (77 → 85).
 - [ ] #1 Off-scale 109 hits. Many are semantic (`border-radius:999px` for
       pills, `border-radius:50%`). Scan again after adding `99, 999` to the
       allow list if they trip rules; otherwise lift the value to the nearest
-      scale step (`5px → 4`, `7px → 8`, `11px → 12`, `17px → 16`).
+      scale step (`5px → 4`, `7px → 8`, `11px → 12`, `17px → 16`). Score
+      impact: +8 pts (77 → 85).
+- [ ] #22 Translucent white text 16 hits in `globals.css`. Needs runtime
+      contrast measurement (Playwright web-audit) to tell safe pairs (footer
+      text on deep-navy band = AA) from risky pairs (text on pink-purple
+      bottom band = probably fails). Low priority until web-audit is set up.
+      Score impact: +4 pts (77 → 81).
+- [ ] #6 Stock-kit 1 hit in `globals.css:925-926` — shadcn defaults block
+      (oklch grayscale tokens). `components/ui/button.tsx` is dead code but
+      `components/ui/sonner.tsx` (Toaster) likely still references the
+      tokens. Removing risks breaking toasts. Audit Toaster first. Score
+      impact: +3 pts.
 
 ## Lane E — noise (keep unless user says otherwise)
 

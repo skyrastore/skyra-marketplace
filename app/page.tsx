@@ -190,7 +190,7 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
         </span>
       )}
       <img
-        src={display.image_url || "https://via.placeholder.com/300x400/1a52b8/ffffff?text=" + encodeURIComponent(display.name)}
+        src={display.image_url || `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a52b8'/><stop offset='1' stop-color='%234a8dff'/></linearGradient></defs><rect width='300' height='400' fill='url(%23g)'/><text x='150' y='210' font-family='system-ui,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'>${encodeURIComponent(display.name.slice(0, 20))}</text></svg>`}
         alt={display.name}
         className="sp-img"
         loading="lazy"

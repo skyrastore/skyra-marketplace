@@ -13,8 +13,36 @@
 
 ## Keeps (written decisions; the project wins over the checklist)
 - Fredoka display font for headings + CTA text; Inter for body (beats #6 starter-kit default)
-- Aurora body background: radial gradients navy → blue → soft pink-purple (signature; beats "quiet chrome" default)
-- Pink gradient SERVICE badge (#ec4899 → #a855f7) on service cards (beats #19 one-accent rule for this badge only)
+- Aurora body background: radial gradients navy → blue → soft pink-purple
+  (signature; beats "quiet chrome" default; covers rule `gradient`)
+- Pink gradient SERVICE badge (#ec4899 → #a855f7) on service cards (beats
+  #19 one-accent rule for this badge only; covers rule `gradient`)
+- Brand CTA shadow — `rgba(34,114,220,.3)` and sibling colored box-shadows
+  on primary buttons and interactive cards — read as the control's own
+  brand lift, not decorative glow. Covers rule `glow`.
+- Legal page title gradient (white → blue → violet) as the signature
+  wordmark for legal pages. Covers rule `gradient-text`.
+- Splash intro + variant picker entrance animations use bouncy cubic-bezier
+  as brand intro signature. Covers rule `bounce-easing`. All other hover /
+  card transitions use standard easing.
+- Section-eyebrow all-caps labels (CUSTOMER SUPPORT, PAYMENT METHODS, EMAIL,
+  INSTAGRAM, WHATSAPP, AVAILABLE BALANCE, FLASHSALE, SERVICE badge).
+  Tracked-caps is the sectioning device. Covers rule `tracked-caps`.
+- Backdrop blur on chrome only: nav, top strip, nav drawer, mobile search
+  drawer, carousel arrow buttons, and the variant-picker overlay backdrop.
+  Never on content panels (legal-container had blur dropped in batch 2 for
+  exactly this reason). Covers rule `blur-content`.
+- Title Case on legal page H2 headings (Privacy Policy, User Terms,
+  Website Terms) and formal product names ("Terms of Service", "Privacy
+  Policy" as link labels). Legal is Read-mode content and Title Case reads
+  more formal there. Operate-mode screens (home, catalog, saldo, riwayat)
+  still use sentence case — those were converted explicitly. Covers rule
+  `title-case`.
+- Emoji in user-emotion content: rating-face selection 😞😐🙂😊🤩 on the
+  review form, 🙏 as an emotional closing in support copy, ⭐ on the "your
+  review is live" confirmation. These are literal emotion the user sends,
+  not chrome icons. Covers rule `emoji` (chrome icons were already swapped
+  to lucide in batch 2).
 - Semantic colors kept off-brand on purpose:
   - Gold / amber for VIP (#fbbf24 → #f59e0b → #d97706)
   - Red + amber for HOT (#ef4444 → #f59e0b)
@@ -25,7 +53,7 @@
 ## Machine-read
 - scale: 0,2,4,6,8,10,12,14,16,18,20,24,28,32,40,48,56,64,80
 - type-scale: 11,12,13,14,16,18,20,24,28,32,40,48
-- allow:
+- allow: gradient,gradient-text,glow,bounce-easing,tracked-caps,emoji,blur-content,title-case
 - hook: on
 
 ## Not negotiable here either

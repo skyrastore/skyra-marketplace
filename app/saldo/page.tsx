@@ -143,7 +143,7 @@ export default function SaldoPage() {
 
           {/* History */}
           <div style={{ marginBottom: 12, display: "flex", alignItems: "center", gap: 8 }}>
-            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Transaction History</h2>
+            <h2 style={{ fontFamily: "'Fredoka'", fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Transaction history</h2>
             <span style={{ fontSize: ".72rem", color: "#94a3b8", fontWeight: 600 }}>({history.length} transactions)</span>
           </div>
 
@@ -194,7 +194,7 @@ export default function SaldoPage() {
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div>
-                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose Top-Up Amount</h3>
+                <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>Choose top-up amount</h3>
                 <p style={{ fontSize: ".78rem", color: "#64748b", fontWeight: 500, margin: 0 }}>
                   QRIS / E-Wallet / Bank. Balance credits automatically.
                 </p>
