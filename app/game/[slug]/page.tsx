@@ -1250,7 +1250,10 @@ export default function GameDetailPage() {
                   WALLET. LOCAL = DOKU auto-checkout (QRIS, VA, E-wallet, CC);
                   INTERNATIONAL = PayPal (USD + fee) or Wise (IDR), both
                   manual confirmation by admin; WALLET = existing Skyra
-                  balance, only when logged-in with enough credit. */}
+                  balance, only when logged-in with enough credit.
+                  data-payment-picker: css anchor for scroll-margin-top so
+                  programmatic scrolls stop below the sticky nav. */}
+              <div data-payment-picker />
               {(() => {
                 const paypal = computePayPalAmount(finalPrice, settings);
                 const activeTab: "local" | "international" | "wallet" =
@@ -1427,10 +1430,13 @@ export default function GameDetailPage() {
 
               {/* Primary: pay button (DOKU Checkout or Wallet). Always
                   clickable; validateInputs + inline errors handle the
-                  "nothing selected yet" case on click. */}
+                  "nothing selected yet" case on click. Hidden on mobile
+                  (<=768px) because the sticky-pay-bar below carries the
+                  same action in thumb reach — showing both is redundant. */}
               <button
                 onClick={handlePayNow}
                 disabled={paying}
+                className="inline-pay-btn"
                 style={{
                   marginTop: 16,
                   width: "100%",
@@ -1524,7 +1530,17 @@ export default function GameDetailPage() {
             align-items: center;
             animation: stickyPaySlideUp 0.28s cubic-bezier(.2,.9,.3,1);
           }
-          body { padding-bottom: calc(env(safe-area-inset-bottom) + 92px) !important; }
+          /* Enough room for both the sticky pay bar AND the chat FAB above
+             it, so the footer "Instant Delivery / 24/7 Support" row never
+             tucks under either. ~92px bar + ~56px FAB + ~16px gap. */
+          body { padding-bottom: calc(env(safe-area-inset-bottom) + 170px) !important; }
+          /* Hide the inline pay button on mobile — sticky-pay-bar carries
+             the same CTA in thumb reach. */
+          .inline-pay-btn { display: none !important; }
+          /* Programmatic scrolls (click a package button, click Pay Now
+             from error toast) stop below the sticky nav instead of putting
+             the payment section behind it. */
+          [data-payment-picker] { scroll-margin-top: 80px; }
         }
         @keyframes stickyPaySlideUp {
           from { transform: translateY(100%); }
