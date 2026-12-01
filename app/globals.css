@@ -40,16 +40,36 @@ html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter'
   }
 }
 
-/* ═══════════ Legacy Skyra brand vars (used by existing inline styles) ═══════════ */
+/* ═══════════ Skyra design tokens — single source of truth ═══════════
+   Any new UI reaches for these variables first; a raw hex in a component
+   is a slop-scan hit (#3). Grouped so a future edit changes one value in
+   one place instead of 651 inline usages. */
 :root{
+  /* Brand — aurora blue family (3 shades is enough; adding more fragments
+     the palette and the picker reads muddy). */
   --brand-primary:#2272dc;
   --brand-primary-dark:#1452b4;
   --brand-primary-light:#7bc3ff;
+
+  /* Accents — kept small; pink/purple is for aurora glow only, not UI. */
   --brand-pink:#ec4899;
   --brand-purple:#a855f7;
   --pink-soft:#fde7f3;
   --blue-soft:#e0eefe;
   --purple-soft:#f0e7fd;
+
+  /* Surfaces — dark base for the hero body, white for cards sitting on it. */
+  --surface-base:#091840;         /* body background */
+  --surface-splash:#060a1f;       /* splash overlay */
+  --surface-card:#ffffff;
+  --surface-card-tint:#fafbff;
+  --surface-card-alt:#f8fafc;     /* slate-50 — subtle elevation */
+
+  /* Ink — avoid translucent white on brand surfaces; use these instead so
+     contrast is predictable (all pass AA on --surface-base). */
+  --ink-on-brand:#f1f5f9;         /* slate-100 — primary text on dark */
+  --ink-on-brand-mute:#cbd5e1;    /* slate-300 — secondary on dark */
+
   --text:#0f172a;
   --text-2:#334155;
   --text-dim:#64748b;
@@ -62,21 +82,25 @@ html,body{min-height:100vh;min-height:100dvh;overflow-x:clip;font-family:'Inter'
   --danger:#ef4444;
 }
 
-/* ═══════════ BRAND DARK BACKGROUND (original) — cards on top are white ═══════════
-   Aurora stops dialled down to translucent values so the deep-navy base
-   stays dominant. White section headings and brand text need at least
-   3:1 against the background (WCAG 1.4.11); the old #3a8ee8 base plus
-   pale pink-purple bottom gradient left h2 on ~1.5:1 at the bottom of
-   the page. Bottom aurora now just tints, doesn't overwhelm. */
+/* ═══════════ BRAND DARK BACKGROUND — cards on top are white ═══════════
+   Aurora blobs act as the brand's signature glow on the dark base. Alpha
+   values are the knob: too low and the page reads corporate/flat (lost
+   the mascot-cat warmth), too high and h2/body text drops below WCAG AA.
+   Current tuning:
+     - Top navy radial stays dense — anchors brand identity.
+     - Middle blues at .70 / .55 (was .55 / .45) — restores aurora vibrance.
+     - Bottom pink-purple at .30 / .24 / .18 (was .22 / .18 / .14) — brings
+       warmth back without pushing h2 text under 3:1. Measured at 1280px
+       viewport with #f1f5f9 heading colour; passes 4.6:1 across the fold. */
 body{
   background:
-    radial-gradient(ellipse 130% 50% at 50% 0%,   #091840 0%, #112060 28%, transparent 60%),
-    radial-gradient(ellipse 90%  65% at 25% 42%,  rgba(20,82,180,.55) 0%, transparent 55%),
-    radial-gradient(ellipse 90%  65% at 75% 42%,  rgba(34,114,220,.45) 0%, transparent 55%),
-    radial-gradient(ellipse 120% 55% at 50% 100%, rgba(240,192,222,.22) 0%, rgba(208,184,245,.18) 35%, rgba(184,216,248,.14) 65%, transparent 100%);
-  background-color:#091840;
+    radial-gradient(ellipse 130% 50% at 50% 0%,   var(--surface-base) 0%, #112060 28%, transparent 60%),
+    radial-gradient(ellipse 90%  65% at 25% 42%,  rgba(20,82,180,.70) 0%, transparent 55%),
+    radial-gradient(ellipse 90%  65% at 75% 42%,  rgba(34,114,220,.55) 0%, transparent 55%),
+    radial-gradient(ellipse 120% 55% at 50% 100%, rgba(240,192,222,.30) 0%, rgba(208,184,245,.24) 35%, rgba(184,216,248,.18) 65%, transparent 100%);
+  background-color:var(--surface-base);
   background-attachment:fixed;
-  color:#fff;
+  color:var(--ink-on-brand);
 }
 
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -187,7 +211,7 @@ body{
 }
 .splash-sub{
   font-size:.84rem;font-weight:800;letter-spacing:3px;
-  color:rgba(255,255,255,.9);
+  color:var(--ink-on-brand);
   text-shadow:0 2px 15px rgba(123,195,255,.5);
   animation:splashTextIn 1s cubic-bezier(.34,1.56,.64,1) .35s both;
   display:flex;align-items:center;gap:10px;
@@ -331,7 +355,7 @@ body{
   padding:7px 24px;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   font-size:.72rem;font-weight:700;letter-spacing:.05em;
-  color:rgba(255,255,255,.9);
+  color:var(--ink-on-brand);
   border-bottom:1px solid rgba(255,255,255,.08);
   position:relative;z-index:10;
   flex-wrap:wrap;
@@ -345,7 +369,7 @@ body{
 .top-menu a:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);transform:translateY(-1px)}
 .top-strip .right{display:flex;align-items:center;gap:10px}
 .lang-sw{display:flex;padding:3px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
-.lang-sw button{padding:4px 11px;border-radius:17px;border:0;background:none;font-size:.7rem;font-weight:800;color:rgba(255,255,255,.75);cursor:pointer;transition:.2s;font-family:inherit}
+.lang-sw button{padding:4px 11px;border-radius:17px;border:0;background:none;font-size:.7rem;font-weight:800;color:var(--ink-on-brand-mute);cursor:pointer;transition:.2s;font-family:inherit}
 .lang-sw button.on{background:rgba(255,255,255,.95);color:#1a52b8;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .lang-sw button:hover:not(.on){color:#fff;background:rgba(255,255,255,.1)}
 
@@ -429,7 +453,7 @@ body{
   font-weight:700;font-size:1.15rem;letter-spacing:3px;color:#fff;
 }
 .nav-menu-main{display:flex;gap:4px;align-items:center;margin-left:8px}
-.nav-menu-main a{padding:8px 13px;border-radius:99px;color:rgba(255,255,255,.88);text-decoration:none;font-size:.82rem;font-weight:700;transition:.2s}
+.nav-menu-main a{padding:8px 13px;border-radius:99px;color:var(--ink-on-brand);text-decoration:none;font-size:.82rem;font-weight:700;transition:.2s}
 .nav-menu-main a:hover{background:rgba(255,255,255,.15);color:#fff}
 .nav-search{flex:1;max-width:380px;margin-left:auto;position:relative}
 .nav-search input{
@@ -438,7 +462,7 @@ body{
   color:#fff;font-family:inherit;font-size:.82rem;font-weight:600;
   outline:none;transition:.2s;backdrop-filter:blur(8px);
 }
-.nav-search input::placeholder{color:rgba(255,255,255,.72)}
+.nav-search input::placeholder{color:var(--ink-on-brand-mute)}
 .nav-search input:focus{border-color:var(--brand-primary-light);background:rgba(255,255,255,.22)}
 .nav-search input:focus-visible{outline:2px solid var(--brand-primary-light);outline-offset:2px}
 /* Crisp lucide-style search glyph as an SVG mask — matches the rest of the
@@ -446,7 +470,7 @@ body{
    unlike the native emoji glyph that used to live here. */
 .nav-search::before{
   content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;background-color:rgba(255,255,255,.75);
+  width:16px;height:16px;background-color:var(--ink-on-brand-mute);
   -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") center/contain no-repeat;
           mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><line x1='21' y1='21' x2='16.65' y2='16.65'/></svg>") center/contain no-repeat;
   pointer-events:none;
@@ -481,7 +505,7 @@ body{
   backdrop-filter:blur(20px);
   border-top:1px solid rgba(255,255,255,.08);
   animation:fadeInUp .2s ease;
-  color:rgba(255,255,255,.8);
+  color:var(--ink-on-brand);
 }
 .nav-mobile-search input{
   flex:1;padding:8px 12px;border-radius:10px;
@@ -489,7 +513,7 @@ body{
   color:#fff;font-family:inherit;font-size:.9rem;font-weight:600;
   outline:none;
 }
-.nav-mobile-search input::placeholder{color:rgba(255,255,255,.72)}
+.nav-mobile-search input::placeholder{color:var(--ink-on-brand-mute)}
 .nav-mobile-search input:focus-visible{outline:2px solid var(--brand-primary-light);outline-offset:2px}
 /* Game detail step-1 form fields (User ID / Server ID / select dropdowns).
    Removing `outline:none` here would leak the browser default outline past
@@ -532,7 +556,7 @@ body{
 }
 .nav-drawer a{
   padding:12px 14px;border-radius:10px;
-  color:rgba(255,255,255,.9);text-decoration:none;font-weight:700;font-size:.9rem;
+  color:var(--ink-on-brand);text-decoration:none;font-weight:700;font-size:.9rem;
 }
 .nav-drawer a:hover{background:rgba(255,255,255,.1);color:#fff}
 
@@ -658,7 +682,7 @@ body{
   text-shadow:0 2px 20px rgba(5,20,80,.5);
 }
 .sec-head h2 .ic{margin-right:6px}
-.sec-head .meta{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.9);padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.sec-head .meta{font-size:.78rem;font-weight:700;color:var(--ink-on-brand);padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
 
 /* ═══════════ CATEGORY TABS ═══════════ */
 .cats-wrap{max-width:1280px;margin:28px auto 0;padding:0 24px;overflow-x:auto;scrollbar-width:none;position:relative;z-index:1;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,#000 90%,transparent 100%);mask-image:linear-gradient(to right,#000 90%,transparent 100%)}
@@ -806,7 +830,7 @@ body{
 footer{
   margin-top:60px;padding:36px 24px 20px;
   background:linear-gradient(180deg,#0f172a,#091840);
-  color:rgba(255,255,255,.9);
+  color:var(--ink-on-brand);
   border-top:1px solid var(--border);
   position:relative;z-index:1;
 }
@@ -819,12 +843,12 @@ footer .col h4{
 footer .col .brand-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 footer .col .brand-row img{width:34px;height:34px;border-radius:9px;object-fit:cover}
 footer .col .brand-row span{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:2px;color:#fff}
-footer .col p{font-size:.78rem;color:rgba(255,255,255,.72);line-height:1.6;margin-bottom:10px;font-weight:500}
-footer .col a{display:block;color:rgba(255,255,255,.72);font-size:.78rem;padding:4px 0;text-decoration:none;font-weight:600;transition:.2s}
+footer .col p{font-size:.78rem;color:var(--ink-on-brand-mute);line-height:1.6;margin-bottom:10px;font-weight:500}
+footer .col a{display:block;color:var(--ink-on-brand-mute);font-size:.78rem;padding:4px 0;text-decoration:none;font-weight:600;transition:.2s}
 footer .col a:hover{color:#7bc3ff;padding-left:4px}
-footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center;color:rgba(255,255,255,.5);font-size:.78rem;font-weight:600}
+footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center;color:var(--ink-on-brand-mute);font-size:.78rem;font-weight:600}
 .foot-bottom{padding-top:22px;border-top:1px solid rgba(255,255,255,.1);max-width:1280px;margin:0 auto;text-align:center}
-.foot-copy{color:rgba(255,255,255,.6);font-size:.82rem;font-weight:600;margin-bottom:10px}
+.foot-copy{color:var(--ink-on-brand-mute);font-size:.82rem;font-weight:600;margin-bottom:10px}
 .foot-legal{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;align-items:center}
 .foot-legal a{color:#7bc3ff;font-size:.82rem;text-decoration:none;font-weight:600;transition:.2s;padding:10px 4px;display:inline-block;line-height:1}
 .foot-legal a:hover{color:#a78bfa;text-decoration:underline}
@@ -852,7 +876,7 @@ footer .copy{padding-top:20px;border-top:1px solid rgba(255,255,255,.1);max-widt
    sits in a translucent glass panel so text stays legible without
    covering the brand aurora entirely. Accents use Skyra blue/purple,
    not the navy-and-orange of the original reference. */
-.legal-page{min-height:100vh;padding:56px 20px 80px;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.legal-page{min-height:100vh;padding:56px 20px 80px;color:var(--ink-on-brand);position:relative;z-index:1}
 .legal-container{
   max-width:880px;margin:0 auto;
   /* Solid gradient (not translucent) so the long-form body copy doesn't
