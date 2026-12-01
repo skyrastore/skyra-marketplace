@@ -164,9 +164,9 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
     <>
       {display.external_url && <span className="sp-ext-badge">EXTERNAL</span>}
       {badge === "SPECIAL" && !variant && !multi && <span className="sp-hot-badge">FLASHSALE</span>}
-      {badge === "JOKI" && <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#a855f7,#ec4899)" }}>SERVICE</span>}
+      {badge === "JOKI" && <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#7e22ce,#be185d)" }}>SERVICE</span>}
       {multi && (
-        <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }}>
+        <span className="sp-hot-badge" style={{ background: "linear-gradient(135deg,#4338ca,#6d28d9)" }}>
           {group.variants.length} METHODS
         </span>
       )}
@@ -176,14 +176,14 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
           style={{
             background:
               variant === "Login"
-                ? "linear-gradient(135deg,#f97316,#ef4444)"
+                ? "linear-gradient(135deg,#c2410c,#b91c1c)"
                 : variant === "Username"
-                ? "linear-gradient(135deg,#10b981,#059669)"
+                ? "linear-gradient(135deg,#047857,#065f46)"
                 : variant === "Id"
-                ? "linear-gradient(135deg,#3b82f6,#1d4ed8)"
+                ? "linear-gradient(135deg,#1d4ed8,#1e40af)"
                 : variant === "Gift"
-                ? "linear-gradient(135deg,#ec4899,#a855f7)"
-                : "linear-gradient(135deg,#64748b,#475569)",
+                ? "linear-gradient(135deg,#be185d,#7e22ce)"
+                : "linear-gradient(135deg,#475569,#334155)",
           }}
         >
           Via {variant === "Id" ? "ID" : variant}

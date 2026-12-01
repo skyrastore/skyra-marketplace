@@ -172,21 +172,24 @@ function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayNa
   // Pick badge color from the label's keyword — keeps the gradient pool
   // small and legible even for unusual labels ("Via Login 2", "Thailand").
   const labelLower = variantLabelText.toLowerCase();
+  // Badge text is small (~10 px) — each gradient's worst stop must clear
+  // 4.5:1 against white. Values picked to keep the hue but drop a tier so
+  // the WCAG ratio passes everywhere.
   const badgeBg = labelLower.includes("login")
-    ? "linear-gradient(135deg,#f97316,#ef4444)"
+    ? "linear-gradient(135deg,#c2410c,#b91c1c)"
     : labelLower.includes("username")
-    ? "linear-gradient(135deg,#10b981,#059669)"
+    ? "linear-gradient(135deg,#047857,#065f46)"
     : labelLower.includes("gift")
-    ? "linear-gradient(135deg,#ec4899,#a855f7)"
+    ? "linear-gradient(135deg,#be185d,#7e22ce)"
     : labelLower === "id" || labelLower === "id 2"
-    ? "linear-gradient(135deg,#3b82f6,#1d4ed8)"
+    ? "linear-gradient(135deg,#1d4ed8,#1e40af)"
     : labelLower.includes("global")
-    ? "linear-gradient(135deg,#14b8a6,#0f766e)"
+    ? "linear-gradient(135deg,#0f766e,#115e59)"
     : labelLower.includes("max")
-    ? "linear-gradient(135deg,#eab308,#ca8a04)"
+    ? "linear-gradient(135deg,#a16207,#854d0e)"
     : labelLower.includes("lite")
-    ? "linear-gradient(135deg,#60a5fa,#3b82f6)"
-    : "linear-gradient(135deg,#6366f1,#8b5cf6)";
+    ? "linear-gradient(135deg,#1d4ed8,#1e40af)"
+    : "linear-gradient(135deg,#4338ca,#6d28d9)";
 
   const content = (
     <>

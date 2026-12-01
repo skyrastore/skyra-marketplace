@@ -605,7 +605,11 @@ body{
 }
 .slide-cta:hover{background:#fff;color:var(--brand-primary-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 
-.slide-default{background:linear-gradient(135deg,var(--brand-primary-dark) 0%,var(--brand-primary) 50%,var(--brand-primary-light) 100%)}
+/* Default fallback slide (shown when no promo image exists). Keep gradient
+   dark the whole way so the white brand text, title and subtitle all clear
+   WCAG 3:1 against the worst stop. Previous light end (#4a8dff ~ sky blue)
+   sent large white text to 1.89:1. */
+.slide-default{background:linear-gradient(135deg,#091840 0%,#1452b4 55%,#2272dc 100%)}
 .slide-art{position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.55;z-index:1;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4))}
 
 .slider-nav{
@@ -745,16 +749,19 @@ body{
 }
 .sp-card:hover .sp-btn{background:linear-gradient(135deg,var(--brand-primary),var(--brand-primary-light));box-shadow:0 6px 18px rgba(34,114,220,.45)}
 
+/* 9.3 px badge text needs 4.5:1 against its worst-stop. Darken each
+   gradient's end stops until both endpoints clear 4.5:1 white-on-fill;
+   the hue stays the same, the shade drops a tier. */
 .sp-ext-badge{
   position:absolute;top:10px;left:10px;z-index:2;
   padding:4px 9px;border-radius:7px;font-size:.58rem;font-weight:900;letter-spacing:.05em;color:#fff;
-  background:linear-gradient(135deg,var(--brand-pink),var(--brand-purple));
+  background:linear-gradient(135deg,#be185d,#7e22ce);
   box-shadow:0 3px 10px rgba(0,0,0,.25);
 }
 .sp-hot-badge{
   position:absolute;top:10px;right:10px;z-index:2;
   padding:4px 9px;border-radius:7px;font-size:.58rem;font-weight:900;letter-spacing:.05em;color:#fff;
-  background:linear-gradient(135deg,#ef4444,#f59e0b);
+  background:linear-gradient(135deg,#b91c1c,#9a3412);
   box-shadow:0 3px 10px rgba(0,0,0,.25);
 }
 
