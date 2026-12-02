@@ -1,33 +1,57 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
 // Save + restore scroll position per URL across back/forward navigations.
 // Lenis (SmoothScroll) hijacks native scroll with a transform on <html>,
 // which breaks the browser's default scrollRestoration: back from a game
-// detail page landed users near the bottom of home (2000 → 10578 on a
-// 11k-tall doc). This component owns scroll restoration manually:
+// detail page landed users near the bottom of home (Y=2000 → Y=10578 on
+// an 11k-tall doc). This component owns scroll restoration manually:
 //
 //   • scrollRestoration = "manual" so the browser stops guessing.
-//   • On unmount of a pathname effect, save window.scrollY under that key.
-//   • On mount, read back any saved y and scrollTo it (immediate, no
-//     animation — the user's expectation when hitting back is instant).
-//   • No saved y → scroll to top (new navigation).
+//   • Continuous throttled scroll listener keeps sessionStorage current —
+//     React effect cleanup runs AFTER Next.js has already scrolled to top
+//     on route change, so saving in cleanup captures 0 instead of the real
+//     leaving position. (Verified: scroll:/ stored "0" even after
+//     scrolling to Y=2000, because cleanup fired post-reset.)
+//   • On mount of a new pathname, read any saved y and hand it to Lenis
+//     with { immediate, lock, force } — plain window.scrollTo gets
+//     reverted by Lenis's next raf tick. Double-rAF gives the new page's
+//     content time to lay out before we jump to a deep Y.
 export function ScrollRestore() {
   const pathname = usePathname();
+  // pathname inside the scroll listener closure needs to be the live value,
+  // not the one captured when the listener was attached.
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
 
+  // Attach the scroll listener once for the whole app lifetime.
   useEffect(() => {
     if (typeof window === "undefined") return;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        sessionStorage.setItem(`scroll:${pathnameRef.current}`, String(window.scrollY));
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  // Restore on every pathname change.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
     const saved = sessionStorage.getItem(`scroll:${pathname}`);
     const targetY = saved !== null ? parseInt(saved, 10) : 0;
-    // Use Lenis when it's mounted (SmoothScroll), otherwise fall back to
-    // native scrollTo. Plain window.scrollTo gets reverted by Lenis's next
-    // raf tick, so we need lenis.scrollTo(immediate) to update its internal
-    // state as well. A double-rAF gives the new page's content time to lay
-    // out before we try to reach a tall saved Y.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const lenis = window.__skyraLenis;
@@ -38,10 +62,6 @@ export function ScrollRestore() {
         }
       });
     });
-
-    return () => {
-      sessionStorage.setItem(`scroll:${pathname}`, String(window.scrollY));
-    };
   }, [pathname]);
 
   return null;
