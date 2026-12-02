@@ -68,9 +68,12 @@ export async function POST(req: Request) {
     }
 
     // ─── Fetch current order ───
+    // custom_data + game_slug let us backfill friend_added_at / scheduled_send_at
+    // the moment a sky-via-gift order flips to paid — but only for buyers who
+    // used the "sudah berteman dgn X" preselect path (they skip the 72h wait).
     const { data: order, error: fetchErr } = await supabaseAdmin
       .from("orders")
-      .select("id, status, order_code")
+      .select("id, status, order_code, game_slug, custom_data")
       .eq("order_code", invoiceNumber)
       .single();
 
@@ -97,7 +100,20 @@ export async function POST(req: Request) {
     };
 
     if (newStatus === "paid") {
-      updates.paid_at = new Date().toISOString();
+      const paidAt = new Date().toISOString();
+      updates.paid_at = paidAt;
+
+      // Sky-via-gift "sudah berteman" fast path: no 72h wait.
+      // friend_added_at = scheduled_send_at = paid_at so the status page shows
+      // "estimasi kirim: <now>" instead of "menunggu add friend".
+      const custom = order.custom_data as Record<string, unknown> | null;
+      if (
+        order.game_slug === "sky-via-gift" &&
+        custom?.friend_preselected === true
+      ) {
+        updates.friend_added_at = paidAt;
+        updates.scheduled_send_at = paidAt;
+      }
     }
 
     const { error: updateErr } = await supabaseAdmin

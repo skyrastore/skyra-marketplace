@@ -127,6 +127,12 @@ export default function GameDetailPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [showPass, setShowPass] = useState<Record<string, boolean>>({});
+  // Sky-via-gift: optional "sudah berteman dgn X" preselect. Only populated
+  // for the sky-via-gift page; gifters-that-fit are fetched once a package
+  // is selected (finalPrice known). Preselected name goes into formData so
+  // it rides along with the existing checkout payload.
+  const [gifterOptions, setGifterOptions] = useState<{ name: string; sisa_usd: number }[]>([]);
+  const [gifterLoading, setGifterLoading] = useState(false);
 
   const ADMIN_WA = "6285183346300";
 
@@ -293,6 +299,44 @@ export default function GameDetailPage() {
       setFormData((prev) => ({ ...prev, ...defaults }));
     }
   }, [game]);
+
+  // Sky-via-gift only: fetch gifters who can cover the current cart so we
+  // can offer the "sudah berteman dgn X" dropdown. Skips the fetch when no
+  // package is picked yet (finalPrice=0) because the server filters by
+  // affordability. Clears the preselect if the previously-chosen gifter
+  // drops out of the list after a package/voucher change.
+  useEffect(() => {
+    if (!game || game.slug !== "sky-via-gift" || !selected || finalPrice <= 0) {
+      setGifterOptions([]);
+      return;
+    }
+    let cancelled = false;
+    setGifterLoading(true);
+    fetch(`/api/gifters/list?totalIdr=${finalPrice}`)
+      .then((r) => r.json())
+      .then((d: { gifters?: { name: string; sisa_usd: number }[] }) => {
+        if (cancelled) return;
+        const list = d.gifters || [];
+        setGifterOptions(list);
+        const current = formData.preselected_gifter_name;
+        if (current && !list.some((g) => g.name === current)) {
+          setFormData((prev) => {
+            const { preselected_gifter_name: _drop, ...rest } = prev;
+            return rest;
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setGifterOptions([]);
+      })
+      .finally(() => {
+        if (!cancelled) setGifterLoading(false);
+      });
+    return () => { cancelled = true; };
+    // formData.preselected_gifter_name intentionally omitted — we only re-fetch
+    // when price or selected package changes, not every keystroke/option change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [game, selected, finalPrice]);
 
   if (loading) {
     return <div style={{ textAlign: "center", padding: 80, color: "var(--text)", display: "flex", justifyContent: "center", alignItems: "center", gap: 10 }}><Clock size={18} /> {t("status.loading")}</div>;
@@ -1000,6 +1044,75 @@ export default function GameDetailPage() {
             {contactError && (
               <div style={{ marginTop: 6, fontSize: ".78rem", color: "#dc2626", fontWeight: 700 }}>
                 {contactError}
+              </div>
+            )}
+
+            {/* Sky-via-gift: preselect gifter (optional).
+                Shows only for sky-via-gift and only once a package has been
+                picked — so the list is already filtered to gifters who can
+                actually cover this cart. Picking X = skip the 72h wait
+                (admin still has to send, but no friend-request round-trip). */}
+            {game.slug === "sky-via-gift" && selected && (
+              <div
+                style={{
+                  padding: 22,
+                  background: "#ffffff",
+                  border: "1.5px solid rgba(37,99,235,.25)",
+                  borderRadius: 16,
+                  color: "var(--text)",
+                  boxShadow: "0 10px 30px rgba(15,23,42,.18)",
+                  marginBottom: 20,
+                }}
+              >
+                <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 6 }}>
+                  <Gift size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Sudah berteman dgn gifter?{" "}
+                  <span style={{ fontSize: ".7rem", opacity: .7, fontFamily: "inherit" }}>(opsional)</span>
+                </h3>
+                <p style={{ fontSize: ".78rem", color: "var(--text-2)", marginBottom: 10, lineHeight: 1.5 }}>
+                  Kalau salah satu gifter udah ada di friend-list kamu, pilih di sini — gift bisa langsung dikirim tanpa nunggu 72 jam.
+                </p>
+                {gifterLoading ? (
+                  <div style={{ fontSize: ".78rem", color: "var(--text-dim)", padding: "10px 0" }}>
+                    <Clock size={12} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Memuat daftar gifter…
+                  </div>
+                ) : gifterOptions.length === 0 ? (
+                  <div style={{ fontSize: ".78rem", color: "var(--text-dim)", padding: "10px 0" }}>
+                    Tidak ada gifter yg bisa dipreselect saat ini — admin akan assign otomatis.
+                  </div>
+                ) : (
+                  <select
+                    value={formData.preselected_gifter_name || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, preselected_gifter_name: e.target.value })
+                    }
+                    className="detail-field"
+                    style={{
+                      width: "100%",
+                      padding: "12px 14px",
+                      paddingRight: 36,
+                      borderRadius: 10,
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8ff",
+                      color: "var(--text)",
+                      fontFamily: "inherit",
+                      fontSize: ".88rem",
+                      fontWeight: 600,
+                      appearance: "none",
+                      backgroundImage:
+                        "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>\")",
+                      backgroundRepeat: "no-repeat",
+                      backgroundPosition: "right 14px center",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <option value="">Belum berteman — admin pick otomatis</option>
+                    {gifterOptions.map((g) => (
+                      <option key={g.name} value={g.name}>
+                        {g.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
             )}
 

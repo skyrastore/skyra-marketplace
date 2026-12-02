@@ -15,6 +15,7 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { createCheckoutSession } from "@/lib/doku";
 import { findChannel, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import { env } from "@/lib/env";
+import { fetchGifters, pickGifter } from "@/lib/gifters";
 
 export const runtime = "edge";
 
@@ -183,6 +184,41 @@ export async function POST(req: Request) {
 
     const total = Math.max(0, subtotal - voucherDiscount);
 
+    // ─── Sky-via-gift: auto-pick gifter at checkout ───
+    // One cart = one gifter (buyer only needs to friend one). Pick the
+    // smallest-sisa gifter that still covers the IDR total (converted per
+    // their own rate). If buyer pre-committed to a specific gifter via the
+    // "sudah berteman dgn X" option, honour that when X has enough.
+    //
+    // Fail-open: Apps Script down or nobody fits → order still goes through
+    // as pending_payment, flagged `needs_admin_pick` for the Telegram bot.
+    const extraCustom: Record<string, unknown> = {};
+    if (game.slug === "sky-via-gift") {
+      const giftFetch = await fetchGifters();
+      const preselectedRaw = (body.customData as Record<string, unknown> | undefined)
+        ?.preselected_gifter_name;
+      const preselected = typeof preselectedRaw === "string" && preselectedRaw.trim()
+        ? preselectedRaw.trim()
+        : null;
+
+      if (!giftFetch.success) {
+        extraCustom.needs_admin_pick = true;
+        extraCustom.gifter_fetch_failed = true;
+        console.warn(`[orders/create] gifters fetch failed: ${giftFetch.error}`);
+      } else {
+        const pick = pickGifter(giftFetch.gifters, total, preselected);
+        if (pick.assigned) {
+          extraCustom.gifter_code = pick.gifter_name;
+          extraCustom.gifter_sisa_usd_at_pick = pick.sisa_usd;
+          extraCustom.gifter_rate_idr_at_pick = pick.rate_idr;
+          extraCustom.gifter_usd_needed = Number(pick.usd_needed.toFixed(2));
+          extraCustom.friend_preselected = pick.from_preselect;
+        } else {
+          extraCustom.needs_admin_pick = true;
+        }
+      }
+    }
+
     // ─── Generate order_code ───
     const { data: codeData, error: codeErr } = await supabaseAdmin.rpc("generate_order_code");
     if (codeErr || !codeData) {
@@ -204,7 +240,7 @@ export async function POST(req: Request) {
       supplier_sku: product.supplier_sku,
       phone: phoneValid ? cleanPhone : null,
       email: emailValid ? cleanEmail : null,
-      custom_data: body.customData || {},
+      custom_data: { ...(body.customData || {}), ...extraCustom },
       notes: body.notes || null,
       voucher_code: voucherCode,
       voucher_discount_idr: voucherDiscount,
@@ -217,9 +253,22 @@ export async function POST(req: Request) {
     if (paymentMethod === "wallet") {
       // Insert order first (status=paid), then deduct via RPC. If RPC fails
       // we roll back the order row to keep ledger + orders consistent.
+      // Sky-via-gift preselect: no 72h wait, so friend_added_at =
+      // scheduled_send_at = paid_at from the start.
+      const paidAt = new Date().toISOString();
+      const preselectFastPath =
+        game.slug === "sky-via-gift" && extraCustom.friend_preselected === true;
       const { data: orderRow, error: insErr } = await supabaseAdmin
         .from("orders")
-        .insert({ ...baseOrder, payment_method: "wallet", status: "paid", paid_at: new Date().toISOString() })
+        .insert({
+          ...baseOrder,
+          payment_method: "wallet",
+          status: "paid",
+          paid_at: paidAt,
+          ...(preselectFastPath
+            ? { friend_added_at: paidAt, scheduled_send_at: paidAt }
+            : {}),
+        })
         .select("id")
         .single();
 

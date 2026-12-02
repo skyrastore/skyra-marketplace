@@ -24,6 +24,7 @@ const ADMIN_WA = "6285183346300";
 type Order = {
   id: string;
   order_code: string;
+  game_slug: string;
   game_name: string;
   product_name: string;
   phone: string;
@@ -42,6 +43,8 @@ type Order = {
   created_at: string;
   paid_at: string | null;
   fulfilled_at: string | null;
+  friend_added_at: string | null;
+  scheduled_send_at: string | null;
   custom_data: Record<string, unknown> | null;
   payment_meta: {
     method?: string;
@@ -233,6 +236,96 @@ export default function OrderStatusPage() {
             </div>
           )}
         </div>
+
+        {/* Sky-via-gift schedule timeline: shows the buyer where the order
+            sits in the add-friend → 72h wait → send flow. Only rendered for
+            paid-or-later gift orders; the generic status hero is enough for
+            pending_payment and the terminal states handle themselves. */}
+        {order!.game_slug === "sky-via-gift" &&
+          ["paid", "fulfilling", "done"].includes(order!.status) &&
+          (() => {
+            const custom = order!.custom_data || {};
+            const gifterCode =
+              typeof custom.gifter_code === "string" ? custom.gifter_code : null;
+            const needsAdminPick = custom.needs_admin_pick === true;
+            const preselected = custom.friend_preselected === true;
+
+            let phase: "waiting_admin" | "waiting_friend" | "scheduled" | "sent";
+            if (order!.status === "done") phase = "sent";
+            else if (needsAdminPick && !gifterCode) phase = "waiting_admin";
+            else if (!order!.friend_added_at) phase = "waiting_friend";
+            else phase = "scheduled";
+
+            const sched = order!.scheduled_send_at
+              ? new Date(order!.scheduled_send_at)
+              : null;
+            const schedStr = sched
+              ? sched.toLocaleString("id-ID", {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : null;
+
+            const header =
+              phase === "waiting_admin"
+                ? "Admin sedang assign gifter"
+                : phase === "waiting_friend"
+                ? "Tambahkan gifter sebagai teman di Sky"
+                : phase === "scheduled"
+                ? preselected
+                  ? "Siap dikirim admin"
+                  : "Estimasi dikirim"
+                : "Terkirim";
+
+            const detail =
+              phase === "waiting_admin"
+                ? "Order masuk antrian admin — kamu akan di-assign gifter dalam 24 jam."
+                : phase === "waiting_friend"
+                ? gifterCode
+                  ? `Kode gifter: ${gifterCode}. Add friend dulu, admin akan konfirmasi setelah accept.`
+                  : "Admin akan hubungi dgn kode gifter via WhatsApp."
+                : phase === "scheduled"
+                ? schedStr
+                  ? preselected
+                    ? `Kamu sudah berteman — gift bisa dikirim kapan saja, pantau notifikasi.`
+                    : `Estimasi kirim: ${schedStr} (72 jam setelah friend request diterima).`
+                  : "Jadwal kirim sedang dihitung."
+                : "Gift sudah dikirim — cek inbox Sky kamu.";
+
+            return (
+              <div
+                style={{
+                  padding: 22,
+                  background: "#ffffff",
+                  border: "1.5px solid rgba(37,99,235,.25)",
+                  borderRadius: 16,
+                  color: "var(--text)",
+                  boxShadow: "0 10px 30px rgba(15,23,42,.18)",
+                  marginBottom: 20,
+                }}
+              >
+                <h3
+                  style={{
+                    fontFamily: "'Fredoka'",
+                    fontWeight: 600,
+                    fontSize: "1rem",
+                    marginBottom: 6,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                  }}
+                >
+                  <Hourglass size={16} color="var(--brand-primary)" /> {header}
+                </h3>
+                <div style={{ fontSize: ".85rem", lineHeight: 1.55, color: "var(--text-2)" }}>
+                  {detail}
+                </div>
+              </div>
+            );
+          })()}
 
         {/* Order Detail */}
         <div
