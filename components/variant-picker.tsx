@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import type { GameGroup } from "@/lib/gameGroups";
 import { variantLabel } from "@/lib/gameGroups";
 import type { Game } from "@/lib/supabase";
+import { optimizeImageUrl } from "@/lib/image-url";
 
 // Modal shown when the user taps a multi-variant game card on the catalog.
 // Uses the brand blue gradient as the full background (no separate white
@@ -214,9 +215,17 @@ function VariantCard({ g, groupDisplayName, onClick }: { g: Game; groupDisplayNa
         </span>
       )}
       <img
-        src={g.image_url || `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a52b8'/><stop offset='1' stop-color='%234a8dff'/></linearGradient></defs><rect width='200' height='260' fill='url(%23g)'/><text x='100' y='135' font-family='system-ui,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='white'>${encodeURIComponent(g.name.slice(0, 16))}</text></svg>`}
+        src={g.image_url
+          ? optimizeImageUrl(g.image_url, { width: 480, height: 640, sharpen: 2 })
+          : `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 260'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a52b8'/><stop offset='1' stop-color='%234a8dff'/></linearGradient></defs><rect width='200' height='260' fill='url(%23g)'/><text x='100' y='135' font-family='system-ui,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='white'>${encodeURIComponent(g.name.slice(0, 16))}</text></svg>`}
         alt={g.name}
         loading="lazy"
+        onError={(e) => {
+          // Weserv unavailable → fall back to raw source so the card still
+          // shows something (blurry is better than a broken image icon).
+          const img = e.currentTarget;
+          if (g.image_url && img.src !== g.image_url) img.src = g.image_url;
+        }}
         style={{
           width: "100%",
           aspectRatio: "3 / 4",
