@@ -1445,7 +1445,7 @@ export default function GameDetailPage() {
                       else setPaymentMethod("paypal");
                     }}
                     style={{
-                      padding: "9px 6px",
+                      padding: "13px 6px",
                       borderRadius: 8,
                       border: 0,
                       background: activeTab === id ? "#fff" : "transparent",
@@ -1475,46 +1475,58 @@ export default function GameDetailPage() {
                       const pickedTotal = finalPrice + pickedFee;
                       return (
                         <div style={{ marginTop: 10 }}>
-                          {/* Stacked radio list — one row per channel, logo on
-                              the left, label center, fee for THIS cart total
-                              right-aligned. More scannable than a 3x3 grid
-                              at mobile widths and has room for longer brand
-                              names ("VA Mandiri" etc) without wrapping. */}
-                          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                            {DOKU_CHANNELS.map((c) => {
-                              const eligible = isChannelEligible(c, finalPrice);
-                              const active = dokuChannel === c.id && eligible;
-                              return (
-                                <button
-                                  key={c.id}
-                                  type="button"
-                                  disabled={!eligible}
-                                  onClick={() => eligible && setDokuChannel(c.id)}
-                                  title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
-                                  style={{
-                                    padding: "10px 12px",
-                                    borderRadius: 10,
-                                    border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
-                                    background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
-                                    opacity: eligible ? 1 : 0.5,
-                                    cursor: eligible ? "pointer" : "not-allowed",
-                                    display: "flex",
-                                    alignItems: "center",
-                                    gap: 12,
-                                    fontFamily: "inherit",
-                                  }}
-                                >
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img src={c.icon} alt={c.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0, filter: eligible ? "none" : "grayscale(100%)" }} />
-                                  <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)" }}>
-                                    {c.label}
-                                  </span>
-                                  <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
-                                    {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
-                                  </span>
-                                </button>
-                              );
-                            })}
+                          {/* Grouped radio list: E-Wallet/QRIS vs Virtual
+                              Account. One group header per category keeps the
+                              mental model clean (5 instant options above,
+                              4 bank VAs below) so the user doesn't have to
+                              scan all 9 rows to find their category. */}
+                          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                            {([
+                              { key: "ewallet", label: "E-Wallet / QRIS", channels: DOKU_CHANNELS.filter((c) => c.category === "qris" || c.category === "ewallet") },
+                              { key: "va",      label: "Virtual Account · min Rp 20.000", channels: DOKU_CHANNELS.filter((c) => c.category === "va") },
+                            ] as const).map((group) => (
+                              <div key={group.key}>
+                                <div style={{ fontSize: ".66rem", fontWeight: 800, letterSpacing: ".08em", color: "#64748b", textTransform: "uppercase", marginBottom: 8, marginLeft: 2 }}>
+                                  {group.label}
+                                </div>
+                                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                  {group.channels.map((c) => {
+                                    const eligible = isChannelEligible(c, finalPrice);
+                                    const active = dokuChannel === c.id && eligible;
+                                    return (
+                                      <button
+                                        key={c.id}
+                                        type="button"
+                                        disabled={!eligible}
+                                        onClick={() => eligible && setDokuChannel(c.id)}
+                                        title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
+                                        style={{
+                                          padding: "10px 12px",
+                                          borderRadius: 10,
+                                          border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                                          background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
+                                          opacity: eligible ? 1 : 0.5,
+                                          cursor: eligible ? "pointer" : "not-allowed",
+                                          display: "flex",
+                                          alignItems: "center",
+                                          gap: 12,
+                                          fontFamily: "inherit",
+                                        }}
+                                      >
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={c.icon} alt={c.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0, filter: eligible ? "none" : "grayscale(100%)" }} />
+                                        <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)" }}>
+                                          {c.label}
+                                        </span>
+                                        <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
+                                          {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ))}
                           </div>
                           {/* Fee breakdown for picked channel. Hidden when the
                               picked tile is ineligible (edge: customer chose
@@ -1548,7 +1560,7 @@ export default function GameDetailPage() {
                         { id: "wise",   label: "Wise / Bank Transfer", icon: "/payment/wise.png", fee: fmtIDR(finalPrice) },
                       ];
                       return (
-                        <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
+                        <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
                           {intlOptions.map((o) => {
                             const active = paymentMethod === o.id;
                             return (
