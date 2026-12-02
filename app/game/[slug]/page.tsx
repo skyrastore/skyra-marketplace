@@ -1496,50 +1496,69 @@ export default function GameDetailPage() {
                           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                             {([
                               { key: "ewallet", label: "E-Wallet / QRIS", channels: DOKU_CHANNELS.filter((c) => c.category === "qris" || c.category === "ewallet") },
-                              { key: "va",      label: "Virtual Account · min Rp 20.000", channels: DOKU_CHANNELS.filter((c) => c.category === "va") },
-                            ] as const).map((group) => (
-                              <div key={group.key}>
-                                <div style={{ fontSize: ".66rem", fontWeight: 800, letterSpacing: ".08em", color: "#64748b", textTransform: "uppercase", marginBottom: 8, marginLeft: 2 }}>
-                                  {group.label}
+                              { key: "va",      label: "Virtual Account", channels: DOKU_CHANNELS.filter((c) => c.category === "va") },
+                            ] as const).map((group) => {
+                              // Collapse the VA group into a single placeholder row
+                              // when every VA option is ineligible (price below the
+                              // min-amount). Four disabled rows in a row read as
+                              // noise; one line reads as "this isn't for this order".
+                              const allIneligible = group.channels.every((c) => !isChannelEligible(c, finalPrice));
+                              const minAmount = group.channels[0]?.minAmount ?? 0;
+                              return (
+                                <div key={group.key}>
+                                  <div style={{ fontSize: ".66rem", fontWeight: 800, letterSpacing: ".08em", color: "#64748b", textTransform: "uppercase", marginBottom: 8, marginLeft: 2 }}>
+                                    {group.label}
+                                  </div>
+                                  {group.key === "va" && allIneligible ? (
+                                    <div style={{ padding: "12px 14px", borderRadius: 10, border: "1.5px dashed #e2e8ff", background: "#f8fafc", display: "flex", alignItems: "center", gap: 10, color: "var(--text-mute)", fontSize: ".82rem", fontWeight: 600 }}>
+                                      <span aria-hidden style={{ fontSize: "1rem" }}>🏦</span>
+                                      <span>Add Rp {(minAmount - finalPrice).toLocaleString("id-ID")} to use bank transfer (min Rp {(minAmount / 1000).toFixed(0)}k)</span>
+                                    </div>
+                                  ) : (
+                                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                      {group.channels.map((c) => {
+                                        const eligible = isChannelEligible(c, finalPrice);
+                                        const active = dokuChannel === c.id && eligible;
+                                        const isMostUsed = c.id === "QRIS";
+                                        return (
+                                          <button
+                                            key={c.id}
+                                            type="button"
+                                            disabled={!eligible}
+                                            onClick={() => eligible && setDokuChannel(c.id)}
+                                            title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
+                                            style={{
+                                              padding: "10px 12px",
+                                              borderRadius: 10,
+                                              border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
+                                              background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
+                                              opacity: eligible ? 1 : 0.5,
+                                              cursor: eligible ? "pointer" : "not-allowed",
+                                              display: "flex",
+                                              alignItems: "center",
+                                              gap: 12,
+                                              fontFamily: "inherit",
+                                            }}
+                                          >
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img src={c.icon} alt={c.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0, filter: eligible ? "none" : "grayscale(100%)" }} />
+                                            <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)", textDecoration: eligible ? "none" : "line-through", display: "flex", alignItems: "center", gap: 7 }}>
+                                              {c.label}
+                                              {isMostUsed && eligible && (
+                                                <span style={{ padding: "2px 7px", borderRadius: 999, background: "linear-gradient(135deg,#1452b4,#4a8dff)", color: "#fff", fontSize: ".58rem", fontWeight: 900, letterSpacing: ".05em", textTransform: "uppercase", whiteSpace: "nowrap" }}>Most used</span>
+                                              )}
+                                            </span>
+                                            <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
+                                              {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
+                                            </span>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
                                 </div>
-                                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                                  {group.channels.map((c) => {
-                                    const eligible = isChannelEligible(c, finalPrice);
-                                    const active = dokuChannel === c.id && eligible;
-                                    return (
-                                      <button
-                                        key={c.id}
-                                        type="button"
-                                        disabled={!eligible}
-                                        onClick={() => eligible && setDokuChannel(c.id)}
-                                        title={!eligible ? `Min Rp ${c.minAmount!.toLocaleString("id-ID")}` : undefined}
-                                        style={{
-                                          padding: "10px 12px",
-                                          borderRadius: 10,
-                                          border: active ? "2px solid #1a52b8" : "1.5px solid #e2e8ff",
-                                          background: active ? "#eff6ff" : eligible ? "#fff" : "#f1f5f9",
-                                          opacity: eligible ? 1 : 0.5,
-                                          cursor: eligible ? "pointer" : "not-allowed",
-                                          display: "flex",
-                                          alignItems: "center",
-                                          gap: 12,
-                                          fontFamily: "inherit",
-                                        }}
-                                      >
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={c.icon} alt={c.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0, filter: eligible ? "none" : "grayscale(100%)" }} />
-                                        <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: eligible ? "#1e293b" : "var(--text-mute)" }}>
-                                          {c.label}
-                                        </span>
-                                        <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
-                                          {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
-                                        </span>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                           {/* Fee breakdown for picked channel. Hidden when the
                               picked tile is ineligible (edge: customer chose
