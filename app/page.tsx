@@ -9,7 +9,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { PaginatedGrid } from "@/components/paginated-grid";
 import { VariantPicker } from "@/components/variant-picker";
 import { groupGames, expandSearchResults, type GameGroup } from "@/lib/gameGroups";
-import { optimizeImageUrl } from "@/lib/image-url";
 import {
   Gamepad2, Smartphone, Ticket, Zap, Swords, Sparkles, Star, Flame, Target,
   Wallet, ShieldCheck, Clock, ArrowUpRight, Search as SearchIcon,
@@ -141,16 +140,10 @@ function SpecialCard({ g, badge, onPickVariant }: { g: Game | GameGroup; badge?:
         </span>
       )}
       <img
-        src={display.image_url
-          ? optimizeImageUrl(display.image_url, { width: 480, height: 640, sharpen: 2 })
-          : `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a52b8'/><stop offset='1' stop-color='%234a8dff'/></linearGradient></defs><rect width='300' height='400' fill='url(%23g)'/><text x='150' y='210' font-family='system-ui,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'>${encodeURIComponent(display.name.slice(0, 20))}</text></svg>`}
+        src={display.image_url || `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a52b8'/><stop offset='1' stop-color='%234a8dff'/></linearGradient></defs><rect width='300' height='400' fill='url(%23g)'/><text x='150' y='210' font-family='system-ui,sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'>${encodeURIComponent(display.name.slice(0, 20))}</text></svg>`}
         alt={display.name}
         className="sp-img"
         loading="lazy"
-        onError={(e) => {
-          const img = e.currentTarget;
-          if (display.image_url && img.src !== display.image_url) img.src = display.image_url;
-        }}
       />
       <div className="sp-info">
         <div>
