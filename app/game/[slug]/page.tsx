@@ -236,7 +236,11 @@ export default function GameDetailPage() {
   const SKY_GIFT_FRIENDSHIP_OPEN_IDR = 5000;
   const addonFriendshipPrice =
     game?.slug === "sky-via-gift" && addonFriendshipOpened ? SKY_GIFT_FRIENDSHIP_OPEN_IDR : 0;
-  const subtotal = (selected ? selectedPrice * effectiveQty : 0) + addonFriendshipPrice;
+  // subtotalBase = just the pack (shown as the "Subtotal / Price" line).
+  // subtotal = payable base before voucher — adds the add-on so downstream
+  // (voucher min-purchase check, total, voucher %) all count the add-on.
+  const subtotalBase = selected ? selectedPrice * effectiveQty : 0;
+  const subtotal = subtotalBase + addonFriendshipPrice;
 
   // VIP savings = selisih NON VIP vs VIP. Hanya ditampilkan di summary kalau
   // user VIP eligible untuk game ini dan produk ini punya price_vip_idr yang
@@ -1376,11 +1380,14 @@ export default function GameDetailPage() {
                 ...(isManualProduct
                   ? ([
                       [t("detail.qty_label"), `${qty}×`],
-                      [t("detail.subtotal"), fmtIDR(vipSaving > 0 ? subtotalNonVip : subtotal)],
+                      [t("detail.subtotal"), fmtIDR(vipSaving > 0 ? subtotalNonVip : subtotalBase)],
                     ] as [string, string][])
                   : ([[t("detail.price"), selected ? fmtIDR(vipSaving > 0 ? subtotalNonVip : selectedPrice) : "Rp 0"]] as [string, string][])),
                 ...(vipSaving > 0
                   ? ([[`VIP discount (${vip?.voucherCode})`, `-${fmtIDR(vipSaving)}`]] as [string, string][])
+                  : ([] as [string, string][])),
+                ...(addonFriendshipPrice > 0
+                  ? ([["Gifter opens friendship", `+${fmtIDR(addonFriendshipPrice)}`]] as [string, string][])
                   : ([] as [string, string][])),
                 ...(voucherApplied
                   ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
