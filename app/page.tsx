@@ -16,84 +16,30 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-// Sub-grup di dalam kategori "voucher" (homepage split 4 section)
-const VOUCHER_GROUPS: { key: string; tKey: string; Icon: LucideIcon; slugs: string[] }[] = [
-  {
-    key: "pc_games",
-    tKey: "sec.pc_games",
-    Icon: Monitor,
-    slugs: [
-      "voucher-diablo-iv",
-      "voucher-delta-force-delta-coin-redeem-code",
-      "voucher-resident-evil-requiem-cd-keys",
-    ],
-  },
-  {
-    key: "ingame_voucher",
-    tKey: "sec.ingame_voucher",
-    Icon: Gem,
-    slugs: [
-      "voucher-blizzard-gift-card",
-      "voucher-cherry-credits",
-      "voucher-fola-play",
-      "voucher-garena-shell",
-      "voucher-point-blank-cash-voucher",
-      "voucher-roblox",
-      "voucher-voucher-free-fire-global",
-      "voucher-voucher-megaxus",
-      "voucher-voucher-pubg-mobile",
-      "voucher-voucher-valorant",
-      "voucher-wave-game",
-    ],
-  },
-  {
-    key: "platform_voucher",
-    tKey: "sec.platform_voucher",
-    Icon: CreditCard,
-    slugs: [
-      "voucher-psn-money-voucher-id",
-      "voucher-steam-wallet",
-      "voucher-voucher-google-play",
-      "voucher-voucher-razer-gold",
-    ],
-  },
-  {
-    key: "app_voucher",
-    tKey: "sec.app_voucher",
-    Icon: PlayCircle,
-    slugs: [
-      "app-netflix",
-      "app-canva-pro",
-      "app-capcut-pro",
-      "app-alight-motion",
-      "voucher-bstation",
-      "voucher-dramabox-voucher",
-      "voucher-terabox-gift-card",
-      "voucher-tiktok-koin-gift-card",
-      "voucher-tinder-voucher",
-      "voucher-turbo-vpn",
-      "voucher-vidio",
-      "voucher-voucher-wetv-vip",
-    ],
-  },
+// Home-page voucher sub-sections, driven by games.tab_home from the DB.
+// Icons + i18n keys live in code (React/i18n concern); the slug list is
+// derived at render time by filtering groupedGames on tab_home so the
+// GAMES WEB sheet is the single source of truth for what appears.
+const HOME_SECTIONS: { tab_home: string; key: string; tKey: string; Icon: LucideIcon }[] = [
+  { tab_home: "pc_games",         key: "pc_games",         tKey: "sec.pc_games",         Icon: Monitor },
+  { tab_home: "ingame_voucher",   key: "ingame_voucher",   tKey: "sec.ingame_voucher",   Icon: Gem },
+  { tab_home: "platform_voucher", key: "platform_voucher", tKey: "sec.platform_voucher", Icon: CreditCard },
+  { tab_home: "app_voucher",      key: "app_voucher",      tKey: "sec.app_voucher",      Icon: PlayCircle },
 ];
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
-// Category pills on the catalog. Two filter modes:
-//  - category: filter by games.category column (mobile / joki)
-//  - slugs:    filter by an explicit slug list (voucher sub-groups —
-//              PC / In-Game / Platform / Apps don't have their own DB
-//              category, they're bucket-defined above in VOUCHER_GROUPS).
-const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon; category?: string; slugs?: string[] }[] = [
+// Category pills on the catalog. Each pill filters games by tab_home,
+// the single source of truth now that sections are sheet-driven.
+const CATEGORIES: { key: string; tKey: string; Icon: LucideIcon; tab_home?: string }[] = [
   { key: "all",        tKey: "cat.all",      Icon: Gamepad2 },
-  { key: "mobile",     tKey: "cat.mobile",   Icon: Smartphone, category: "mobile" },
-  { key: "pc_games",   tKey: "cat.pc_games", Icon: Monitor,    slugs: VOUCHER_GROUPS[0].slugs },
-  { key: "service",    tKey: "cat.service",  Icon: Swords,     category: "joki" },
-  { key: "vouchers",   tKey: "cat.voucher",  Icon: Ticket,     slugs: VOUCHER_GROUPS[1].slugs },
-  { key: "platform",   tKey: "cat.platform", Icon: CreditCard, slugs: VOUCHER_GROUPS[2].slugs },
-  { key: "apps",       tKey: "cat.apps",     Icon: PlayCircle, slugs: VOUCHER_GROUPS[3].slugs },
-  { key: "ppob",       tKey: "cat.ppob",     Icon: Receipt,    category: "ppob" },
+  { key: "mobile",     tKey: "cat.mobile",   Icon: Smartphone, tab_home: "mobile" },
+  { key: "pc_games",   tKey: "cat.pc_games", Icon: Monitor,    tab_home: "pc_games" },
+  { key: "service",    tKey: "cat.service",  Icon: Swords,     tab_home: "joki" },
+  { key: "vouchers",   tKey: "cat.voucher",  Icon: Ticket,     tab_home: "ingame_voucher" },
+  { key: "platform",   tKey: "cat.platform", Icon: CreditCard, tab_home: "platform_voucher" },
+  { key: "apps",       tKey: "cat.apps",     Icon: PlayCircle, tab_home: "app_voucher" },
+  { key: "ppob",       tKey: "cat.ppob",     Icon: Receipt,    tab_home: "ppob" },
 ];
 
 // Helper: card component (handles external_url redirect)
@@ -350,14 +296,12 @@ function Home() {
   const q = search.trim().toLowerCase();
   const catMeta = CATEGORIES.find((c) => c.key === cat);
   const categoryFiltered = groupedGames.filter((group) => {
-    if (cat !== "all" && catMeta) {
-      if (catMeta.slugs) {
-        // Slug-based pill (voucher sub-groups): group passes if ANY variant
-        // slug is in the bucket.
-        if (!group.variants.some((v) => catMeta.slugs!.includes(v.slug))) return false;
-      } else if (catMeta.category) {
-        if (group.display.category !== catMeta.category) return false;
-      }
+    if (cat !== "all" && catMeta?.tab_home) {
+      // tab_home filter: group passes if ANY variant lands in this bucket.
+      // Variant-based (not display-based) so a grouped game shows under
+      // every bucket its variants belong to — same behaviour as before
+      // the slug-list refactor.
+      if (!group.variants.some((v) => v.tab_home === catMeta.tab_home)) return false;
     }
     return true;
   });
@@ -530,7 +474,7 @@ function Home() {
 
           {/* ═══════════ SERVICE SECTION (show when 'all' or 'service') ═══════════ */}
           {(cat === "all" || cat === "service") &&
-            groupedGames.filter((gr) => gr.display.category === "joki").length > 0 && (
+            groupedGames.filter((gr) => gr.display.tab_home === "joki").length > 0 && (
               <div className="section">
                 <div className="sec-head">
                   <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -539,7 +483,7 @@ function Home() {
                 </div>
                 <div className="special-grid">
                   {groupedGames
-                    .filter((gr) => gr.display.category === "joki")
+                    .filter((gr) => gr.display.tab_home === "joki")
                     .map((gr) => (
                       <SpecialCard key={gr.display.id} g={gr} badge="JOKI" onPickVariant={setPickerGroup} />
                     ))}
@@ -558,25 +502,25 @@ function Home() {
                   </h2>
                 </div>
                 <PaginatedGrid
-                  items={groupedGames.filter((gr) => gr.display.category === "mobile" && !gr.variants.some((v) => v.is_special_offer))}
+                  items={groupedGames.filter((gr) => gr.display.tab_home === "mobile" && !gr.variants.some((v) => v.is_special_offer))}
                   keyFn={(gr) => gr.display.id}
                   renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
                 />
               </div>
 
-              {/* Voucher sub-sections (split 4: PC Games / In-Game / Platform / App) */}
-              {VOUCHER_GROUPS.map((group) => {
-                const groupGames = groupedGames.filter((gr) => group.slugs.includes(gr.display.slug));
-                if (!groupGames.length) return null;
+              {/* Voucher sub-sections (sheet-driven by games.tab_home) */}
+              {HOME_SECTIONS.map((section) => {
+                const sectionGames = groupedGames.filter((gr) => gr.display.tab_home === section.tab_home);
+                if (!sectionGames.length) return null;
                 return (
-                  <div key={group.key} className="section">
+                  <div key={section.key} className="section">
                     <div className="sec-head">
                       <h2 style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <group.Icon size={22} /> {t(group.tKey)}
+                        <section.Icon size={22} /> {t(section.tKey)}
                       </h2>
                     </div>
                     <PaginatedGrid
-                      items={groupGames}
+                      items={sectionGames}
                       keyFn={(gr) => gr.display.id}
                       renderItem={(gr) => <GameCard g={gr} onPickVariant={setPickerGroup} />}
                     />

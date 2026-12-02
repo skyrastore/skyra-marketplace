@@ -30,6 +30,16 @@ export type Game = {
   // opens a variant picker modal on click. See also group_slug backfill in the
   // add_group_slug_to_games migration.
   group_slug: string | null;
+  // Label shown inside the variant picker modal when group_slug is set
+  // ("Via Login", "Via Gift", "Flashsale"). Null for standalone games.
+  variant_label: string | null;
+  // Which home-page section this card renders in. Owns the home layout now
+  // that it's sheet-driven — no more hardcoded VOUCHER_GROUPS slug lists.
+  // mobile / joki / pc_games / ingame_voucher / platform_voucher / app_voucher / ppob
+  tab_home: string;
+  // Who owns is_available: unlimited (default) / uniplay (auto) /
+  // saldo_driven (Apps Script, iTunes balance) / stock_qty (Apps Script, per-SKU count).
+  stock_mode: string;
 };
 
 export type Product = {
