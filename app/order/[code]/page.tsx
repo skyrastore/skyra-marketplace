@@ -271,29 +271,29 @@ export default function OrderStatusPage() {
 
             const header =
               phase === "waiting_admin"
-                ? "Admin sedang assign gifter"
+                ? "Admin is assigning a gifter"
                 : phase === "waiting_friend"
-                ? "Tambahkan gifter sebagai teman di Sky"
+                ? "Add the gifter as a friend in Sky"
                 : phase === "scheduled"
                 ? preselected
-                  ? "Siap dikirim admin"
-                  : "Estimasi dikirim"
-                : "Terkirim";
+                  ? "Ready for admin to send"
+                  : "Estimated delivery"
+                : "Delivered";
 
             const detail =
               phase === "waiting_admin"
-                ? "Order masuk antrian admin — kamu akan di-assign gifter dalam 24 jam."
+                ? "Order is queued — you'll be assigned a gifter within 24 hours."
                 : phase === "waiting_friend"
                 ? gifterCode
-                  ? `Kode gifter: ${gifterCode}. Add friend dulu, admin akan konfirmasi setelah accept.`
-                  : "Admin akan hubungi dgn kode gifter via WhatsApp."
+                  ? `Gifter code: ${gifterCode}. Send the friend request first; admin will confirm once it's accepted.`
+                  : "Admin will reach out on WhatsApp with the gifter code."
                 : phase === "scheduled"
                 ? schedStr
                   ? preselected
-                    ? `Kamu sudah berteman — gift bisa dikirim kapan saja, pantau notifikasi.`
-                    : `Estimasi kirim: ${schedStr} (72 jam setelah friend request diterima).`
-                  : "Jadwal kirim sedang dihitung."
-                : "Gift sudah dikirim — cek inbox Sky kamu.";
+                    ? "You're already friends — the gift can go out any time; watch for the notification."
+                    : `Estimated delivery: ${schedStr} (72 hours after the friend request is accepted).`
+                  : "Delivery schedule is being set."
+                : "Gift sent — check your Sky inbox.";
 
             return (
               <div

@@ -1065,19 +1065,19 @@ export default function GameDetailPage() {
                 }}
               >
                 <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 6 }}>
-                  <Gift size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Sudah berteman dgn gifter?{" "}
-                  <span style={{ fontSize: ".7rem", opacity: .7, fontFamily: "inherit" }}>(opsional)</span>
+                  <Gift size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Already friends with a gifter?{" "}
+                  <span style={{ fontSize: ".7rem", opacity: .7, fontFamily: "inherit" }}>(optional)</span>
                 </h3>
                 <p style={{ fontSize: ".78rem", color: "var(--text-2)", marginBottom: 10, lineHeight: 1.5 }}>
-                  Kalau salah satu gifter udah ada di friend-list kamu, pilih di sini — gift bisa langsung dikirim tanpa nunggu 72 jam.
+                  If one of our gifters is already on your Sky friend list, pick them here — we can send the gift right away without the 72-hour wait.
                 </p>
                 {gifterLoading ? (
                   <div style={{ fontSize: ".78rem", color: "var(--text-dim)", padding: "10px 0" }}>
-                    <Clock size={12} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Memuat daftar gifter…
+                    <Clock size={12} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Loading gifters…
                   </div>
                 ) : gifterOptions.length === 0 ? (
                   <div style={{ fontSize: ".78rem", color: "var(--text-dim)", padding: "10px 0" }}>
-                    Tidak ada gifter yg bisa dipreselect saat ini — admin akan assign otomatis.
+                    No gifter available to preselect right now — the admin will assign one automatically.
                   </div>
                 ) : (
                   <select
@@ -1105,7 +1105,7 @@ export default function GameDetailPage() {
                       cursor: "pointer",
                     }}
                   >
-                    <option value="">Belum berteman — admin pick otomatis</option>
+                    <option value="">Not friends yet — admin picks automatically</option>
                     {gifterOptions.map((g) => (
                       <option key={g.name} value={g.name}>
                         {g.name}

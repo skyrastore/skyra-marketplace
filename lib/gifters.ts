@@ -22,8 +22,10 @@ export type GifterFetchResult =
   | { success: false; gifters: []; fetched_at: null; error: string };
 
 export async function fetchGifters(): Promise<GifterFetchResult> {
-  const url = env("APPS_SCRIPT_URL");
-  const secret = env("APPS_SCRIPT_SECRET");
+  // Trim on both so a paste with trailing whitespace/newline into Cloudflare
+  // Pages env doesn't silently become "Unauthorized" from Apps Script's side.
+  const url = env("APPS_SCRIPT_URL")?.trim();
+  const secret = env("APPS_SCRIPT_SECRET")?.trim();
   if (!url || !secret) {
     return { success: false, gifters: [], fetched_at: null, error: "APPS_SCRIPT not configured" };
   }
