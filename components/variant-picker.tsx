@@ -110,20 +110,11 @@ export function VariantPicker({
           </button>
         </div>
 
-        {/* Variants grid */}
-        <div
-          style={{
-            display: "grid",
-            // Mobile 393 viewport: effective modal grid is ~306 px wide,
-            // and clamp(100, 25vw, 190) resolves to 100 → auto-fit lays 3
-            // cols at ~93 CSS px each. 93×3 DPR = 279 actual, source is
-            // 200 → ~1.4x upscale which browser bilinear handles without
-            // the fake-detail look. Desktop: 25vw > 190 → pins to 190 →
-            // unchanged behavior.
-            gridTemplateColumns: "repeat(auto-fit, minmax(clamp(100px, 25vw, 190px), 1fr))",
-            gap: 14,
-          }}
-        >
+        {/* Variants grid — mobile forces 3 cols so each card is ~93 CSS
+            px wide (1.4x upscale on 200-source art, no pecah). Desktop
+            keeps the original auto-fit behavior. The css class carries
+            the media query since inline style can't. */}
+        <div className="var-picker-grid">
           {group.variants.map((v, i) => (
             <div
               key={v.id}
@@ -152,6 +143,17 @@ export function VariantPicker({
         .var-picker-card-wrap {
           opacity: 0;
           animation: varPickerCardIn 0.5s cubic-bezier(0.22, 1.5, 0.4, 1) forwards;
+        }
+        .var-picker-grid {
+          display: grid;
+          gap: 14px;
+          grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        }
+        @media (max-width: 500px) {
+          .var-picker-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+          }
         }
         @keyframes varPickerFade {
           from { opacity: 0; }
