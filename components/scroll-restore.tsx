@@ -62,22 +62,44 @@ export function ScrollRestore() {
     };
   }, []);
 
-  // Restore on every pathname change.
+  // Restore on every pathname change. Pages like home fetch the catalog
+  // from Supabase after mount, so scrollHeight starts small (~1000px) and
+  // grows once data lands (~11kpx). If we call scrollTo(5000) before that,
+  // Lenis clamps to maxScroll of the still-short document — leaving the
+  // user at the bottom of a collapsed page. We retry until scrollHeight
+  // can accommodate the target or 2s has passed (give up).
   useEffect(() => {
     if (typeof window === "undefined") return;
 
     const saved = sessionStorage.getItem(`scroll:${pathname}`);
     const targetY = saved !== null ? parseInt(saved, 10) : 0;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        const lenis = window.__skyraLenis;
-        if (lenis) {
-          lenis.scrollTo(targetY, { immediate: true, lock: true, force: true });
-        } else {
-          window.scrollTo({ top: targetY, left: 0, behavior: "instant" as ScrollBehavior });
-        }
-      });
-    });
+
+    const doScroll = (y: number) => {
+      const lenis = window.__skyraLenis;
+      if (lenis) lenis.scrollTo(y, { immediate: true, lock: true, force: true });
+      else window.scrollTo({ top: y, left: 0, behavior: "instant" as ScrollBehavior });
+    };
+
+    if (targetY === 0) {
+      requestAnimationFrame(() => doScroll(0));
+      return;
+    }
+
+    let attempts = 0;
+    const maxAttempts = 14;
+    let cancelled = false;
+    const tryRestore = () => {
+      if (cancelled) return;
+      attempts++;
+      const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScrollable >= targetY - 50 || attempts >= maxAttempts) {
+        doScroll(targetY);
+        return;
+      }
+      setTimeout(tryRestore, 150);
+    };
+    requestAnimationFrame(tryRestore);
+    return () => { cancelled = true; };
   }, [pathname]);
 
   return null;

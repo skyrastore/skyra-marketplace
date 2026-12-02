@@ -151,8 +151,8 @@ export function VariantPicker({
         }
         @media (max-width: 500px) {
           .var-picker-grid {
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
           }
         }
         @keyframes varPickerFade {

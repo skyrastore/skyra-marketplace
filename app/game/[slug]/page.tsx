@@ -1565,10 +1565,10 @@ export default function GameDetailPage() {
                               VA, then voucher brought price below min). */}
                           {isChannelEligible(picked, finalPrice) && (
                             <div style={{ marginTop: 10, padding: "10px 12px", background: "#f8fafc", border: "1px solid #e2e8ff", borderRadius: 10, fontSize: ".78rem", color: "var(--text-2)" }}>
-                              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                                <span>Subtotal</span>
-                                <span style={{ fontWeight: 700 }}>{fmtIDR(finalPrice)}</span>
-                              </div>
+                              {/* Subtotal already shown in the order summary
+                                  above. Avoid duplicating it here — just show
+                                  the fee and the final total so the user sees
+                                  one authoritative "Total" on the page. */}
                               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                                 <span>Admin fee ({picked.label})</span>
                                 <span style={{ fontWeight: 700 }}>+{fmtIDR(pickedFee)}</span>
