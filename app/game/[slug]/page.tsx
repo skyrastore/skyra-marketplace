@@ -260,6 +260,16 @@ export default function GameDetailPage() {
   })();
   const finalPrice = Math.max(0, subtotal - discountAmount);
 
+  // Admin fee for the currently selected DOKU channel (QRIS default).
+  // Used by the sticky pay bar so its total matches the breakdown the
+  // user sees inside the payment picker. Zero for wallet / international
+  // / unavailable channels.
+  const currentDokuChannel = DOKU_CHANNELS.find((c) => c.id === dokuChannel) ?? DOKU_CHANNELS[0];
+  const currentChannelFee = paymentMethod === "doku" && isChannelEligible(currentDokuChannel, finalPrice)
+    ? computeChannelFee(currentDokuChannel, finalPrice)
+    : 0;
+  const payableTotal = finalPrice + currentChannelFee;
+
   // Load PayPal / Wise / USD-rate settings for the payment picker.
   // Cached at module scope so the second visit is free.
   useEffect(() => {
@@ -1392,7 +1402,6 @@ export default function GameDetailPage() {
                 ...(voucherApplied
                   ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
                   : ([] as [string, string][])),
-                [t("detail.admin_fee"), "Rp 0"],
               ].map(([k, v]) => {
                 const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
                 return (
@@ -1410,11 +1419,15 @@ export default function GameDetailPage() {
                   display: "flex",
                   justifyContent: "space-between",
                   fontWeight: 800,
-                  fontSize: "1.1rem",
+                  fontSize: ".95rem",
+                  color: "var(--text-2)",
                 }}
               >
-                <span>{t("detail.total")}</span>
-                <span style={{ color: "var(--brand-primary)", fontSize: "1.3rem" }}>{fmtIDR(finalPrice)}</span>
+                <span>Subtotal</span>
+                <span style={{ color: "var(--text)" }}>{fmtIDR(finalPrice)}</span>
+              </div>
+              <div style={{ fontSize: ".72rem", color: "var(--text-dim)", marginTop: 6, textAlign: "right" }}>
+                Admin fee calculated below, after you pick a payment method.
               </div>
 
               {/* Payment Method Picker — 3 tabs: LOCAL / INTERNATIONAL /
@@ -1678,7 +1691,7 @@ export default function GameDetailPage() {
             </span>
           )}
           <div className="sticky-pay-pack">{selected?.name ?? "No package selected"}</div>
-          <div className="sticky-pay-total">{selected ? fmtIDR(finalPrice) : "—"}</div>
+          <div className="sticky-pay-total">{selected ? fmtIDR(payableTotal) : "—"}</div>
         </div>
         <button
           onClick={handlePayNow}
