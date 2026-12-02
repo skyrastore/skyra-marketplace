@@ -214,15 +214,15 @@ function Home() {
   const [loading, setLoading] = useState(true);
 
   // Show the splash once per session. Returning visitors inside the same
-  // tab skip it entirely (no flash, no delay). First-timers get an 1.8s
+  // tab skip it entirely (no flash, no delay). First-timers get a 2s
   // brand moment (CSS animation handles the 300ms fade-out starting at
-  // 1500ms; React unmounts at 1800ms).
+  // 1700ms; React unmounts at 2000ms).
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (sessionStorage.getItem("skyra_visited")) return;
     sessionStorage.setItem("skyra_visited", "1");
     setSplashShown(true);
-    const timer = setTimeout(() => setSplashShown(false), 1800);
+    const timer = setTimeout(() => setSplashShown(false), 2000);
     return () => clearTimeout(timer);
   }, []);
 
@@ -318,7 +318,7 @@ function Home() {
 
   return (
     <>
-      {/* ═══════════ SPLASH SCREEN — first visit only, 1.8s total ═════ */}
+      {/* ═══════════ SPLASH SCREEN — first visit only, 2s total ═══════ */}
       {splashShown && (
         <div className="splash">
           <div className="splash-logo-stack">
