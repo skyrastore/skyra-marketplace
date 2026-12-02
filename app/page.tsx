@@ -192,8 +192,10 @@ export default function HomePage() {
 }
 
 function Home() {
-  const [splashHide, setSplashHide] = useState(false);
-  const [isReturning, setIsReturning] = useState(false);
+  // Splash shows only on first home visit of a session. SSR starts with it
+  // hidden (no flash on refresh after the first visit) and the effect flips
+  // it on if this is genuinely the first render this session.
+  const [splashShown, setSplashShown] = useState(false);
   const [slide, setSlide] = useState(0);
   const [cat, setCat] = useState<string>("all");
   // Seed search from the ?q= query param so the nav bar's compact search
@@ -211,14 +213,16 @@ function Home() {
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Hide splash after animation + track returning visitor
+  // Show the splash once per session. Returning visitors inside the same
+  // tab skip it entirely (no flash, no delay). First-timers get a 1.2s
+  // brand moment (CSS animation handles the 300ms fade-out starting at
+  // 900ms; React unmounts at 1200ms).
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const visited = sessionStorage.getItem("skyra_visited");
-      if (visited) setIsReturning(true);
-      sessionStorage.setItem("skyra_visited", "1");
-    }
-    const timer = setTimeout(() => setSplashHide(true), 3200);
+    if (typeof window === "undefined") return;
+    if (sessionStorage.getItem("skyra_visited")) return;
+    sessionStorage.setItem("skyra_visited", "1");
+    setSplashShown(true);
+    const timer = setTimeout(() => setSplashShown(false), 1200);
     return () => clearTimeout(timer);
   }, []);
 
@@ -314,19 +318,16 @@ function Home() {
 
   return (
     <>
-      {/* ═══════════ SPLASH SCREEN ═══════════ */}
-      {!splashHide && (
+      {/* ═══════════ SPLASH SCREEN — first visit only, 1.2s total ═════ */}
+      {splashShown && (
         <div className="splash">
-          <div className="splash-grid" aria-hidden />
           <div className="splash-logo">
             <div className="splash-logo-inner">
               <img src={LOGO_URL} alt="Skyra Store" />
             </div>
           </div>
           <div className="splash-title">{t("splash.title")}</div>
-          <div className="splash-sub">
-            {isReturning ? t("splash.returning") : t("splash.new")}
-          </div>
+          <div className="splash-progress" aria-hidden />
         </div>
       )}
 

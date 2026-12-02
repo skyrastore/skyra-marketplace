@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollRestore } from "@/components/scroll-restore";
 import { Toaster } from "@/components/ui/sonner";
 import { CSButton } from "@/components/cs-button";
 import { I18nProvider } from "@/components/i18n-provider";
@@ -42,6 +43,7 @@ export default function RootLayout({
         <I18nProvider>
           <AuthProvider>
             <SmoothScroll />
+            <ScrollRestore />
             {children}
             <CSButton />
             <Toaster />

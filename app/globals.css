@@ -105,124 +105,62 @@ body{
 
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-/* ═══════════ SPLASH SCREEN ═══════════ */
+/* ═══════════ SPLASH SCREEN — 1.2s, first-visit only ═══════════
+   Kept intentionally restrained: no infinite animations (aurora, spin,
+   shimmer) because at 1200ms total the user never completes a loop. One
+   logo pop + one title slide + one progress sweep = one brand beat. */
 .splash{
   position:fixed;inset:0;z-index:9999;
-  background:#060a1f;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
-  animation:splashFadeOut .7s ease 2.3s forwards;
+  background:linear-gradient(145deg, #0b1e42 0%, #1452b4 55%, #1a52b8 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  animation:splashFadeOut .3s ease .9s forwards;
   pointer-events:none;
   overflow:hidden;
-  isolation:isolate;
-}
-.splash.hide{display:none}
-/* Layered animated aurora: two blurred color blobs drift behind everything
-   to give the flat navy more dimension. A soft radial highlight sits on top
-   so the logo + text land on a bright focal point. */
-.splash::before,
-.splash::after{
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  filter:blur(80px);
-  opacity:.55;
-  z-index:-1;
-  pointer-events:none;
-}
-.splash::before{
-  top:-20%;left:-15%;
-  width:80vmin;height:80vmin;
-  background:radial-gradient(circle,var(--brand-primary) 0%,#7b2cff 45%,transparent 70%);
-  animation:splashAuroraA 14s ease-in-out infinite;
-}
-.splash::after{
-  bottom:-25%;right:-18%;
-  width:95vmin;height:95vmin;
-  background:radial-gradient(circle,#06b6d4 0%,#ec4899 55%,transparent 72%);
-  animation:splashAuroraB 16s ease-in-out infinite;
-}
-/* Subtle starfield grid overlay — pure CSS, no JS. Tiny white dots on a
-   24px grid with varying opacity make the background feel textured rather
-   than flat. Fades out as the splash dismisses. */
-.splash::before,
-.splash::after{z-index:-2}
-.splash > .splash-grid{
-  position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:
-    radial-gradient(circle at 25% 30%, rgba(255,255,255,.4) 1px, transparent 2px),
-    radial-gradient(circle at 70% 60%, rgba(255,255,255,.3) 1px, transparent 2px),
-    radial-gradient(circle at 10% 80%, rgba(255,255,255,.35) 1px, transparent 2px),
-    radial-gradient(circle at 85% 20%, rgba(255,255,255,.3) 1px, transparent 2px),
-    radial-gradient(circle at 55% 85%, rgba(255,255,255,.25) 1px, transparent 2px);
-  background-size:240px 240px, 300px 300px, 280px 280px, 320px 320px, 260px 260px;
-  animation:splashTwinkle 6s ease-in-out infinite;
 }
 .splash-logo{
   position:relative;
-  width:148px;height:148px;
-  display:flex;align-items:center;justify-content:center;
-  animation:splashLogoFloat 4.5s ease-in-out infinite;
+  width:120px;height:120px;
 }
-/* Rotating conic halo behind the logo — light-speed vibe without needing an
-   asset. Masked to a ring so the centre stays clean for the logo itself. */
+/* Single static halo — no infinite pulse. Draws the eye without flicker. */
 .splash-logo::before{
   content:"";
-  position:absolute;inset:-18px;
+  position:absolute;inset:-28px;
   border-radius:50%;
-  background:conic-gradient(from 0deg,var(--brand-primary-light),#a855f7,#ec4899,var(--brand-primary-light));
-  animation:splashRingSpin 6s linear infinite;
-  filter:blur(2px);
-  opacity:.9;
+  background:radial-gradient(circle,rgba(74,141,255,.45) 0%,rgba(26,82,184,0) 70%);
   z-index:-1;
-  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);
-          mask:radial-gradient(circle,transparent 58%,#000 60%);
-}
-/* Pulsing glow aura */
-.splash-logo::after{
-  content:"";
-  position:absolute;inset:-30px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(123,195,255,.5) 0%,rgba(168,85,247,.25) 45%,transparent 70%);
-  z-index:-2;
-  animation:splashGlowPulse 2.8s ease-in-out infinite;
 }
 .splash-logo-inner{
-  position:relative;
-  width:140px;height:140px;border-radius:50%;overflow:hidden;
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
   background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.08));
-  padding:4px;
+  padding:3px;
   box-shadow:
-    0 20px 60px rgba(34,114,220,.55),
-    0 0 0 1px rgba(255,255,255,.28),
+    0 12px 36px rgba(34,114,220,.5),
+    0 0 0 1px rgba(255,255,255,.3),
     inset 0 1px 0 rgba(255,255,255,.4);
-  animation:splashLogoIn 1s cubic-bezier(.34,1.56,.64,1);
+  animation:splashLogoIn .4s cubic-bezier(.34,1.56,.64,1) both;
 }
 .splash-logo-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .splash-title{
   font-family:'Fredoka',system-ui,sans-serif;
-  font-size:2.4rem;font-weight:700;letter-spacing:7px;
-  background:linear-gradient(120deg,#ffffff 0%,var(--brand-primary-light) 40%,#a855f7 70%,#ffffff 100%);
-  background-size:220% auto;
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  text-shadow:0 0 40px rgba(123,195,255,.35);
-  animation:splashTextIn 1s cubic-bezier(.34,1.56,.64,1) .2s both,
-            splashTitleShimmer 4s ease-in-out .9s infinite;
+  font-size:1.6rem;font-weight:700;letter-spacing:5px;
+  color:#fff;
+  text-shadow:0 2px 16px rgba(74,141,255,.5);
+  animation:splashTextIn .35s cubic-bezier(.34,1.56,.64,1) .15s both;
 }
-.splash-sub{
-  font-size:.84rem;font-weight:800;letter-spacing:3px;
-  color:var(--ink-on-brand);
-  text-shadow:0 2px 15px rgba(123,195,255,.5);
-  animation:splashTextIn 1s cubic-bezier(.34,1.56,.64,1) .35s both;
-  display:flex;align-items:center;gap:10px;
+/* Progress hairline — a left→right sweep that gives the splash a sense of
+   forward momentum. Completes just before the fade-out starts. */
+.splash-progress{
+  width:80px;height:2px;border-radius:2px;
+  background:rgba(255,255,255,.2);
+  overflow:hidden;
 }
-.splash-sub::before,
-.splash-sub::after{
-  content:"";
-  width:28px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+.splash-progress::after{
+  content:"";display:block;
+  width:100%;height:100%;border-radius:2px;
+  background:#fff;
+  transform:translateX(-100%);
+  animation:splashProgress .7s cubic-bezier(.4,0,.2,1) .25s forwards;
 }
-.splash-tagline{display:none}
 
 /* Users who ask the OS to reduce motion get a flat splash (no entrance
    bounce, no orbital float, no aurora drift) and no hover lift on cards
@@ -246,39 +184,16 @@ body{
 }
 
 @keyframes splashLogoIn{
-  0%{opacity:0;transform:scale(.6) rotateY(-20deg)}
-  100%{opacity:1;transform:scale(1) rotateY(0deg)}
-}
-@keyframes splashLogoFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
-@keyframes splashRingSpin{
-  to{transform:rotate(360deg)}
-}
-@keyframes splashGlowPulse{
-  0%,100%{opacity:.6;transform:scale(1)}
-  50%{opacity:1;transform:scale(1.08)}
-}
-@keyframes splashAuroraA{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(70px,40px) scale(1.15)}
-}
-@keyframes splashAuroraB{
-  0%,100%{transform:translate(0,0) scale(1)}
-  50%{transform:translate(-60px,-50px) scale(1.1)}
-}
-@keyframes splashTwinkle{
-  0%,100%{opacity:.75}
-  50%{opacity:1}
+  0%{opacity:0;transform:scale(.85)}
+  100%{opacity:1;transform:scale(1)}
 }
 @keyframes splashTextIn{
-  0%{opacity:0;transform:translateY(12px)}
+  0%{opacity:0;transform:translateY(10px)}
   100%{opacity:1;transform:translateY(0)}
 }
-@keyframes splashTitleShimmer{
-  0%{background-position:0% center}
-  100%{background-position:220% center}
+@keyframes splashProgress{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(0)}
 }
 @keyframes splashFadeOut{
   to{opacity:0;visibility:hidden}
