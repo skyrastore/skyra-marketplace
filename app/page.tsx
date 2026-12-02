@@ -65,6 +65,7 @@ const VOUCHER_GROUPS: { key: string; tKey: string; Icon: LucideIcon; slugs: stri
       "app-netflix",
       "app-canva-pro",
       "app-capcut-pro",
+      "app-alight-motion",
       "voucher-bstation",
       "voucher-dramabox-voucher",
       "voucher-terabox-gift-card",
