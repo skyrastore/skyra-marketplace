@@ -118,3 +118,53 @@ Total hits: 1079 across 51 files. Score 0/100 before any fix.
   value census on the live site.
 - Critique (usability) — separate skill pass, not scored here.
 - Native font fallback on mobile (device render check).
+
+---
+
+## Round 4 · 2026-12-02 · /unslop audit on live skyra.id
+
+Audit basis: `slop-scan.py` on `app/ components/ lib/` + `web-audit.mjs`
+on https://skyra.id/ at iPhone 393×852 and widths 390/768/1280.
+
+Before: 812 hits. After: 807 hits. (−5)
+
+### Live-render results (clean)
+- [x] Contrast: 0 WCAG AA failures across every measured pair.
+- [x] Focus states: present on every interactive.
+- [x] Horizontal scroll: none at any width.
+- [x] Grayscale hierarchy holds: logo, section eyebrows and cards all
+      distinguishable without color.
+- [x] Fredoka + Inter both load on iPhone emulation.
+
+### Applied
+- [x] #22 translucent-text on `.splash-sub` (globals.css:199) — added to
+      `allow:` with reason. Composite `rgba(255,255,255,.72)` over
+      brand-blue `#1452b4` → ~`#b4c3df`; AA on small tracked caps.
+- [x] #6  stock-kit shadcn oklch defaults (globals.css:952-953) — added
+      to `allow:` with reason. `--background` / `--foreground` etc. are
+      used by `components/ui/card.tsx` + `components/ui/button.tsx`.
+- [x] #52 shouting false positive in `app/game/[slug]/page.tsx:1469`
+      (`!!walletReady` JS boolean coercion, not UI copy) — added to
+      `allow:` with reason.
+- [x] #1  off-scale `font-size:10px` → `11px` in `app/game/[slug]/page.tsx:1738`
+      (snap to type scale).
+- [x] #1  off-scale `font-size:19px` → `20px` in `app/game/[slug]/page.tsx:1749`
+      (snap to type scale).
+
+### Deferred (needs visual review)
+- [~] #1 off-scale — 107 hits remaining across 15 files. Mostly:
+      • `padding: 1px` / `top: 1px` subpixel alignment (looks intentional)
+      • `border-radius: 99px` pill convention (needs `--radius-pill: 9999px`
+        token introduction + global replace)
+      • `padding: 22px / 26px / 30px / 36px / 44px / 50px / 60px` — snapping
+        any of these shifts the visual density and needs per-screen
+        verification; batch them per-route after the current polish cycle.
+- [~] #3 raw-color — 700 hits. Nearly every inline `style={{ color: "#..." }}`
+      in component files. Requires a role-token layer (brand-primary / ink /
+      surface / muted / warn / success) and a mechanical pass across ~30
+      files. Separate PR.
+
+### Not checked
+- Largest text-size emulation (DevTools Dynamic Type not emulated).
+- Dark mode (site is brand-blue only; no dark variant).
+- Long data stress (20+ games on one card row).

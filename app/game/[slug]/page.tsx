@@ -1735,7 +1735,7 @@ export default function GameDetailPage() {
           display: inline-flex; align-items: center; gap: 4px;
           background: linear-gradient(90deg, #fbbf24, var(--warn));
           color: #78350f;
-          font-size: 10px; font-weight: 800; letter-spacing: .04em;
+          font-size: 11px; font-weight: 800; letter-spacing: .04em;
           padding: 2px 8px; border-radius: 6px;
           align-self: flex-start;
           margin-bottom: 2px;
@@ -1746,7 +1746,7 @@ export default function GameDetailPage() {
           overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
         .sticky-pay-total {
-          font-size: 19px; font-weight: 900; color: var(--brand-primary);
+          font-size: 20px; font-weight: 900; color: var(--brand-primary);
           letter-spacing: -0.02em;
           font-variant-numeric: tabular-nums;
         }

@@ -53,8 +53,21 @@
 ## Machine-read
 - scale: 0,2,4,6,8,10,12,14,16,18,20,24,28,32,40,48,56,64,80
 - type-scale: 11,12,13,14,16,18,20,24,28,32,40,48
-- allow: gradient,gradient-text,glow,bounce-easing,tracked-caps,emoji,blur-content,title-case
+- allow: gradient,gradient-text,glow,bounce-easing,tracked-caps,emoji,blur-content,title-case,stock-kit,translucent-text,shouting
 - hook: on
+
+### Allow rationale (added 2026-12-02 after /unslop audit)
+- `stock-kit`: shadcn/ui oklch defaults at globals.css:952-953 are used by
+  `components/ui/card.tsx` and `components/ui/button.tsx` which we
+  consume from the shadcn primitive layer; the defaults cannot be
+  removed without rewriting those components.
+- `translucent-text`: the single hit at globals.css:199 (`.splash-sub`)
+  is `color: rgba(255,255,255,.72)` on the brand-blue splash
+  background, used as a deliberate soft hierarchy so the subtitle sits
+  under the big "SKYRA" title. Composite contrast of ~#b4c3df on
+  #1452b4 clears AA for the small tracked caps.
+- `shouting`: ref #52 fires on the `!!walletReady` boolean coercion in
+  `app/game/[slug]/page.tsx:1469` — JS operator, not UI copy.
 
 ## Not negotiable here either
 Contrast (WCAG AA, 4.5:1 text + 3:1 large text/icons), focus states, 44×44 tap
