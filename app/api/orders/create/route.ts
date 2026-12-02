@@ -89,7 +89,7 @@ export async function POST(req: Request) {
     const emailValid = cleanEmail && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail);
 
     if (!phoneValid && !emailValid) {
-      return NextResponse.json({ error: "Isi nomor WhatsApp (min 8 digit) atau Email yang valid" }, { status: 400 });
+      return NextResponse.json({ error: "Enter a valid WhatsApp number (min 8 digits) or Email" }, { status: 400 });
     }
 
     // ─── Fetch game + product ───
@@ -238,7 +238,7 @@ export async function POST(req: Request) {
     // ─── Generate order_code ───
     const { data: codeData, error: codeErr } = await supabaseAdmin.rpc("generate_order_code");
     if (codeErr || !codeData) {
-      return NextResponse.json({ error: "Gagal generate order code" }, { status: 500 });
+      return NextResponse.json({ error: "Failed to generate order code" }, { status: 500 });
     }
     const orderCode = codeData as string;
 
@@ -290,7 +290,7 @@ export async function POST(req: Request) {
 
       if (insErr || !orderRow) {
         console.error("Insert wallet-order error:", insErr);
-        return NextResponse.json({ error: "Gagal menyimpan order" }, { status: 500 });
+        return NextResponse.json({ error: "Failed to save order" }, { status: 500 });
       }
 
       const { data: txRes, error: rpcErr } = await supabaseAdmin.rpc("apply_wallet_tx", {
@@ -438,7 +438,7 @@ export async function POST(req: Request) {
 
     if (insertErr) {
       console.error("Insert order error:", insertErr);
-      return NextResponse.json({ error: "Gagal menyimpan order" }, { status: 500 });
+      return NextResponse.json({ error: "Failed to save order" }, { status: 500 });
     }
 
     // Reserve the voucher now (set used_at) so it can't be picked twice in

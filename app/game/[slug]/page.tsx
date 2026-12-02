@@ -214,7 +214,7 @@ export default function GameDetailPage() {
         discount_type: data.discount_type,
         discount_value: data.discount_value,
         max_discount_idr: data.max_discount_idr,
-        message: data.description || "Voucher berhasil diterapkan",
+        message: data.description || "Voucher applied",
       });
     } finally {
       setVoucherChecking(false);
