@@ -34,7 +34,13 @@ type CreateOrderBody = {
   useWallet?: boolean;
   // DOKU channel id (from DOKU_CHANNELS). Required when paymentMethod === "doku".
   dokuChannel?: string;
+  // Sky-via-gift add-on: gifter opens the friendship bracket (10 candles).
+  // Server computes the price from this flag and ignores any client-supplied
+  // total.
+  addonFriendshipOpened?: boolean;
 };
+
+const SKY_GIFT_FRIENDSHIP_OPEN_IDR = 5000;
 
 export async function POST(req: Request) {
   try {
@@ -136,7 +142,13 @@ export async function POST(req: Request) {
 
     // Price per unit: VIP price when eligible, otherwise NON VIP
     const unitPrice = isVipOrder && product.price_vip_idr ? product.price_vip_idr : product.price_idr;
-    const subtotal = unitPrice * qty;
+    // Sky-via-gift add-on surcharge. Only honoured for sky-via-gift so the
+    // flag silently no-ops if a non-gift client sends it.
+    const addonFriendship =
+      game.slug === "sky-via-gift" && body.addonFriendshipOpened === true
+        ? SKY_GIFT_FRIENDSHIP_OPEN_IDR
+        : 0;
+    const subtotal = unitPrice * qty + addonFriendship;
 
     // ─── Regular voucher (non-VIP). Skip if VIP already applied — stacking
     // regular voucher ON TOP of VIP rate is a loss leader we don't want. ───
@@ -216,6 +228,10 @@ export async function POST(req: Request) {
         } else {
           extraCustom.needs_admin_pick = true;
         }
+      }
+      if (addonFriendship > 0) {
+        extraCustom.addon_friendship_opened = true;
+        extraCustom.addon_friendship_price_idr = addonFriendship;
       }
     }
 

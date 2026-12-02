@@ -133,6 +133,11 @@ export default function GameDetailPage() {
   // it rides along with the existing checkout payload.
   const [gifterOptions, setGifterOptions] = useState<{ name: string; sisa_usd: number }[]>([]);
   const [gifterLoading, setGifterLoading] = useState(false);
+  // Sky-via-gift add-on: gifter opens the friendship bracket (10 candles),
+  // so the buyer doesn't have to burn their own. +Rp 5,000. Server
+  // re-computes the price with the same flag, never trusting the client's
+  // total.
+  const [addonFriendshipOpened, setAddonFriendshipOpened] = useState(false);
 
   const ADMIN_WA = "6285183346300";
 
@@ -226,7 +231,12 @@ export default function GameDetailPage() {
   const effectivePriceOf = (p: Product) => (isVipEligibleGame && p.price_vip_idr ? p.price_vip_idr : p.price_idr);
 
   const selectedPrice = selected ? effectivePriceOf(selected) : 0;
-  const subtotal = selected ? selectedPrice * effectiveQty : 0;
+  // Server-side constant mirror — keep in sync with the backend's addon table.
+  // Only applies when the game is sky-via-gift AND the buyer ticked the box.
+  const SKY_GIFT_FRIENDSHIP_OPEN_IDR = 5000;
+  const addonFriendshipPrice =
+    game?.slug === "sky-via-gift" && addonFriendshipOpened ? SKY_GIFT_FRIENDSHIP_OPEN_IDR : 0;
+  const subtotal = (selected ? selectedPrice * effectiveQty : 0) + addonFriendshipPrice;
 
   // VIP savings = selisih NON VIP vs VIP. Hanya ditampilkan di summary kalau
   // user VIP eligible untuk game ini dan produk ini punya price_vip_idr yang
@@ -414,6 +424,7 @@ export default function GameDetailPage() {
           qty: effectiveQty,
           paymentMethod,
           dokuChannel: paymentMethod === "doku" ? dokuChannel : undefined,
+          addonFriendshipOpened: game?.slug === "sky-via-gift" ? addonFriendshipOpened : undefined,
         }),
       });
 
@@ -1113,6 +1124,43 @@ export default function GameDetailPage() {
                     ))}
                   </select>
                 )}
+
+                {/* Friendship-opening add-on. In Sky the bracket costs 10
+                    candles to unlock from either side. Buyers who don't want
+                    to burn their own candles pay Rp 5k and the gifter opens
+                    it. The server re-checks the price with the same flag, so
+                    this checkbox can't be gamed from devtools. */}
+                <label
+                  style={{
+                    marginTop: 14,
+                    padding: "12px 14px",
+                    borderRadius: 10,
+                    background: addonFriendshipOpened ? "#eef4ff" : "#f8fafc",
+                    border: addonFriendshipOpened
+                      ? "1.5px solid rgba(37,99,235,.5)"
+                      : "1px solid #e2e8ff",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 10,
+                    cursor: "pointer",
+                    userSelect: "none",
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={addonFriendshipOpened}
+                    onChange={(e) => setAddonFriendshipOpened(e.target.checked)}
+                    style={{ marginTop: 3, accentColor: "var(--brand-primary)", cursor: "pointer" }}
+                  />
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: ".86rem", fontWeight: 700, color: "var(--text)" }}>
+                      Gifter opens the friendship (+Rp 5,000)
+                    </div>
+                    <div style={{ fontSize: ".75rem", color: "var(--text-2)", marginTop: 3, lineHeight: 1.45 }}>
+                      Costs the gifter 10 candles to unlock the friendship bracket. Pick this if you don't want to spend your own candles.
+                    </div>
+                  </div>
+                </label>
               </div>
             )}
 
