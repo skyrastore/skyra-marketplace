@@ -105,7 +105,7 @@ body{
 
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 
-/* ═══════════ SPLASH SCREEN — 2s, first-visit only ═══════════
+/* ═══════════ SPLASH SCREEN — 3s, first-visit only ═══════════
    Composition layers: radial focal on bg + noise grain, logo with two
    out-of-phase ping ripples + diagonal shine sweep, big "SKYRA" display
    + tracked subtitle, three pulsing dots. One brand beat per layer,
@@ -116,7 +116,7 @@ body{
     radial-gradient(1000px 500px at 50% 40%, rgba(74,141,255,.35) 0%, rgba(11,30,66,0) 65%),
     linear-gradient(145deg, #0b1e42 0%, #1452b4 55%, #1a52b8 100%);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-  animation:splashFadeOut .3s ease 1.7s forwards;
+  animation:splashFadeOut .3s ease 2.7s forwards;
   pointer-events:none;
   overflow:hidden;
   isolation:isolate;
