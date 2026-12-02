@@ -1372,13 +1372,12 @@ export default function GameDetailPage() {
                     })()}
 
                     {activeTab === "international" && (() => {
-                      // Letter-mark badges for PayPal / Wise — official SVG
-                      // assets can swap into /public/payment/ later; the
-                      // coloured badge keeps the stacked list visually
-                      // aligned with the DOKU logos above.
-                      const intlOptions: { id: "paypal" | "wise"; label: string; badge: { bg: string; fg: string; text: string }; fee: string }[] = [
-                        { id: "paypal", label: "PayPal", badge: { bg: "#003087", fg: "#ffc439", text: "PP" }, fee: fmtUSD(paypal.total) },
-                        { id: "wise",   label: "Wise / Bank Transfer", badge: { bg: "#163300", fg: "#9fe870", text: "W" }, fee: fmtIDR(finalPrice) },
+                      // Brand logos from /public/payment/. Rendered at 40x24
+                      // with object-fit: contain so landscape (wise) and
+                      // square-vertical (paypal) layouts both look balanced.
+                      const intlOptions: { id: "paypal" | "wise"; label: string; icon: string; fee: string }[] = [
+                        { id: "paypal", label: "PayPal", icon: "/payment/paypal.png", fee: fmtUSD(paypal.total) },
+                        { id: "wise",   label: "Wise / Bank Transfer", icon: "/payment/wise.png", fee: fmtIDR(finalPrice) },
                       ];
                       return (
                         <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 6 }}>
@@ -1401,9 +1400,8 @@ export default function GameDetailPage() {
                                   gap: 12,
                                 }}
                               >
-                                <span style={{ width: 40, height: 24, borderRadius: 4, background: o.badge.bg, color: o.badge.fg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: ".72rem", flexShrink: 0 }}>
-                                  {o.badge.text}
-                                </span>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={o.icon} alt={o.label} style={{ width: 40, height: 24, objectFit: "contain", flexShrink: 0 }} />
                                 <span style={{ flex: 1, textAlign: "left", fontSize: ".86rem", fontWeight: 700, color: "#1e293b" }}>{o.label}</span>
                                 <span style={{ fontSize: ".78rem", fontWeight: 800, color: "#1a52b8", whiteSpace: "nowrap" }}>{o.fee}</span>
                               </button>
