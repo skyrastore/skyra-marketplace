@@ -114,11 +114,13 @@ export function VariantPicker({
         <div
           style={{
             display: "grid",
-            // Mobile: clamp(110, 30vw, 190) → ~3 cols on 393 viewport so the
-            // 200×200 UniPlay source doesn't upscale past ~1.7x (versus 2.5x
-            // at the old 1-col mobile layout where the image looked pecah).
-            // Desktop: 30vw > 190, so clamp pins to 190 → unchanged behavior.
-            gridTemplateColumns: "repeat(auto-fit, minmax(clamp(110px, 30vw, 190px), 1fr))",
+            // Mobile 393 viewport: effective modal grid is ~306 px wide,
+            // and clamp(100, 25vw, 190) resolves to 100 → auto-fit lays 3
+            // cols at ~93 CSS px each. 93×3 DPR = 279 actual, source is
+            // 200 → ~1.4x upscale which browser bilinear handles without
+            // the fake-detail look. Desktop: 25vw > 190 → pins to 190 →
+            // unchanged behavior.
+            gridTemplateColumns: "repeat(auto-fit, minmax(clamp(100px, 25vw, 190px), 1fr))",
             gap: 14,
           }}
         >
