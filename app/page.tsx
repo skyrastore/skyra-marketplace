@@ -214,15 +214,15 @@ function Home() {
   const [loading, setLoading] = useState(true);
 
   // Show the splash once per session. Returning visitors inside the same
-  // tab skip it entirely (no flash, no delay). First-timers get a 1.2s
+  // tab skip it entirely (no flash, no delay). First-timers get an 1.8s
   // brand moment (CSS animation handles the 300ms fade-out starting at
-  // 900ms; React unmounts at 1200ms).
+  // 1500ms; React unmounts at 1800ms).
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (sessionStorage.getItem("skyra_visited")) return;
     sessionStorage.setItem("skyra_visited", "1");
     setSplashShown(true);
-    const timer = setTimeout(() => setSplashShown(false), 1200);
+    const timer = setTimeout(() => setSplashShown(false), 1800);
     return () => clearTimeout(timer);
   }, []);
 
@@ -318,16 +318,22 @@ function Home() {
 
   return (
     <>
-      {/* ═══════════ SPLASH SCREEN — first visit only, 1.2s total ═════ */}
+      {/* ═══════════ SPLASH SCREEN — first visit only, 1.8s total ═════ */}
       {splashShown && (
         <div className="splash">
-          <div className="splash-logo">
+          <div className="splash-logo-stack">
+            <span className="splash-ping" aria-hidden />
             <div className="splash-logo-inner">
               <img src={LOGO_URL} alt="Skyra Store" />
             </div>
           </div>
-          <div className="splash-title">{t("splash.title")}</div>
-          <div className="splash-progress" aria-hidden />
+          <div className="splash-text">
+            <div className="splash-title">SKYRA</div>
+            <div className="splash-sub">Game Top-Up Marketplace</div>
+          </div>
+          <div className="splash-dots" aria-hidden>
+            <span /><span /><span />
+          </div>
         </div>
       )}
 
