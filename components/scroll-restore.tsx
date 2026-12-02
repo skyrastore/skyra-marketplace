@@ -26,23 +26,39 @@ export function ScrollRestore() {
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
 
-  // Attach the scroll listener once for the whole app lifetime.
+  // Attach the scroll listener once for the whole app lifetime. Lenis
+  // doesn't dispatch native window 'scroll' events (verified: handler
+  // never fired on wheel/touch/programmatic scroll), so we subscribe to
+  // Lenis's own emitter and fall back to window scroll if Lenis isn't up
+  // yet. SmoothScroll mounts before ScrollRestore in layout.tsx so by the
+  // time this effect runs __skyraLenis is already set; the window fallback
+  // is for robustness and dev reloads.
   useEffect(() => {
     if (typeof window === "undefined") return;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
     let ticking = false;
-    const onScroll = () => {
+    const save = (y: number) => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        sessionStorage.setItem(`scroll:${pathnameRef.current}`, String(window.scrollY));
+        sessionStorage.setItem(`scroll:${pathnameRef.current}`, String(y));
         ticking = false;
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const lenis = window.__skyraLenis;
+    if (lenis) {
+      const onLenisScroll = (e: { scroll: number }) => save(e.scroll);
+      lenis.on("scroll", onLenisScroll);
+      return () => {
+        lenis.off("scroll", onLenisScroll);
+      };
+    }
+    const onWindowScroll = () => save(window.scrollY);
+    window.addEventListener("scroll", onWindowScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onWindowScroll);
     };
   }, []);
 
