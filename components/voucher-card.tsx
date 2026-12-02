@@ -152,7 +152,7 @@ export function VoucherCard({
         }}
       >
         <div style={{ fontSize: ".72rem", color: "#64748b", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
-          <Clock size={12} /> {validUntil ? `Berlaku s/d ${validUntil}` : "Tanpa batas waktu"}
+          <Clock size={12} /> {validUntil ? `Valid until ${validUntil}` : "No expiry"}
         </div>
         {status === "available" && onClaim ? (
           <button
