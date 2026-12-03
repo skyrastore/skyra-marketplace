@@ -134,16 +134,18 @@ export async function createCheckoutSession(input: DokuCheckoutInput): Promise<D
     },
     payment: {
       payment_due_date: input.expiryMinutes || 60,
-      // Lock the hosted checkout to the single method picked in Skyra UI.
-      // Without this, buyer could swap to a VA on DOKU's page while we
-      // already charged them the QRIS fee — merchant eats the difference.
-      // The 502 that forced this off earlier was traced to the Mandiri
-      // enum spelling (we sent VIRTUAL_ACCOUNT_MANDIRI, DOKU wants
-      // VIRTUAL_ACCOUNT_BANK_MANDIRI). DOKU_CHANNELS now stores DOKU's
-      // canonical form for every row.
-      ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
-        ? { payment_method_types: input.paymentMethodTypes }
-        : {}),
+      // payment_method_types filter temporarily off after a prod retry
+      // still failed the create request. Enum names on the request body
+      // appear to need per-acquirer verification against the live DOKU
+      // dashboard that sandbox docs don't cover. Safety nets that cover
+      // the gap in the meantime: (a) webhook recomputes admin_fee_idr
+      // from the channel DOKU actually settled on, so sheet laba is
+      // never silently inflated; (b) custom_data.__fee_drift breadcrumb
+      // flags an order when buyer did swap. Picking this back up once
+      // production env is live (see NEXT_PUBLIC_DOKU_ENV todo).
+      // ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
+      //   ? { payment_method_types: input.paymentMethodTypes }
+      //   : {}),
     },
   };
   if (input.callbackUrl) {
