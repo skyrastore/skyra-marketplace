@@ -83,6 +83,7 @@ function FaqContent() {
         <li><strong>Direct Top-Up (most games):</strong> only your public Account ID (and Server / Zone where required). <strong>Password is not requested and should never be shared.</strong></li>
         <li><strong>Voucher &amp; Gift Code products:</strong> we deliver a code that you redeem yourself. Nothing on your account is touched.</li>
         <li><strong>Sky via Gift:</strong> the gift is sent to your in-game friend list. Only your public in-game name is required.</li>
+        <li><strong>Top-Up via Login (Sky via Login, Heartopia 1, Roblox Login):</strong> login details are required to process the purchase, submitted only through the order form and deleted after the order is completed. Please change your password afterwards.</li>
         <li><strong>Boosting / Specialty services:</strong> login details are required for the duration of the service and only through a dedicated secure handover channel. These services are opt-in and clearly labelled on the product page. Change your password immediately after the service is completed.</li>
       </ul>
       <p>
