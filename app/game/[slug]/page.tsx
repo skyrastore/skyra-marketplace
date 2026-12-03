@@ -124,7 +124,12 @@ export default function GameDetailPage() {
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const [claimedVouchers, setClaimedVouchers] = useState<ClaimedVoucher[]>([]);
   const [paymentMethod, setPaymentMethod] = useState<"doku" | "wallet" | "paypal" | "wise">("doku");
-  const [dokuChannel, setDokuChannel] = useState<string>("QRIS");
+  // Empty initial so the summary / total stays hidden until the user has
+  // actively picked a channel. (Was "QRIS" default — Hera flagged that it
+  // made the summary appear before any choice, and when the user ended up
+  // switching channels on the DOKU-hosted page the recorded fee drifted
+  // from reality. See the notification webhook's admin_fee recompute.)
+  const [dokuChannel, setDokuChannel] = useState<string>("");
   const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
   // Inline validation flip: stays false until the first Pay attempt, then
@@ -286,15 +291,26 @@ export default function GameDetailPage() {
   })();
   const finalPrice = Math.max(0, subtotal - discountAmount);
 
-  // Admin fee for the currently selected DOKU channel (QRIS default).
-  // Used by the sticky pay bar so its total matches the breakdown the
-  // user sees inside the payment picker. Zero for wallet / international
-  // / unavailable channels.
-  const currentDokuChannel = DOKU_CHANNELS.find((c) => c.id === dokuChannel) ?? DOKU_CHANNELS[0];
-  const currentChannelFee = paymentMethod === "doku" && isChannelEligible(currentDokuChannel, finalPrice)
+  // Admin fee for the currently selected DOKU channel (empty until user
+  // actively picks one — summary and pay total stay hidden before that).
+  // Used by the summary + sticky pay bar so their totals match the
+  // breakdown. Zero for wallet / international / unpicked / ineligible.
+  const currentDokuChannel = dokuChannel ? DOKU_CHANNELS.find((c) => c.id === dokuChannel) : undefined;
+  const currentChannelFee = paymentMethod === "doku" && currentDokuChannel && isChannelEligible(currentDokuChannel, finalPrice)
     ? computeChannelFee(currentDokuChannel, finalPrice)
     : 0;
   const payableTotal = finalPrice + currentChannelFee;
+  // "The user has actively chosen a payment path." Drives summary visibility
+  // and the mobile sticky bar's enabled state. DOKU requires an explicit
+  // channel click; the other paths resolve once the tab is picked.
+  const walletBalanceRef = typeof walletBalance === "number" ? walletBalance : null;
+  const paymentPicked =
+    !!selected && (
+      (paymentMethod === "doku" && !!dokuChannel) ||
+      (paymentMethod === "wallet" && walletBalanceRef !== null && walletBalanceRef >= finalPrice) ||
+      paymentMethod === "paypal" ||
+      paymentMethod === "wise"
+    );
 
   // Load PayPal / Wise / USD-rate settings for the payment picker.
   // Cached at module scope so the second visit is free.
@@ -444,6 +460,10 @@ export default function GameDetailPage() {
         return f.pattern_message || `${resolveLabel(f)}: invalid format`;
       }
     }
+    // Payment method / channel must be an active pick — the summary + total
+    // only render after this is true, and we don't want Pay to no-op if the
+    // user hits it from the sticky bar before clicking a channel.
+    if (paymentMethod === "doku" && !dokuChannel) return "Please pick a payment channel";
     return null;
   };
 
@@ -1494,10 +1514,15 @@ export default function GameDetailPage() {
             </div>
           </div>
 
-          {/* Summary + pay button: always visible. Empty slots show "—" when
-              the user hasn't picked a package. Inline validation fires on
-              Pay click if required fields are blank, instead of hiding the
-              summary altogether. */}
+          {/* Payment first, summary last. Hera reported the old layout
+              (summary on top, picker below) misled users: they'd see a
+              finalized-looking total before touching the payment picker,
+              and if they later switched methods on the DOKU-hosted page
+              the recorded admin_fee drifted from reality (the webhook
+              now recomputes it from the channel DOKU actually settles).
+              The new order forces an explicit channel click before any
+              total renders, and the summary that follows carries the
+              fee for *that* channel. */}
           <div
               style={{
                 padding: 22,
@@ -1510,53 +1535,8 @@ export default function GameDetailPage() {
               }}
             >
               <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1rem", marginBottom: 14 }}>
-                <ClipboardList size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> {t("detail.summary")}
+                <CreditCard size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> Payment Method
               </h3>
-              {[
-                [t("detail.game"), game.name.split(":")[0]],
-                [t("detail.package"), selected?.name || "—"],
-                ...(isManualProduct
-                  ? ([
-                      [t("detail.qty_label"), `${qty}×`],
-                      [t("detail.subtotal"), fmtIDR(vipSaving > 0 ? subtotalNonVip : subtotalBase)],
-                    ] as [string, string][])
-                  : ([[t("detail.price"), selected ? fmtIDR(vipSaving > 0 ? subtotalNonVip : selectedPrice) : "Rp 0"]] as [string, string][])),
-                ...(vipSaving > 0
-                  ? ([[`VIP discount (${vip?.voucherCode})`, `-${fmtIDR(vipSaving)}`]] as [string, string][])
-                  : ([] as [string, string][])),
-                ...(addonFriendshipPrice > 0
-                  ? ([["Gifter opens friendship", `+${fmtIDR(addonFriendshipPrice)}`]] as [string, string][])
-                  : ([] as [string, string][])),
-                ...(voucherApplied
-                  ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
-                  : ([] as [string, string][])),
-              ].map(([k, v]) => {
-                const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
-                return (
-                  <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", fontSize: ".86rem", fontWeight: 700, color: "var(--text-2)" }}>
-                    <span>{k}</span>
-                    <span style={{ color: isDiscount ? "var(--success)" : "var(--text)", fontWeight: 800 }}>{v}</span>
-                  </div>
-                );
-              })}
-              <div
-                style={{
-                  borderTop: "1px solid #e2e8ff",
-                  marginTop: 8,
-                  paddingTop: 14,
-                  display: "flex",
-                  justifyContent: "space-between",
-                  fontWeight: 800,
-                  fontSize: ".95rem",
-                  color: "var(--text-2)",
-                }}
-              >
-                <span>Subtotal</span>
-                <span style={{ color: "var(--text)" }}>{fmtIDR(finalPrice)}</span>
-              </div>
-              <div style={{ fontSize: ".72rem", color: "var(--text-dim)", marginTop: 6, textAlign: "right" }}>
-                Admin fee calculated below, after you pick a payment method.
-              </div>
 
               {/* Payment Method Picker — 3 tabs: LOCAL / INTERNATIONAL /
                   WALLET. LOCAL = DOKU auto-checkout (QRIS, VA, E-wallet, CC);
@@ -1611,9 +1591,6 @@ export default function GameDetailPage() {
                     </div>
 
                     {activeTab === "local" && (() => {
-                      const picked = DOKU_CHANNELS.find((c) => c.id === dokuChannel) ?? DOKU_CHANNELS[0];
-                      const pickedFee = isChannelEligible(picked, finalPrice) ? computeChannelFee(picked, finalPrice) : 0;
-                      const pickedTotal = finalPrice + pickedFee;
                       return (
                         <div style={{ marginTop: 10 }}>
                           {/* Grouped radio list: E-Wallet/QRIS vs Virtual
@@ -1688,25 +1665,10 @@ export default function GameDetailPage() {
                               );
                             })}
                           </div>
-                          {/* Fee breakdown for picked channel. Hidden when the
-                              picked tile is ineligible (edge: customer chose
-                              VA, then voucher brought price below min). */}
-                          {isChannelEligible(picked, finalPrice) && (
-                            <div style={{ marginTop: 10, padding: "10px 12px", background: "#f8fafc", border: "1px solid #e2e8ff", borderRadius: 10, fontSize: ".78rem", color: "var(--text-2)" }}>
-                              {/* Subtotal already shown in the order summary
-                                  above. Avoid duplicating it here — just show
-                                  the fee and the final total so the user sees
-                                  one authoritative "Total" on the page. */}
-                              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-                                <span>Admin fee ({picked.label})</span>
-                                <span style={{ fontWeight: 700 }}>+{fmtIDR(pickedFee)}</span>
-                              </div>
-                              <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 6, borderTop: "1px dashed #cbd5e1", fontSize: ".86rem" }}>
-                                <span style={{ fontWeight: 800, color: "var(--text)" }}>Total</span>
-                                <span style={{ fontWeight: 900, color: "#1a52b8" }}>{fmtIDR(pickedTotal)}</span>
-                              </div>
-                            </div>
-                          )}
+                          {/* Fee + total now live in the Order Summary below,
+                              revealed by paymentPicked once an eligible
+                              channel is clicked. One authoritative "Total"
+                              on the page beats a second one here. */}
                         </div>
                       );
                     })()}
@@ -1768,6 +1730,67 @@ export default function GameDetailPage() {
                   </div>
                 );
               })()}
+
+              {/* Order Summary — shown only after an explicit payment pick.
+                  Carries the fee for the picked channel and the single
+                  authoritative Total. Before a pick, a light prompt row
+                  takes its place so the card doesn't collapse. */}
+              {paymentPicked ? (
+                <div style={{ marginTop: 18, paddingTop: 18, borderTop: "1px solid #e2e8ff" }}>
+                  <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1rem", marginBottom: 14 }}>
+                    <ClipboardList size={14} style={{ display: "inline", verticalAlign: "-2px", marginRight: 4 }} /> {t("detail.summary")}
+                  </h3>
+                  {[
+                    [t("detail.game"), game.name.split(":")[0]],
+                    [t("detail.package"), selected?.name || "—"],
+                    ...(isManualProduct
+                      ? ([
+                          [t("detail.qty_label"), `${qty}×`],
+                          [t("detail.subtotal"), fmtIDR(vipSaving > 0 ? subtotalNonVip : subtotalBase)],
+                        ] as [string, string][])
+                      : ([[t("detail.price"), selected ? fmtIDR(vipSaving > 0 ? subtotalNonVip : selectedPrice) : "Rp 0"]] as [string, string][])),
+                    ...(vipSaving > 0
+                      ? ([[`VIP discount (${vip?.voucherCode})`, `-${fmtIDR(vipSaving)}`]] as [string, string][])
+                      : ([] as [string, string][])),
+                    ...(addonFriendshipPrice > 0
+                      ? ([["Gifter opens friendship", `+${fmtIDR(addonFriendshipPrice)}`]] as [string, string][])
+                      : ([] as [string, string][])),
+                    ...(voucherApplied
+                      ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
+                      : ([] as [string, string][])),
+                    ...(paymentMethod === "doku" && currentDokuChannel && currentChannelFee > 0
+                      ? ([[`Admin fee (${currentDokuChannel.label})`, `+${fmtIDR(currentChannelFee)}`]] as [string, string][])
+                      : ([] as [string, string][])),
+                  ].map(([k, v]) => {
+                    const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
+                    return (
+                      <div key={k} style={{ display: "flex", justifyContent: "space-between", padding: "7px 0", fontSize: ".86rem", fontWeight: 700, color: "var(--text-2)" }}>
+                        <span>{k}</span>
+                        <span style={{ color: isDiscount ? "var(--success)" : "var(--text)", fontWeight: 800 }}>{v}</span>
+                      </div>
+                    );
+                  })}
+                  <div
+                    style={{
+                      borderTop: "1px solid #e2e8ff",
+                      marginTop: 8,
+                      paddingTop: 14,
+                      display: "flex",
+                      justifyContent: "space-between",
+                      fontWeight: 900,
+                      fontSize: "1rem",
+                      color: "var(--text-2)",
+                    }}
+                  >
+                    <span>{t("detail.total")}</span>
+                    <span style={{ color: "#1a52b8" }}>{fmtIDR(payableTotal)}</span>
+                  </div>
+                </div>
+              ) : (
+                <div style={{ marginTop: 16, padding: "12px 14px", borderRadius: 10, background: "#f8fafc", border: "1px dashed #c7d4f0", fontSize: ".78rem", color: "var(--text-mute)", fontWeight: 600, textAlign: "center" }}>
+                  Pick a payment method above to see the total.
+                </div>
+              )}
 
               {/* Primary: pay button (DOKU Checkout or Wallet). Always
                   clickable; validateInputs + inline errors handle the
@@ -1838,7 +1861,9 @@ export default function GameDetailPage() {
             </span>
           )}
           <div className="sticky-pay-pack">{selected?.name ?? "No package selected"}</div>
-          <div className="sticky-pay-total">{selected ? fmtIDR(payableTotal) : "—"}</div>
+          <div className="sticky-pay-total">
+            {paymentPicked ? fmtIDR(payableTotal) : (selected ? "Pick method →" : "—")}
+          </div>
         </div>
         <button
           onClick={handlePayNow}

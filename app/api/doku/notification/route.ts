@@ -12,6 +12,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { verifyNotificationSignature, mapDokuStatus, labelForDokuChannel } from "@/lib/doku";
+import { channelFromDokuId, computeChannelFee } from "@/lib/doku-channels";
 
 export const runtime = "edge";
 
@@ -71,9 +72,11 @@ export async function POST(req: Request) {
     // custom_data + game_slug let us backfill friend_added_at / scheduled_send_at
     // the moment a sky-via-gift order flips to paid — but only for buyers who
     // used the "sudah berteman dgn X" preselect path (they skip the 72h wait).
+    // subtotal_idr + doku_channel + admin_fee_idr feed the fee-drift recompute
+    // below so the row we write always reflects the channel DOKU settled on.
     const { data: order, error: fetchErr } = await supabaseAdmin
       .from("orders")
-      .select("id, status, order_code, game_slug, custom_data")
+      .select("id, status, order_code, game_slug, custom_data, subtotal_idr, doku_channel, admin_fee_idr, voucher_discount_idr")
       .eq("order_code", invoiceNumber)
       .single();
 
@@ -87,7 +90,23 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, info: "already fulfilled" });
     }
 
-    const channelLabel = labelForDokuChannel(payload.channel?.id || "");
+    const actualDokuId = payload.channel?.id || "";
+    const channelLabel = labelForDokuChannel(actualDokuId);
+
+    // ─── Channel-drift recompute ───
+    // DOKU's hosted checkout page lets the buyer swap payment methods even
+    // after they picked one in our UI. If they do, the fee we originally
+    // quoted stops matching what DOKU charges us on settlement. Recompute
+    // admin_fee_idr from the channel DOKU actually used so laba in the
+    // sheet is accurate and we don't eat a silent loss.
+    const actualChannel = channelFromDokuId(actualDokuId);
+    let recomputedFee: number | null = null;
+    let recomputedChannelId: string | null = null;
+    if (actualChannel && typeof order.subtotal_idr === "number") {
+      const baseIdr = Math.max(0, Number(order.subtotal_idr) - Number(order.voucher_discount_idr || 0));
+      recomputedFee = computeChannelFee(actualChannel, baseIdr);
+      recomputedChannelId = actualChannel.id;
+    }
 
     // We keep the midtrans_* column names to avoid a schema migration during
     // the gateway swap. They now carry DOKU values — see lib/doku.ts for the
@@ -98,6 +117,33 @@ export async function POST(req: Request) {
       payment_channel: channelLabel,
       midtrans_raw: payload,
     };
+
+    if (recomputedChannelId && recomputedFee !== null) {
+      // Only overwrite when the channel actually changed, or the quoted
+      // fee differs. Skipping no-op updates keeps the audit cleaner.
+      const changedChannel = order.doku_channel !== recomputedChannelId;
+      const changedFee = Number(order.admin_fee_idr || 0) !== recomputedFee;
+      if (changedChannel || changedFee) {
+        updates.doku_channel = recomputedChannelId;
+        updates.admin_fee_idr = recomputedFee;
+        if (changedChannel) {
+          console.warn(
+            `DOKU channel drift on ${order.order_code}: ` +
+              `quoted=${order.doku_channel} (fee ${order.admin_fee_idr}) → ` +
+              `actual=${recomputedChannelId} (fee ${recomputedFee})`
+          );
+        }
+      }
+    } else if (actualDokuId && !actualChannel) {
+      // DOKU reported a channel we don't have in DOKU_CHANNELS (CC, OTC,
+      // PayLater — none are exposed in Skyra UI, but the hosted page might
+      // still show them if a prior merchant config enabled them). Log it so
+      // the pricing table can grow; don't clobber the admin_fee we quoted.
+      console.warn(
+        `DOKU returned unmapped channel '${actualDokuId}' for ${order.order_code} ` +
+          `— keeping quoted admin_fee=${order.admin_fee_idr}`
+      );
+    }
 
     if (newStatus === "paid") {
       const paidAt = new Date().toISOString();
