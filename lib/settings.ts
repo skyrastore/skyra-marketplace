@@ -8,7 +8,15 @@ export type SettingKey =
   | "wise_name"
   | "wise_bank"
   | "wise_account"
-  | "usd_rate";
+  | "usd_rate"
+  // Which payment gateway /api/orders/create routes new "pay with gateway"
+  // picks through. "doku" keeps the current edge-direct flow; "ipaymu"
+  // routes through the VPS bridge (IP-whitelisted at iPaymu) and settles
+  // via the webhook on /ipaymu/notify. Flipping this row is the entire
+  // gateway switch — no deploy.
+  | "active_payment_gateway";
+
+export type ActiveGateway = "doku" | "ipaymu";
 
 type SettingsMap = Partial<Record<SettingKey, string>>;
 
@@ -60,4 +68,12 @@ export function computePayPalAmount(
 // UI never does ad-hoc Number().toFixed scattered in JSX.
 export function fmtUSD(n: number): string {
   return `$${n.toFixed(2)}`;
+}
+
+// Pick the gateway /api/orders/create should route a "pay with gateway"
+// order through. Falls back to DOKU when the row is missing or carries an
+// unexpected value, so a bad Settings edit cannot brick checkout.
+export function resolveActiveGateway(settings: SettingsMap): ActiveGateway {
+  const raw = (settings.active_payment_gateway || "").trim().toLowerCase();
+  return raw === "ipaymu" ? "ipaymu" : "doku";
 }

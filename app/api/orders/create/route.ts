@@ -14,6 +14,12 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { createCheckoutSession } from "@/lib/doku";
 import { findChannel, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
+import {
+  findIpaymuChannel,
+  computeIpaymuFee,
+  isIpaymuChannelEligible,
+} from "@/lib/ipaymu-channels";
+import { bridgeCreatePayment } from "@/lib/gateway-bridge";
 import { env } from "@/lib/env";
 import { fetchGifters, pickGifter } from "@/lib/gifters";
 
@@ -32,8 +38,14 @@ type CreateOrderBody = {
   // `useWallet: true` — kept as an alias for `paymentMethod: "wallet"`.
   paymentMethod?: "doku" | "wallet" | "paypal" | "wise";
   useWallet?: boolean;
-  // DOKU channel id (from DOKU_CHANNELS). Required when paymentMethod === "doku".
+  // DOKU channel id (from DOKU_CHANNELS). Required when paymentMethod === "doku"
+  // AND Settings.active_payment_gateway = "doku".
   dokuChannel?: string;
+  // iPaymu channel id (from IPAYMU_CHANNELS). Required when paymentMethod === "doku"
+  // AND Settings.active_payment_gateway = "ipaymu". The paymentMethod field
+  // stays "doku" so older clients don't break; the gateway switch is driven
+  // server-side by Settings, not by the client.
+  ipaymuChannel?: string;
   // Sky-via-gift add-on: gifter opens the friendship bracket (10 candles).
   // Server computes the price from this flag and ignores any client-supplied
   // total.
@@ -376,7 +388,111 @@ export async function POST(req: Request) {
       });
     }
 
-    // ═══ BRANCH C: DOKU Checkout ═══
+    // ═══ BRANCH C: Gateway Checkout (DOKU or iPaymu) ═══
+    // Which gateway is live is driven by Settings.active_payment_gateway so
+    // we can switch without a deploy — flip the row, next order goes through
+    // the other acquirer. The paymentMethod field stays "doku" on the wire
+    // for backwards compatibility with older clients; the branch below is
+    // what actually decides.
+    const { data: gwRow } = await supabaseAdmin
+      .from("settings")
+      .select("value")
+      .eq("key", "active_payment_gateway")
+      .maybeSingle();
+    const activeGateway = ((gwRow?.value || "").trim().toLowerCase() === "ipaymu")
+      ? "ipaymu"
+      : "doku";
+
+    if (activeGateway === "ipaymu") {
+      // ─── iPaymu path (edge → VPS bridge → iPaymu API) ───
+      if (!body.ipaymuChannel) {
+        return NextResponse.json({ error: "Choose a payment channel first" }, { status: 400 });
+      }
+      const ipCh = findIpaymuChannel(body.ipaymuChannel);
+      if (!ipCh) {
+        return NextResponse.json({ error: `Unknown payment channel: ${body.ipaymuChannel}` }, { status: 400 });
+      }
+      if (!ipCh.enabled) {
+        return NextResponse.json(
+          { error: `${ipCh.label} is not available right now. Pick another method.` },
+          { status: 400 },
+        );
+      }
+      if (!isIpaymuChannelEligible(ipCh, total)) {
+        return NextResponse.json(
+          { error: `${ipCh.label} requires a minimum of Rp ${ipCh.minAmount!.toLocaleString("id-ID")}` },
+          { status: 400 },
+        );
+      }
+      const ipAdminFee = computeIpaymuFee(ipCh, total);
+      const ipGross = total + ipAdminFee;
+
+      let ipPaymentUrl: string | null = null;
+      let ipSessionId = "";
+      try {
+        const origin = new URL(req.url).origin;
+        const bridge = await bridgeCreatePayment({
+          orderCode,
+          grossAmount: ipGross,
+          itemName: `${game.name} - ${product.name}${qty > 1 ? ` x${qty}` : ""}`,
+          customerName: body.customData && typeof body.customData === "object"
+            ? ((body.customData as Record<string, unknown>).name as string | undefined)
+            : undefined,
+          customerEmail: emailValid ? cleanEmail : undefined,
+          customerPhone: phoneValid ? cleanPhone : undefined,
+          paymentMethod: ipCh.paymentMethod as "qris" | "va" | "cstore",
+          paymentChannel: ipCh.paymentChannel,
+          returnUrl: `${origin}/order/${orderCode}`,
+        });
+        ipPaymentUrl = bridge.paymentUrl;
+        ipSessionId = bridge.sessionId;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error("iPaymu bridge error:", msg);
+        return NextResponse.json({ error: `iPaymu: ${msg}` }, { status: 502 });
+      }
+
+      // Reuse midtrans_snap_token for the payment URL (same pattern as DOKU
+      // path above — keeps the orders schema untouched during the gateway
+      // swap). doku_channel column holds the iPaymu channel id so the
+      // webhook can look it up; a later migration can rename both.
+      const { data: ipOrderRow, error: ipInsErr } = await supabaseAdmin
+        .from("orders")
+        .insert({
+          ...baseOrder,
+          total_idr: ipGross,
+          admin_fee_idr: ipAdminFee,
+          doku_channel: ipCh.id,
+          payment_method: "doku",
+          midtrans_snap_token: ipPaymentUrl,
+          midtrans_transaction_id: ipSessionId || null,
+          status: "pending_payment",
+        })
+        .select("id")
+        .single();
+
+      if (ipInsErr) {
+        console.error("Insert iPaymu order error:", ipInsErr);
+        return NextResponse.json({ error: "Failed to save order" }, { status: 500 });
+      }
+
+      if (voucherCode && userId && !isVipOrder) {
+        await markVoucherUsed(userId, voucherCode, ipOrderRow.id);
+      }
+
+      return NextResponse.json({
+        orderCode,
+        paymentUrl: ipPaymentUrl,
+        totalIdr: ipGross,
+        baseIdr: total,
+        adminFee: ipAdminFee,
+        channel: ipCh.id,
+        voucherDiscount,
+        isVip: isVipOrder,
+      });
+    }
+
+    // ─── DOKU path (edge-direct call to DOKU) ───
     // Customer picked a specific channel in the Skyra UI; look it up, add
     // the admin fee to the gross so Hera settles net, and send the
     // channel to DOKU so the hosted checkout opens on it directly.
