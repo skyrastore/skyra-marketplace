@@ -690,28 +690,28 @@ export default function GameDetailPage() {
             can only receive gifts 72h after the friend request is accepted
             (the friendship bracket must unlock first). Spell that out here so
             the generic "instant delivery" framing elsewhere on the page / in
-            the footer doesn't mislead the buyer. Skipped automatically when a
-            gifter has already been preselected below — that path bypasses the
-            wait. */}
+            the footer doesn't mislead the buyer. Visual matches the VIP
+            banner (amber gradient + white ink) because the lighter amber
+            fill the earlier version used didn't clear WCAG AA against the
+            dark blue page background (CCH report 2026-12-03). */}
         {game.slug === "sky-via-gift" && (
           <div
             style={{
               padding: "14px 18px",
-              background: "linear-gradient(135deg,rgba(251,191,36,.12),rgba(245,158,11,.08))",
-              border: "1.5px solid rgba(245,158,11,.5)",
+              background: "linear-gradient(135deg,#fbbf24,var(--warn),#d97706)",
               borderRadius: 12,
-              color: "#92400e",
-              fontSize: ".82rem",
+              color: "#fff",
+              fontSize: ".86rem",
               fontWeight: 600,
               marginBottom: 24,
               lineHeight: 1.5,
-              boxShadow: "0 4px 14px rgba(15,23,42,.08)",
+              boxShadow: "0 8px 24px rgba(245,158,11,.35)",
               display: "flex",
               alignItems: "flex-start",
-              gap: 10,
+              gap: 12,
             }}
           >
-            <Clock size={16} strokeWidth={2.4} style={{ flexShrink: 0, marginTop: 2 }} />
+            <Clock size={20} strokeWidth={2.4} style={{ flexShrink: 0, marginTop: 1 }} />
             <span>{t("gift.schedule_notice")}</span>
           </div>
         )}

@@ -152,7 +152,7 @@ const T: Record<string, string> = {
   "badge.secure": "Secure Payment",
 
   // ─── Sky Gift ───
-  "gift.schedule_notice": "Gift delivered ±72 hours after the friend request is accepted — this is Sky's own friendship-bracket rule, not our processing time. Pick a preselected gifter below to skip the wait.",
+  "gift.schedule_notice": "Gift delivered ±72 hours after the friend request is accepted — this is Sky's own friendship-bracket rule, not our processing time.",
 
   // ─── Form: empty / no-input-needed notice ───
   "detail.no_fields_notice": "No account details needed. Pick your package below, pay, and the seller will send your account via WhatsApp right after payment is confirmed.",
