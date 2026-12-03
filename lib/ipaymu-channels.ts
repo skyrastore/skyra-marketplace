@@ -28,6 +28,12 @@ export type IpaymuChannel = {
 
 export const IPAYMU_CHANNELS: IpaymuChannel[] = [
   // ─── QRIS ───
+  // Empirical rate on 2026-12-03 live transaction (SKY-20261203-DFCF13,
+  // Rp 5.035 gross → Rp 117 iPaymu fee → 2.32% effective). iPaymu's docs
+  // quote 0.7% MDR but the small-transaction floor (min fee + VAT 11%)
+  // pushes effective rate above 2% for anything under ~Rp 50k. Set to
+  // 2.5% as a safe upper bound so Hera never eats the diff; revisit once
+  // a higher-value tx gives us the asymptotic rate for comparison.
   {
     id: "IPAYMU_QRIS",
     paymentMethod: "qris",
@@ -36,7 +42,7 @@ export const IPAYMU_CHANNELS: IpaymuChannel[] = [
     icon: "/payment/qris.svg",
     category: "qris",
     feeType: "pct",
-    feeValue: 0.007,
+    feeValue: 0.025,
     enabled: true,
   },
   // ─── VA ───
