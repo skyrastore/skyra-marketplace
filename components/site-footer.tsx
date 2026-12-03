@@ -156,6 +156,7 @@ export function SiteFooter() {
             <Link href="/about">About Us</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/refund">Refund Policy</Link>
+            <Link href="/faq">FAQ</Link>
             <Link href="/terms">Website Terms and Conditions</Link>
             <Link href="/user-terms">User Terms &amp; Conditions</Link>
             <Link href="/privacy">Privacy Policy</Link>

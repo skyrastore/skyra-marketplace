@@ -39,6 +39,20 @@ function ContactContent() {
         Skyra Store is operated from <strong>Sidoarjo, East Java, Indonesia</strong>. All transactions are processed digitally &mdash; we do not maintain a physical storefront or walk-in service. Products are delivered directly to the account identifier you submit at checkout.
       </p>
 
+      <h3>Business Address</h3>
+      <address style={{ fontStyle: "normal", lineHeight: 1.7 }}>
+        <strong>Skyra Store</strong>
+        <br />
+        {/* TODO(Hera): ganti placeholder di bawah dengan alamat lengkap untuk verifikasi iPaymu */}
+        [Nama Jalan &amp; Nomor]
+        <br />
+        [Kelurahan], [Kecamatan]
+        <br />
+        Sidoarjo, Jawa Timur [Kode Pos]
+        <br />
+        Indonesia
+      </address>
+
       <h2>Response Times</h2>
       <ul>
         <li><strong>WhatsApp &amp; Instagram DM:</strong> under 5 minutes during peak hours, up to 1 hour overnight.</li>

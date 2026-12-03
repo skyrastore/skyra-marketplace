@@ -49,6 +49,8 @@ export function LegalPage({
             <span>·</span>
             <Link href="/refund">Refund Policy</Link>
             <span>·</span>
+            <Link href="/faq">FAQ</Link>
+            <span>·</span>
             <Link href="/terms">Website Terms and Conditions</Link>
             <span>·</span>
             <Link href="/user-terms">User Terms &amp; Conditions</Link>
