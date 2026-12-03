@@ -4,6 +4,7 @@ import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { createCheckoutSession } from "@/lib/doku";
 import { findChannel, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import { env } from "@/lib/env";
+import { ENABLE_WALLET_TOPUP } from "@/lib/feature-flags";
 
 export const runtime = "edge";
 
@@ -11,6 +12,10 @@ export const runtime = "edge";
 const ALLOWED_AMOUNTS = new Set([10_000, 25_000, 50_000, 100_000, 200_000, 500_000, 1_000_000]);
 
 export async function POST(req: Request) {
+  if (!ENABLE_WALLET_TOPUP) {
+    return NextResponse.json({ error: "wallet_topup_disabled" }, { status: 403 });
+  }
+
   const auth = req.headers.get("authorization") ?? "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : null;
   if (!token) return NextResponse.json({ error: "unauthorized" }, { status: 401 });

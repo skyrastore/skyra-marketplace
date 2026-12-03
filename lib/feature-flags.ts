@@ -25,3 +25,11 @@ export const ENABLE_INTERNATIONAL_PAYMENTS = false;
 // (key: hidden_game_slugs) so the toggle is data-driven. Flip this
 // false and the admin.* clause takes effect.
 export const HIDE_LOGIN_BASED_PRODUCTS = true;
+
+// Wallet top-up (saldo). Disabled during iPaymu review so reviewers
+// never land on a flow that creates DOKU/PayPal/Wise invoices.
+// Gates:
+//   - app/api/wallet/topup/route.ts — returns 403 wallet_topup_disabled
+//   - app/saldo/page.tsx           — UI tabs hidden / notice shown
+// Flip back to true after review passes.
+export const ENABLE_WALLET_TOPUP = false;

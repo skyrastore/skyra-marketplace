@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw, Copy } from "lucide-react";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
 import { DOKU_CHANNELS, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
-import { ENABLE_INTERNATIONAL_PAYMENTS } from "@/lib/feature-flags";
+import { ENABLE_INTERNATIONAL_PAYMENTS, ENABLE_WALLET_TOPUP } from "@/lib/feature-flags";
 
 export const runtime = "edge";
 
@@ -159,26 +159,32 @@ export default function SaldoPage() {
             <div style={{ fontFamily: "'Fredoka'", fontSize: "2.2rem", fontWeight: 700, lineHeight: 1, marginBottom: 20, position: "relative" }}>
               Rp {balance.toLocaleString("id-ID")}
             </div>
-            <button
-              onClick={() => setSheetOpen(true)}
-              style={{
-                background: "#fff",
-                color: "#1a52b8",
-                border: 0,
-                padding: "11px 20px",
-                borderRadius: 10,
-                fontFamily: "inherit",
-                fontSize: ".9rem",
-                fontWeight: 800,
-                cursor: "pointer",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                position: "relative",
-              }}
-            >
-              <Plus size={16} /> Top Up Balance
-            </button>
+            {ENABLE_WALLET_TOPUP ? (
+              <button
+                onClick={() => setSheetOpen(true)}
+                style={{
+                  background: "#fff",
+                  color: "#1a52b8",
+                  border: 0,
+                  padding: "11px 20px",
+                  borderRadius: 10,
+                  fontFamily: "inherit",
+                  fontSize: ".9rem",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  position: "relative",
+                }}
+              >
+                <Plus size={16} /> Top Up Balance
+              </button>
+            ) : (
+              <div style={{ background: "rgba(255,255,255,.12)", color: "#fff", padding: "11px 16px", borderRadius: 10, fontSize: ".82rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8, position: "relative" }}>
+                <Clock size={14} /> Top-up temporarily unavailable
+              </div>
+            )}
           </div>
 
           {/* History */}

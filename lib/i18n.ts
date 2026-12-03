@@ -147,7 +147,7 @@ const T: Record<string, string> = {
   // ─── Hero Badges ───
   "badge.distributor": "Secure Guarantee",
   "badge.instant": "Fast Top-Up",
-  "badge.manual": "Process 0–120 Minutes",
+  "badge.manual": "Process 5–30 Minutes",
   "badge.scheduled_72h": "Scheduled ±72h Delivery",
   "badge.secure": "Secure Payment",
 

@@ -35,7 +35,7 @@ function AboutContent() {
         Most orders are processed automatically within minutes through direct supplier integrations and verified publisher channels. Specialty services (Sky gift, Heartopia, and selected manual products) are handled by our team and typically completed within a few hours, with the status visible on your order page in real time.
       </p>
       <p>
-        Every order generates a unique tracking code (<code>SKY-YYYYMMDD-XXXXXX</code>) that you can share with support for fast resolution. Payment is handled through licensed Indonesian payment aggregators &mdash; QRIS, e-wallets, virtual accounts and card schemes &mdash; so your financial details never touch our servers directly.
+        Every order generates a unique tracking code (<code>SKY-YYYYMMDD-XXXXXX</code>) that you can share with support for fast resolution. Payment is handled through QRIS and Virtual Account via a licensed Indonesian payment gateway, so your financial details never touch our servers directly.
       </p>
 
       <h2>Why Skyra</h2>

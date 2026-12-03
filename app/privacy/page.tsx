@@ -128,6 +128,21 @@ function PrivacyContent() {
         If we identify suspicious activity, account compromise, security risk, unauthorised access, fraud indicators or a Personal Information incident, we may take protective actions such as requiring re-authentication, resetting credentials, revoking sessions, restricting transactions, suspending access, preserving relevant records, or contacting you through email, in-platform notice, SMS, push notification or telephone. Where required by applicable law, we will notify affected individuals and regulators of eligible Personal Information breaches.
       </p>
 
+      <h2>Login Credentials</h2>
+      <p>
+        For a limited number of services where fulfilment requires temporary account access (for example, in-app voucher redemption that cannot be delivered via a standard top-up API), you may choose to provide login credentials such as an email address, password or one-time verification code at checkout. We treat these credentials with the following safeguards:
+      </p>
+      <ul>
+        <li><strong>Purpose:</strong> Credentials are used solely to process and complete the specific order for which they were provided. We do not browse, modify or transact on your account beyond the scope of your order.</li>
+        <li><strong>Storage:</strong> Credentials are stored encrypted at rest and transmitted only over TLS. Access is limited to the operations personnel assigned to fulfil your order.</li>
+        <li><strong>Retention:</strong> Credentials are deleted from our systems once the order is marked complete or refunded, whichever comes first.</li>
+        <li><strong>Our recommendation:</strong> We strongly recommend changing your password after an order that required credentials is completed. Where the service supports multi-factor authentication, enable it.</li>
+        <li><strong>Legal basis:</strong> This processing is carried out on the basis of contract performance under applicable data-protection laws, including Law No. 27 of 2022 on Personal Data Protection (UU 27/2022 PDP).</li>
+      </ul>
+      <p>
+        You may refuse to provide credentials, in which case we will not be able to fulfil orders that require them; standard top-up products using a public account identifier are unaffected.
+      </p>
+
       <h2>Use of Cookies</h2>
       <p>
         &ldquo;Cookies&rdquo; are a feature on your internet browser that store small amounts of data on your device when you visit a website. They allow us to recognise a particular device or browser so we can personalise content and make our services more useful to you. Cookies do not tell us who you are unless you give us personally identifiable information.

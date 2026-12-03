@@ -52,23 +52,17 @@ function RefundContent() {
 
       <h2>How Refunds Are Processed</h2>
       <p>
-        Approved refunds are issued to the original payment method where operationally possible. If that is not feasible (closed account, expired card, unsupported channel), the refund is issued as Skyra Wallet balance usable on future purchases. Processing times depend on your bank, card scheme or e-wallet:
+        Approved refunds are issued to the original payment method where operationally possible. If that is not feasible (closed account, unsupported channel), the refund is issued as Skyra Wallet balance usable on future purchases. Processing times depend on your bank:
       </p>
       <ul>
-        <li>QRIS, e-wallet (OVO, DANA, ShopeePay, GoPay): 1&ndash;3 business days.</li>
-        <li>Virtual Account (BCA, Mandiri, BRI, BNI, and others): 3&ndash;7 business days.</li>
-        <li>Credit card: 7&ndash;14 business days (subject to issuer).</li>
+        <li>QRIS: 1&ndash;3 business days.</li>
+        <li>Virtual Account (BCA, Mandiri, BRI, BNI): 3&ndash;7 business days.</li>
         <li>Skyra Wallet credit: instant on approval.</li>
       </ul>
 
       <h2>Partial Refunds</h2>
       <p>
         Where only part of an order fails or is incorrectly delivered, Skyra may issue a partial refund corresponding to the portion affected, with the remainder of the order left intact. The partial amount will be clearly stated in the resolution message.
-      </p>
-
-      <h2>Non-Refundable Methods</h2>
-      <p>
-        International top-ups paid via PayPal or Wise are generally <strong>non-refundable</strong> once the manual confirmation has been received. This is because the payment is processed outside the standard Indonesian payment-channel refund flow and carries foreign-exchange risk. In cases of Skyra&rsquo;s own error, we will still remedy the issue through store credit or replacement.
       </p>
 
       <h2>Chargebacks</h2>
