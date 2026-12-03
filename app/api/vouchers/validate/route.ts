@@ -62,9 +62,32 @@ export async function POST(req: NextRequest) {
       console.error("voucher lookup error:", error);
       return NextResponse.json({ ok: false, error: "Lookup failed" }, { status: 500 });
     }
-    if (!v || !v.is_active) {
-      return NextResponse.json({ ok: false, error: "Voucher not found" });
+    // Any "doesn't exist / isn't active" case collapses to the same generic
+    // "not found" — keeps attackers from probing which codes exist.
+    const notFoundResp = NextResponse.json({ ok: false, error: "Voucher not found" });
+    if (!v || !v.is_active) return notFoundResp;
+
+    // VIP gate runs FIRST (before expiry / min-purchase / game-scope) so
+    // a VIP code's existence and constraints don't leak to a caller who
+    // has no business seeing it. Unauthenticated → "not found" (same
+    // answer as a bad code). Authenticated but unclaimed → "not claimed"
+    // (tells the user they need to claim via /vip_on).
+    if (v.vip_mode) {
+      if (!userId) return notFoundResp;
+      const { data: vipClaim } = await supabaseAdmin
+        .from("vouchers_claimed")
+        .select("used_at")
+        .eq("user_id", userId)
+        .eq("voucher_code", v.code)
+        .maybeSingle();
+      if (!vipClaim) {
+        return NextResponse.json({ ok: false, error: "Voucher not claimed" });
+      }
+      if (vipClaim.used_at) {
+        return NextResponse.json({ ok: false, error: "Voucher already used" });
+      }
     }
+
     if (v.valid_from && new Date(v.valid_from) > new Date()) {
       return NextResponse.json({ ok: false, error: "Voucher not yet active" });
     }
@@ -81,22 +104,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "Voucher not valid for this game" });
     }
 
-    // VIP gate: must be claimed by the caller. Prevents the "I guessed a
-    // VIP code from a screenshot" bypass that the old client-side read
-    // allowed. Also enforce per_user_limit while we have the user's id.
-    if (v.vip_mode || userId) {
-      if (!userId) {
-        return NextResponse.json({ ok: false, error: "This voucher requires login" });
-      }
+    // Non-VIP per-user usage check — only relevant when the user is signed in.
+    // Public vouchers that haven't been explicitly claimed are still usable;
+    // what we're guarding against is one logged-in user burning the same code
+    // twice via the claim+use mechanism.
+    if (userId) {
       const { data: claim } = await supabaseAdmin
         .from("vouchers_claimed")
         .select("used_at")
         .eq("user_id", userId)
         .eq("voucher_code", v.code)
         .maybeSingle();
-      if (v.vip_mode && !claim) {
-        return NextResponse.json({ ok: false, error: "Voucher not claimed" });
-      }
       if (claim?.used_at) {
         return NextResponse.json({ ok: false, error: "Voucher already used" });
       }

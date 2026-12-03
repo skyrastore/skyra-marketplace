@@ -23,21 +23,6 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 export const runtime = "edge";
 
-// Return the custom_data as-is but mask any value stored under a key
-// that looks like a password. Case-insensitive, matches "password",
-// "pass", "pwd", "account_password", "sandi" etc. We keep the key so
-// the UI can still render the field label in case it matters, just not
-// the value.
-const PASSWORD_KEY_RE = /pass(word)?|pwd|sandi|rahasia/i;
-function redactPasswords(custom: unknown): Record<string, unknown> | null {
-  if (!custom || typeof custom !== "object") return null;
-  const out: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(custom as Record<string, unknown>)) {
-    out[k] = PASSWORD_KEY_RE.test(k) ? "•••" : v;
-  }
-  return out;
-}
-
 // Partial mask for phone / email so a stranger who guesses a code can't
 // harvest contact details. The order's owner still sees the full value
 // (they're authenticated with user_id matching) — this is only for the
@@ -55,6 +40,38 @@ function maskPhone(phone: string | null): string | null {
   if (digits.length <= 4) return "••••";
   const last4 = digits.slice(-4);
   return `${phone.slice(0, 2)}••••••${last4}`;
+}
+
+// Redact custom_data for non-owners:
+//   • password-shaped keys → "•••" (always, even for owner — the user
+//     already knows the password they typed; admin reads real values
+//     via the service-role Telegram bot)
+//   • email-shaped values   → masked for non-owners (owner sees full)
+//   • phone-shaped values   → masked for non-owners (owner sees full)
+// Keeps usernames, servers, UIDs, login_method etc visible so the
+// status page can still show "Username: abcde · Server: SEA" style
+// context useful for debugging a stuck order.
+const PASSWORD_KEY_RE = /pass(word)?|pwd|sandi|rahasia/i;
+const EMAIL_SHAPE_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_SHAPE_RE = /^[+]?\d[\d\s-]{7,}$/;
+function redactCustomData(
+  custom: unknown,
+  isOwner: boolean
+): Record<string, unknown> | null {
+  if (!custom || typeof custom !== "object") return null;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(custom as Record<string, unknown>)) {
+    if (PASSWORD_KEY_RE.test(k)) {
+      out[k] = "•••";
+      continue;
+    }
+    if (!isOwner && typeof v === "string") {
+      if (EMAIL_SHAPE_RE.test(v)) { out[k] = maskEmail(v); continue; }
+      if (PHONE_SHAPE_RE.test(v)) { out[k] = maskPhone(v); continue; }
+    }
+    out[k] = v;
+  }
+  return out;
 }
 
 export async function GET(
@@ -118,7 +135,7 @@ export async function GET(
       user_id: isOwner ? order.user_id : null,
       phone: isOwner ? order.phone : maskPhone(order.phone),
       email: isOwner ? order.email : maskEmail(order.email),
-      custom_data: redactPasswords(order.custom_data),
+      custom_data: redactCustomData(order.custom_data, isOwner),
     };
 
     return NextResponse.json(safeOrder, {
