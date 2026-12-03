@@ -134,15 +134,16 @@ export async function createCheckoutSession(input: DokuCheckoutInput): Promise<D
     },
     payment: {
       payment_due_date: input.expiryMinutes || 60,
-      // payment_method_types filter disabled until we confirm the right
-      // enum values for each channel. DOKU 502s on this body when set to
-      // "QRIS" / "VIRTUAL_ACCOUNT_BCA" etc — sandbox docs don't list the
-      // exact strings and prod dashboard shows acquirer IDs not enum
-      // names. Keeping the Skyra-UI channel pick + fee pass-through; the
-      // DOKU hosted page still shows all methods until we nail the enums.
-      // ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
-      //   ? { payment_method_types: input.paymentMethodTypes }
-      //   : {}),
+      // Lock the hosted checkout to the single method picked in Skyra UI.
+      // Without this, buyer could swap to a VA on DOKU's page while we
+      // already charged them the QRIS fee — merchant eats the difference.
+      // The 502 that forced this off earlier was traced to the Mandiri
+      // enum spelling (we sent VIRTUAL_ACCOUNT_MANDIRI, DOKU wants
+      // VIRTUAL_ACCOUNT_BANK_MANDIRI). DOKU_CHANNELS now stores DOKU's
+      // canonical form for every row.
+      ...(input.paymentMethodTypes && input.paymentMethodTypes.length > 0
+        ? { payment_method_types: input.paymentMethodTypes }
+        : {}),
     },
   };
   if (input.callbackUrl) {

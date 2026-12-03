@@ -24,22 +24,27 @@ export const DOKU_CHANNELS: DokuChannel[] = [
   { id: "EMONEY_SHOPEEPAY",       label: "ShopeePay",  icon: "/payment/shopeepay.svg", category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "EMONEY_OVO",             label: "OVO",        icon: "/payment/ovo.svg",       category: "ewallet", feeType: "pct",  feeValue: 0.015 },
   { id: "EMONEY_DANA",            label: "DANA",       icon: "/payment/dana.svg",      category: "ewallet", feeType: "pct",  feeValue: 0.015 },
-  { id: "VIRTUAL_ACCOUNT_BCA",      label: "VA BCA",      icon: "/payment/bca.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
-  { id: "VIRTUAL_ACCOUNT_BNI",      label: "VA BNI",      icon: "/payment/bni.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
-  { id: "VIRTUAL_ACCOUNT_BRI",      label: "VA BRI",      icon: "/payment/bri.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
-  { id: "VIRTUAL_ACCOUNT_MANDIRI",  label: "VA Mandiri",  icon: "/payment/mandiri.svg",  category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
+  // VA enum names mirror DOKU's canonical payment_method_types value — the
+  // string we send out in `payment.payment_method_types` and the one DOKU
+  // echoes back in webhook notifications. Mandiri's DOKU-side name has the
+  // extra "_BANK_" segment; the others do not.
+  { id: "VIRTUAL_ACCOUNT_BCA",           label: "VA BCA",      icon: "/payment/bca.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
+  { id: "VIRTUAL_ACCOUNT_BNI",           label: "VA BNI",      icon: "/payment/bni.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
+  { id: "VIRTUAL_ACCOUNT_BRI",           label: "VA BRI",      icon: "/payment/bri.svg",      category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
+  { id: "VIRTUAL_ACCOUNT_BANK_MANDIRI",  label: "VA Mandiri",  icon: "/payment/mandiri.svg",  category: "va", feeType: "flat", feeValue: 4000, minAmount: 20000 },
 ];
 
 export function findChannel(id: string): DokuChannel | undefined {
   return DOKU_CHANNELS.find((c) => c.id === id);
 }
 
-// DOKU's notification webhook sometimes sends a different enum spelling
-// than the one Skyra UI picks (e.g. VIRTUAL_ACCOUNT_BANK_MANDIRI vs our
-// VIRTUAL_ACCOUNT_MANDIRI). Map aliases so the notification handler can
-// find the matching DOKU_CHANNELS row and recompute the correct admin fee.
+// Legacy / variant spellings DOKU occasionally emits or that older rows
+// in the orders table carry. Map them to the canonical DOKU_CHANNELS id
+// so notification handling, fee recompute and status-page rendering all
+// agree. VIRTUAL_ACCOUNT_MANDIRI kept as an alias to the current canonical
+// form so orders created before the enum rename still resolve.
 const DOKU_CHANNEL_ALIASES: Record<string, string> = {
-  VIRTUAL_ACCOUNT_BANK_MANDIRI: "VIRTUAL_ACCOUNT_MANDIRI",
+  VIRTUAL_ACCOUNT_MANDIRI: "VIRTUAL_ACCOUNT_BANK_MANDIRI",
   EMONEY_SHOPEE_PAY: "EMONEY_SHOPEEPAY",
 };
 

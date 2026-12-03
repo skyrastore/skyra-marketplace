@@ -127,6 +127,21 @@ export async function POST(req: Request) {
         updates.doku_channel = recomputedChannelId;
         updates.admin_fee_idr = recomputedFee;
         if (changedChannel) {
+          // Leave a breadcrumb in custom_data so the paper trail survives
+          // even when the console log rotates. VPS fulfilment bot can
+          // surface this on the Telegram notification by reading
+          // custom_data.__fee_drift when present.
+          const prev = (order.custom_data as Record<string, unknown>) || {};
+          updates.custom_data = {
+            ...prev,
+            __fee_drift: {
+              quoted_channel: order.doku_channel,
+              quoted_fee_idr: Number(order.admin_fee_idr || 0),
+              actual_channel: recomputedChannelId,
+              actual_fee_idr: recomputedFee,
+              detected_at: new Date().toISOString(),
+            },
+          };
           console.warn(
             `DOKU channel drift on ${order.order_code}: ` +
               `quoted=${order.doku_channel} (fee ${order.admin_fee_idr}) → ` +
