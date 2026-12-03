@@ -125,15 +125,23 @@ export default function OrderStatusPage() {
   useEffect(() => {
     let active = true;
     async function fetchOrder() {
-      const { data } = await supabase
-        .from("orders")
-        .select("*")
-        .eq("order_code", params.code)
-        .maybeSingle();
+      // Go through /api/orders/lookup so sensitive fields (password in
+      // custom_data, midtrans_raw, snap token, payment_meta) stay server-
+      // side. The old direct supabase.from("orders") read relied on a
+      // public_read_by_code RLS that leaked every order to anon.
+      // Passing the user's JWT lets the API return the full phone/email
+      // to the order's owner instead of the masked guest view.
+      const sessionRes = await supabase.auth.getSession();
+      const token = sessionRes.data.session?.access_token;
+      const res = await fetch(`/api/orders/lookup/${encodeURIComponent(params.code)}`, {
+        cache: "no-store",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
       if (!active) return;
-      if (!data) {
+      if (res.status === 404) {
         setNotFound(true);
-      } else {
+      } else if (res.ok) {
+        const data = await res.json();
         setOrder(data as Order);
       }
       setLoading(false);

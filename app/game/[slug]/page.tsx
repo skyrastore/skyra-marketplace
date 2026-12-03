@@ -192,60 +192,59 @@ export default function GameDetailPage() {
   const checkVoucher = async () => {
     const code = voucherCode.trim().toUpperCase();
     if (!code) return;
+    if (!selected) {
+      toast.warning(t("toast.voucher_pick_pack"));
+      return;
+    }
     setVoucherChecking(true);
     setVoucherApplied(null);
     try {
-      const { data } = await supabase
-        .from("vouchers")
-        .select("*")
-        .eq("code", code)
-        .eq("is_active", true)
-        .maybeSingle();
-      if (!data) {
-        toast.error(t("toast.voucher_not_found_t"), { description: t("toast.voucher_not_found_d") });
-        return;
-      }
-      if (data.expires_at && new Date(data.expires_at) < new Date()) {
-        toast.error(t("toast.voucher_expired"));
-        return;
-      }
-      if (data.max_uses && data.used_count >= data.max_uses) {
-        toast.error(t("toast.voucher_used_up"));
-        return;
-      }
-      if (!selected) {
-        toast.warning(t("toast.voucher_pick_pack"));
-        return;
-      }
-      if (selected.price_idr < data.min_purchase_idr) {
-        toast.error(t("toast.voucher_min_buy_t"), { description: fmtIDR(data.min_purchase_idr) });
-        return;
-      }
-      // Logged-in: enforce claim + per-user usage so we don't apply something
-      // the backend will silently drop at checkout.
-      if (user) {
-        const { data: claim } = await supabase
-          .from("vouchers_claimed")
-          .select("used_at")
-          .eq("user_id", user.id)
-          .eq("voucher_code", data.code)
-          .maybeSingle();
-        if (!claim) {
+      // /api/vouchers/validate replaces direct supabase.from("vouchers")
+      // reads so VIP codes can't be probed by anyone who knows the code —
+      // the server now enforces vip_mode + claim and per-user usage before
+      // revealing anything about the voucher.
+      const sessionRes = await supabase.auth.getSession();
+      const token = sessionRes.data.session?.access_token;
+      const res = await fetch("/api/vouchers/validate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          code,
+          gameSlug: game?.slug,
+          subtotalIdr: selected.price_idr,
+        }),
+      });
+      const payload = await res.json();
+      if (!res.ok || !payload.ok) {
+        const reason = (payload.error || "").toLowerCase();
+        if (reason.includes("not found")) {
+          toast.error(t("toast.voucher_not_found_t"), { description: t("toast.voucher_not_found_d") });
+        } else if (reason.includes("expired")) {
+          toast.error(t("toast.voucher_expired"));
+        } else if (reason.includes("fully redeemed")) {
+          toast.error(t("toast.voucher_used_up"));
+        } else if (reason.includes("minimum")) {
+          toast.error(t("toast.voucher_min_buy_t"), { description: payload.error });
+        } else if (reason.includes("not claimed")) {
           toast.error("Voucher not claimed", { description: "Claim it on the Coupons page first." });
-          return;
-        }
-        if (claim.used_at) {
+        } else if (reason.includes("already used")) {
           toast.error("Voucher already used", { description: "Each voucher can only be used once." });
-          return;
+        } else {
+          toast.error(payload.error || "Voucher invalid");
         }
+        return;
       }
-      toast.success(`${t("toast.voucher_applied_t")} (${data.code})`, { description: data.description });
+      const v = payload.voucher;
+      toast.success(`${t("toast.voucher_applied_t")} (${v.code})`, { description: v.description });
       setVoucherApplied({
-        code: data.code,
-        discount_type: data.discount_type,
-        discount_value: data.discount_value,
-        max_discount_idr: data.max_discount_idr,
-        message: data.description || "Voucher applied",
+        code: v.code,
+        discount_type: v.discount_type,
+        discount_value: v.discount_value,
+        max_discount_idr: v.max_discount_idr,
+        message: v.description || "Voucher applied",
       });
     } finally {
       setVoucherChecking(false);
