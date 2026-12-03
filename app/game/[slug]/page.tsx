@@ -130,6 +130,38 @@ export default function GameDetailPage() {
   // switching channels on the DOKU-hosted page the recorded fee drifted
   // from reality. See the notification webhook's admin_fee recompute.)
   const [dokuChannel, setDokuChannel] = useState<string>("");
+  // Active payment gateway + its live channel list, fetched from /api/gateway.
+  // When the owner flips Settings.active_payment_gateway the picker switches
+  // between DOKU and iPaymu without a redeploy. Falls back to DOKU + the
+  // bundled activeChannels() list if the fetch fails so checkout never
+  // breaks on a transient network blip.
+  type GatewayChannelDto = {
+    id: string;
+    label: string;
+    icon: string;
+    category: "qris" | "ewallet" | "va" | "retail";
+    feeType: "flat" | "pct";
+    feeValue: number;
+    minAmount?: number;
+  };
+  const [activeGateway, setActiveGateway] = useState<"doku" | "ipaymu">("doku");
+  const [gatewayChannels, setGatewayChannels] = useState<GatewayChannelDto[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await fetch("/api/gateway", { cache: "no-store" });
+        if (!r.ok) return;
+        const j = (await r.json()) as { gateway: "doku" | "ipaymu"; channels: GatewayChannelDto[] };
+        if (cancelled) return;
+        setActiveGateway(j.gateway);
+        setGatewayChannels(j.channels);
+      } catch {
+        /* keep bundled fallback */
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
   const [settings, setSettings] = useState<Partial<Record<string, string>>>({});
   const [vip, setVip] = useState<{ isVip: boolean; voucherCode?: string; gameSlugs?: string[] | null } | null>(null);
   // Inline validation flip: stays false until the first Pay attempt, then
@@ -290,13 +322,26 @@ export default function GameDetailPage() {
   })();
   const finalPrice = Math.max(0, subtotal - discountAmount);
 
-  // Admin fee for the currently selected DOKU channel (empty until user
+  // Admin fee for the currently selected gateway channel (empty until user
   // actively picks one — summary and pay total stay hidden before that).
-  // Used by the summary + sticky pay bar so their totals match the
-  // breakdown. Zero for wallet / international / unpicked / ineligible.
-  const currentDokuChannel = dokuChannel ? DOKU_CHANNELS.find((c) => c.id === dokuChannel) : undefined;
-  const currentChannelFee = paymentMethod === "doku" && currentDokuChannel && isChannelEligible(currentDokuChannel, finalPrice)
-    ? computeChannelFee(currentDokuChannel, finalPrice)
+  // Uses the fetched channel list from /api/gateway so the row we price
+  // against matches whichever gateway the server is routing through.
+  // Falls back to the bundled DOKU_CHANNELS when the fetch hasn't landed.
+  // The fee + eligibility helpers are inlined so they work structurally on
+  // either catalogue's row shape.
+  const pickerChannels: GatewayChannelDto[] = gatewayChannels ?? activeChannels().map((c) => ({
+    id: c.id, label: c.label, icon: c.icon, category: c.category,
+    feeType: c.feeType, feeValue: c.feeValue, minAmount: c.minAmount,
+  }));
+  const computeFeeDto = (c: GatewayChannelDto, base: number) =>
+    c.feeType === "flat" ? c.feeValue : Math.ceil(base * c.feeValue);
+  const isEligibleDto = (c: GatewayChannelDto, base: number) =>
+    !c.minAmount || base >= c.minAmount;
+  const currentPickedChannel = dokuChannel
+    ? pickerChannels.find((c) => c.id === dokuChannel)
+    : undefined;
+  const currentChannelFee = paymentMethod === "doku" && currentPickedChannel && isEligibleDto(currentPickedChannel, finalPrice)
+    ? computeFeeDto(currentPickedChannel, finalPrice)
     : 0;
   const payableTotal = finalPrice + currentChannelFee;
   // "The user has actively chosen a payment path." Drives summary visibility
@@ -520,7 +565,12 @@ export default function GameDetailPage() {
           voucherCode: voucherApplied?.code || undefined,
           qty: effectiveQty,
           paymentMethod,
-          dokuChannel: paymentMethod === "doku" ? dokuChannel : undefined,
+          // The picker fills dokuChannel state regardless of which gateway
+          // is live; the server picks the right field by active gateway.
+          // Sending both when gateway=ipaymu is harmless — the server
+          // only reads ipaymuChannel in that branch.
+          dokuChannel: paymentMethod === "doku" && activeGateway === "doku" ? dokuChannel : undefined,
+          ipaymuChannel: paymentMethod === "doku" && activeGateway === "ipaymu" ? dokuChannel : undefined,
           addonFriendshipOpened: game?.slug === "sky-via-gift" ? addonFriendshipOpened : undefined,
         }),
       });
@@ -1598,20 +1648,22 @@ export default function GameDetailPage() {
                               4 bank VAs below) so the user doesn't have to
                               scan all 9 rows to find their category. */}
                           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                            {/* Only show channels the DOKU account has active.
-                                Rest live in DOKU_CHANNELS so the webhook can still
-                                price a drifted settlement, but the buyer never sees
-                                them in the picker. See lib/doku-channels.ts. */}
+                            {/* Picker channels come from /api/gateway which
+                                reflects Settings.active_payment_gateway. Rows
+                                live in DOKU_CHANNELS / IPAYMU_CHANNELS on the
+                                server so the webhook can still price a drifted
+                                settlement, but the buyer never sees disabled
+                                rows in this picker. */}
                             {([
-                              { key: "ewallet", label: "E-Wallet / QRIS",  channels: activeChannels().filter((c) => c.category === "qris" || c.category === "ewallet") },
-                              { key: "va",      label: "Virtual Account",  channels: activeChannels().filter((c) => c.category === "va") },
-                              { key: "retail",  label: "Convenience Store", channels: activeChannels().filter((c) => c.category === "retail") },
+                              { key: "ewallet", label: "E-Wallet / QRIS",  channels: pickerChannels.filter((c) => c.category === "qris" || c.category === "ewallet") },
+                              { key: "va",      label: "Virtual Account",  channels: pickerChannels.filter((c) => c.category === "va") },
+                              { key: "retail",  label: "Convenience Store", channels: pickerChannels.filter((c) => c.category === "retail") },
                             ] as const).filter((g) => g.channels.length > 0).map((group) => {
                               // Collapse the VA group into a single placeholder row
                               // when every VA option is ineligible (price below the
                               // min-amount). Four disabled rows in a row read as
                               // noise; one line reads as "this isn't for this order".
-                              const allIneligible = group.channels.every((c) => !isChannelEligible(c, finalPrice));
+                              const allIneligible = group.channels.every((c) => !isEligibleDto(c, finalPrice));
                               const minAmount = group.channels[0]?.minAmount ?? 0;
                               return (
                                 <div key={group.key}>
@@ -1626,9 +1678,12 @@ export default function GameDetailPage() {
                                   ) : (
                                     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                                       {group.channels.map((c) => {
-                                        const eligible = isChannelEligible(c, finalPrice);
+                                        const eligible = isEligibleDto(c, finalPrice);
                                         const active = dokuChannel === c.id && eligible;
-                                        const isMostUsed = c.id === "QRIS";
+                                        // "Most used" highlight tracks whichever
+                                        // QRIS row the current gateway exposes
+                                        // (DOKU uses "QRIS", iPaymu uses "IPAYMU_QRIS").
+                                        const isMostUsed = c.id === "QRIS" || c.id === "IPAYMU_QRIS";
                                         return (
                                           <button
                                             key={c.id}
@@ -1762,8 +1817,8 @@ export default function GameDetailPage() {
                     ...(voucherApplied
                       ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
                       : ([] as [string, string][])),
-                    ...(paymentMethod === "doku" && currentDokuChannel && currentChannelFee > 0
-                      ? ([[`Admin fee (${currentDokuChannel.label})`, `+${fmtIDR(currentChannelFee)}`]] as [string, string][])
+                    ...(paymentMethod === "doku" && currentPickedChannel && currentChannelFee > 0
+                      ? ([[`Admin fee (${currentPickedChannel.label})`, `+${fmtIDR(currentChannelFee)}`]] as [string, string][])
                       : ([] as [string, string][])),
                   ].map(([k, v]) => {
                     const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");
