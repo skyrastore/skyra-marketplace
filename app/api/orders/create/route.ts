@@ -387,6 +387,16 @@ export async function POST(req: Request) {
     if (!channel) {
       return NextResponse.json({ error: `Unknown payment channel: ${body.dokuChannel}` }, { status: 400 });
     }
+    // Reject channels we haven't activated in the DOKU merchant dashboard.
+    // UI already hides them, but a stale client bundle or a crafted payload
+    // would otherwise sneak through and 502 at DOKU — or worse, settle on a
+    // channel whose fee we quoted as 1.5% while DOKU charges us Rp 4.000.
+    if (!channel.enabled) {
+      return NextResponse.json(
+        { error: `${channel.label} is not available right now. Pick another method.` },
+        { status: 400 },
+      );
+    }
     if (!isChannelEligible(channel, total)) {
       return NextResponse.json(
         { error: `${channel.label} requires a minimum of Rp ${channel.minAmount!.toLocaleString("id-ID")}` },

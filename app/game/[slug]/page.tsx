@@ -15,7 +15,7 @@ import { ReviewCard, StarRow, type ReviewData } from "@/components/review-card";
 import { DEFAULT_COUNTRY } from "@/lib/countryCodes";
 import { useAuth } from "@/components/auth-provider";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
-import { DOKU_CHANNELS, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
+import { DOKU_CHANNELS, activeChannels, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
 import {
   Gift, Calendar, CalendarDays, Moon, Star, Trophy, CreditCard, Package, Gem,
   CheckCircle2, Zap, Lock, Clock, Phone, Ticket, Pencil, ClipboardList,
@@ -1598,10 +1598,15 @@ export default function GameDetailPage() {
                               4 bank VAs below) so the user doesn't have to
                               scan all 9 rows to find their category. */}
                           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                            {/* Only show channels the DOKU account has active.
+                                Rest live in DOKU_CHANNELS so the webhook can still
+                                price a drifted settlement, but the buyer never sees
+                                them in the picker. See lib/doku-channels.ts. */}
                             {([
-                              { key: "ewallet", label: "E-Wallet / QRIS", channels: DOKU_CHANNELS.filter((c) => c.category === "qris" || c.category === "ewallet") },
-                              { key: "va",      label: "Virtual Account", channels: DOKU_CHANNELS.filter((c) => c.category === "va") },
-                            ] as const).map((group) => {
+                              { key: "ewallet", label: "E-Wallet / QRIS",  channels: activeChannels().filter((c) => c.category === "qris" || c.category === "ewallet") },
+                              { key: "va",      label: "Virtual Account",  channels: activeChannels().filter((c) => c.category === "va") },
+                              { key: "retail",  label: "Convenience Store", channels: activeChannels().filter((c) => c.category === "retail") },
+                            ] as const).filter((g) => g.channels.length > 0).map((group) => {
                               // Collapse the VA group into a single placeholder row
                               // when every VA option is ineligible (price below the
                               // min-amount). Four disabled rows in a row read as
