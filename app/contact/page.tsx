@@ -43,12 +43,11 @@ function ContactContent() {
       <address style={{ fontStyle: "normal", lineHeight: 1.7 }}>
         <strong>Skyra Store</strong>
         <br />
-        {/* TODO(Hera): ganti placeholder di bawah dengan alamat lengkap untuk verifikasi iPaymu */}
-        [Nama Jalan &amp; Nomor]
+        Jln. Persatuan 1 No. 101
         <br />
-        [Kelurahan], [Kecamatan]
+        Wonoplintahan, Prambon
         <br />
-        Sidoarjo, Jawa Timur [Kode Pos]
+        Sidoarjo, Jawa Timur 61264
         <br />
         Indonesia
       </address>
