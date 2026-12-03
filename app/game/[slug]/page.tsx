@@ -39,7 +39,27 @@ type ClaimedVoucher = {
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
-type InputField = { key: string; label: string; type: string; placeholder?: string; required?: boolean; hint?: string; inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"; options?: string[]; locked?: boolean };
+type InputField = {
+  key: string;
+  label: string;
+  type: string;
+  placeholder?: string;
+  required?: boolean;
+  hint?: string;
+  inputmode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search";
+  options?: string[];
+  locked?: boolean;
+  // Regex that the value must match. Used e.g. for the UUID-style
+  // Sky player_id. Matches after trim; empty values skip the check and
+  // rely on `required` instead.
+  pattern?: string;
+  pattern_message?: string;
+  // Dynamic label: swap `label` based on another field's current value.
+  // Used by sky-via-login so the "account" field reads "Gmail" when the
+  // user picks Google, "Email PSN" when they pick PlayStation, etc.
+  // Falls back to `label` for values not in the map.
+  labels_by?: { field: string; map: Record<string, string> };
+};
 
 // ─────────────────────────────────────────────
 // Product category classifier
@@ -378,12 +398,28 @@ export default function GameDetailPage() {
     ? []
     : ((game as unknown as { input_fields?: InputField[] }).input_fields || []);
 
+  // Resolve a field's display label, swapping it via `labels_by` when the
+  // referenced field already has a value. Keeps the DB schema generic so
+  // the one dynamic-label game (sky-via-login) doesn't need slug-specific
+  // branches in the render path.
+  const resolveLabel = (f: InputField): string => {
+    if (f.labels_by) {
+      const refVal = formData[f.labels_by.field];
+      if (refVal && f.labels_by.map[refVal]) return f.labels_by.map[refVal];
+    }
+    return f.label;
+  };
+
   // ─── Validate order inputs ───
   const validateInputs = (): string | null => {
     if (!selected) return t("validate.pick_pack");
     if (!contactValid) return t("validate.phone_required");
     for (const f of inputFields) {
-      if (f.required && !formData[f.key]) return `${t("validate.field_required")} ${f.label}`;
+      const val = formData[f.key]?.trim() || "";
+      if (f.required && !val) return `${t("validate.field_required")} ${resolveLabel(f)}`;
+      if (f.pattern && val && !new RegExp(f.pattern).test(val)) {
+        return f.pattern_message || `${resolveLabel(f)}: invalid format`;
+      }
     }
     return null;
   };
@@ -392,7 +428,12 @@ export default function GameDetailPage() {
   // Per-field errors clear automatically as the user fills things in.
   const fieldError = (f: InputField): string | null => {
     if (!showErrors) return null;
-    return f.required && !formData[f.key]?.trim() ? "Required" : null;
+    const val = formData[f.key]?.trim() || "";
+    if (f.required && !val) return "Required";
+    if (f.pattern && val && !new RegExp(f.pattern).test(val)) {
+      return f.pattern_message || "Invalid format";
+    }
+    return null;
   };
   const packageError = showErrors && !selected ? "Please select a package" : null;
   const contactError = showErrors && !contactValid ? "WhatsApp number required (min 9 digits)" : null;
@@ -530,7 +571,13 @@ export default function GameDetailPage() {
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
                   {[
                     { Icon: CheckCircle2, label: t("badge.distributor") },
-                    { Icon: isInstant ? Zap : Clock, label: isInstant ? t("badge.instant") : t("badge.manual") },
+                    // sky-via-gift uses a scheduled 72h delivery (Sky's own
+                    // friendship-bracket rule), so showing "Instant Top-Up"
+                    // or the generic "Process 0-120 Minutes" badge misleads
+                    // the buyer. Owner spec 2026-12-03.
+                    game.slug === "sky-via-gift"
+                      ? { Icon: Clock, label: t("badge.scheduled_72h") }
+                      : { Icon: isInstant ? Zap : Clock, label: isInstant ? t("badge.instant") : t("badge.manual") },
                     { Icon: Lock, label: t("badge.secure") },
                   ].map((b, i) => (
                     <span
@@ -616,6 +663,36 @@ export default function GameDetailPage() {
           </div>
         )}
 
+        {/* Sky-via-gift schedule notice. Sky's own rule: a newly added friend
+            can only receive gifts 72h after the friend request is accepted
+            (the friendship bracket must unlock first). Spell that out here so
+            the generic "instant delivery" framing elsewhere on the page / in
+            the footer doesn't mislead the buyer. Skipped automatically when a
+            gifter has already been preselected below — that path bypasses the
+            wait. */}
+        {game.slug === "sky-via-gift" && (
+          <div
+            style={{
+              padding: "14px 18px",
+              background: "linear-gradient(135deg,rgba(251,191,36,.12),rgba(245,158,11,.08))",
+              border: "1.5px solid rgba(245,158,11,.5)",
+              borderRadius: 12,
+              color: "#92400e",
+              fontSize: ".82rem",
+              fontWeight: 600,
+              marginBottom: 24,
+              lineHeight: 1.5,
+              boxShadow: "0 4px 14px rgba(15,23,42,.08)",
+              display: "flex",
+              alignItems: "flex-start",
+              gap: 10,
+            }}
+          >
+            <Clock size={16} strokeWidth={2.4} style={{ flexShrink: 0, marginTop: 2 }} />
+            <span>{t("gift.schedule_notice")}</span>
+          </div>
+        )}
+
         <div style={{ display: "grid", gap: 20 }}>
           <div>
             {/* Step 1: Input */}
@@ -637,12 +714,13 @@ export default function GameDetailPage() {
                 <div style={{ display: "grid", gap: 12 }}>
                   {inputFields.map((f) => {
                     const err = fieldError(f);
+                    const dynLabel = resolveLabel(f);
                     return (
                     <div key={f.key}>
                       <label
                         style={{ display: "block", fontSize: ".78rem", fontWeight: 700, marginBottom: 6, color: "var(--text-2)" }}
                       >
-                        {f.label}
+                        {dynLabel}
                       </label>
                       {(() => {
                         const isPassword = f.type === "password";
@@ -687,7 +765,7 @@ export default function GameDetailPage() {
                                   gap: 10,
                                   cursor: "not-allowed",
                                 }}
-                                aria-label={`${f.label}: ${lockedValue} (locked)`}
+                                aria-label={`${dynLabel}: ${lockedValue} (locked)`}
                               >
                                 <span>{lockedValue}</span>
                                 <Lock size={14} color="var(--text-dim)" aria-hidden />

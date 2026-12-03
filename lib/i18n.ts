@@ -148,7 +148,11 @@ const T: Record<string, string> = {
   "badge.distributor": "Secure Guarantee",
   "badge.instant": "Instant Top-Up",
   "badge.manual": "Process 0–120 Minutes",
+  "badge.scheduled_72h": "Scheduled ±72h Delivery",
   "badge.secure": "Secure Payment",
+
+  // ─── Sky Gift ───
+  "gift.schedule_notice": "Gift delivered ±72 hours after the friend request is accepted — this is Sky's own friendship-bracket rule, not our processing time. Pick a preselected gifter below to skip the wait.",
 
   // ─── Status Page ───
   "status.loading": "Loading…",
