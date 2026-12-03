@@ -59,6 +59,12 @@ type InputField = {
   // user picks Google, "Email PSN" when they pick PlayStation, etc.
   // Falls back to `label` for values not in the map.
   labels_by?: { field: string; map: Record<string, string> };
+  // Show this field only when the selected product's name contains one
+  // of the listed substrings (case-insensitive). Owner's "KHUSUS ITEM"
+  // column from the FORM ORDER sheet — e.g. Email Canva renders only
+  // for Canva Pro Member items, not the Owner variants. Undefined /
+  // empty = always visible.
+  only_if_product_contains?: string[];
 };
 
 // ─────────────────────────────────────────────
@@ -410,11 +416,28 @@ export default function GameDetailPage() {
     return f.label;
   };
 
+  // Is this field currently visible given the selected product? Fields
+  // with `only_if_product_contains` stay hidden until the buyer picks a
+  // product whose name matches one of the listed substrings. No product
+  // selected = conditional field hidden; non-conditional fields always
+  // visible.
+  const isFieldVisible = (f: InputField): boolean => {
+    if (!f.only_if_product_contains || f.only_if_product_contains.length === 0) return true;
+    if (!selected) return false;
+    const name = (selected.name || "").toLowerCase();
+    return f.only_if_product_contains.some((s) => name.includes(s.toLowerCase()));
+  };
+
+  const visibleFields = inputFields.filter(isFieldVisible);
+
   // ─── Validate order inputs ───
   const validateInputs = (): string | null => {
     if (!selected) return t("validate.pick_pack");
     if (!contactValid) return t("validate.phone_required");
-    for (const f of inputFields) {
+    // Only validate fields that are currently visible — a hidden
+    // conditional field (e.g. Canva Email for an Owner variant) must not
+    // block checkout.
+    for (const f of visibleFields) {
       const val = formData[f.key]?.trim() || "";
       if (f.required && !val) return `${t("validate.field_required")} ${resolveLabel(f)}`;
       if (f.pattern && val && !new RegExp(f.pattern).test(val)) {
@@ -695,8 +718,35 @@ export default function GameDetailPage() {
 
         <div style={{ display: "grid", gap: 20 }}>
           <div>
+            {/* No fields expected: either the game has no input_fields
+                defined (e.g. app-capcut-pro, app-alight-motion) or the
+                selected product filters all conditional fields away
+                (e.g. a Canva Owner variant). Show a short notice so the
+                buyer knows the seller delivers the account manually
+                after payment, instead of leaving a blank area. */}
+            {inputFields.length === 0 || (selected && visibleFields.length === 0) ? (
+              <div
+                style={{
+                  padding: 18,
+                  background: "#ffffff",
+                  border: "1px solid #e2e8ff",
+                  borderRadius: 16,
+                  marginBottom: 20,
+                  color: "var(--text)",
+                  boxShadow: "0 10px 30px rgba(15,23,42,.18)",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  gap: 12,
+                }}
+              >
+                <Package size={18} strokeWidth={2.2} style={{ color: "var(--brand-primary)", flexShrink: 0, marginTop: 2 }} />
+                <div style={{ fontSize: ".86rem", lineHeight: 1.55, fontWeight: 500 }}>
+                  {t("detail.no_fields_notice")}
+                </div>
+              </div>
+            ) : null}
             {/* Step 1: Input */}
-            {inputFields.length > 0 && (
+            {visibleFields.length > 0 && (
               <div
                 style={{
                   padding: 22,
@@ -712,7 +762,7 @@ export default function GameDetailPage() {
                   1. {t("detail.step_input")}
                 </h3>
                 <div style={{ display: "grid", gap: 12 }}>
-                  {inputFields.map((f) => {
+                  {visibleFields.map((f) => {
                     const err = fieldError(f);
                     const dynLabel = resolveLabel(f);
                     return (
@@ -879,7 +929,7 @@ export default function GameDetailPage() {
                   }}
                 >
                   <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}>
-                    {inputFields.length > 0 ? "2." : "1."} {t("detail.step_pack")}
+                    {visibleFields.length > 0 ? "2." : "1."} {t("detail.step_pack")}
                   </h3>
                   {packageError && (
                     <div style={{ marginBottom: 10, fontSize: ".78rem", color: "#dc2626", fontWeight: 700 }}>
