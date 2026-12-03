@@ -28,12 +28,11 @@ export type IpaymuChannel = {
 
 export const IPAYMU_CHANNELS: IpaymuChannel[] = [
   // ─── QRIS ───
-  // Empirical rate on 2026-12-03 live transaction (SKY-20261203-DFCF13,
-  // Rp 5.035 gross → Rp 117 iPaymu fee → 2.32% effective). iPaymu's docs
-  // quote 0.7% MDR but the small-transaction floor (min fee + VAT 11%)
-  // pushes effective rate above 2% for anything under ~Rp 50k. Set to
-  // 2.5% as a safe upper bound so Hera never eats the diff; revisit once
-  // a higher-value tx gives us the asymptotic rate for comparison.
+  // Fee = 0 per Bank Indonesia PBI 23/6/PBI/2021 Pasal 52(1): merchants
+  // may not charge QRIS surcharge to buyers. Effective iPaymu cut is
+  // 2.3% (0.5% MDR + 1.8% H+0 speed fee), absorbed by merchant via
+  // sheet-side price markup. Internal accounting still captures the
+  // real deduction in the ipaymu notify webhook.
   {
     id: "IPAYMU_QRIS",
     paymentMethod: "qris",
@@ -42,10 +41,14 @@ export const IPAYMU_CHANNELS: IpaymuChannel[] = [
     icon: "/payment/qris.svg",
     category: "qris",
     feeType: "pct",
-    feeValue: 0.025,
+    feeValue: 0,
     enabled: true,
   },
   // ─── VA ───
+  // Fees match the public iPaymu pricing page (ipaymu.com/id/pricing/).
+  // VA is service-fee pass-through (not MDR surcharge), so it is OUTSIDE
+  // BI's QRIS-no-surcharge rule — safe to show on checkout. Same pattern
+  // Shopee/Tokopedia/Blibli use.
   {
     id: "IPAYMU_VA_BCA",
     paymentMethod: "va",
@@ -54,7 +57,7 @@ export const IPAYMU_CHANNELS: IpaymuChannel[] = [
     icon: "/payment/bca.svg",
     category: "va",
     feeType: "flat",
-    feeValue: 4000,
+    feeValue: 4500,
     minAmount: 20000,
     enabled: true,
   },
@@ -78,7 +81,7 @@ export const IPAYMU_CHANNELS: IpaymuChannel[] = [
     icon: "/payment/bri.svg",
     category: "va",
     feeType: "flat",
-    feeValue: 4000,
+    feeValue: 3500,
     minAmount: 20000,
     enabled: true,
   },
@@ -90,7 +93,7 @@ export const IPAYMU_CHANNELS: IpaymuChannel[] = [
     icon: "/payment/bni.svg",
     category: "va",
     feeType: "flat",
-    feeValue: 4000,
+    feeValue: 3500,
     minAmount: 20000,
     enabled: true,
   },

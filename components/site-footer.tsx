@@ -43,7 +43,7 @@ export function SiteFooter() {
           }}
           className="trust-grid"
         >
-          <TrustItem Icon={Zap} title="Instant Delivery" sub="Auto-processed in under 5 minutes" />
+          <TrustItem Icon={Zap} title="Fast Delivery" sub="Auto-processed in 5–30 minutes" />
           <TrustItem Icon={Shield} title="Secure Payment" sub="Bank-grade SSL encryption" />
           <TrustItem Icon={Undo2} title="100% Refund" sub="Failed order = money back" />
           <TrustItem Icon={Clock} title="24/7 Support" sub="Response in under 5 minutes" />
@@ -144,6 +144,14 @@ export function SiteFooter() {
           >
             <Clock size={12} /> Online 24/7, response under 5 minutes
           </div>
+        </div>
+
+        {/* Business address — small strip above the copyright. Shown
+            unconditionally so payment-gateway reviewers can verify the
+            merchant has a registered Indonesian address without leaving
+            the footer. Matches what /contact shows verbatim. */}
+        <div style={{ maxWidth: 820, margin: "0 auto 12px", padding: "0 16px", textAlign: "center", fontSize: ".72rem", color: "rgba(255,255,255,.5)", lineHeight: 1.6, fontWeight: 500 }}>
+          Skyra Store · Jln. Persatuan 1 No. 101, Wonoplintahan, Prambon, Sidoarjo, Jawa Timur 61264, Indonesia
         </div>
 
         {/* Bottom strip — copyright + legal links (matches reference) */}

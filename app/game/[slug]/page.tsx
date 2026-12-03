@@ -16,6 +16,7 @@ import { DEFAULT_COUNTRY } from "@/lib/countryCodes";
 import { useAuth } from "@/components/auth-provider";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
 import { DOKU_CHANNELS, activeChannels, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
+import { ENABLE_INTERNATIONAL_PAYMENTS } from "@/lib/feature-flags";
 import {
   Gift, Calendar, CalendarDays, Moon, Star, Trophy, CreditCard, Package, Gem,
   CheckCircle2, Zap, Lock, Clock, Phone, Ticket, Pencil, ClipboardList,
@@ -1633,9 +1634,9 @@ export default function GameDetailPage() {
 
                 return (
                   <div style={{ marginTop: 14 }}>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 4, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: ENABLE_INTERNATIONAL_PAYMENTS ? "1fr 1fr 1fr" : "1fr 1fr", gap: 4, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
                       {tabBtn("local", "Local")}
-                      {tabBtn("international", "International")}
+                      {ENABLE_INTERNATIONAL_PAYMENTS && tabBtn("international", "International")}
                       {tabBtn("wallet", `Wallet${user && walletBalance !== null ? " · " + fmtIDR(walletBalance) : ""}`, !!walletReady)}
                     </div>
 
@@ -1654,11 +1655,17 @@ export default function GameDetailPage() {
                                 server so the webhook can still price a drifted
                                 settlement, but the buyer never sees disabled
                                 rows in this picker. */}
-                            {([
-                              { key: "ewallet", label: "E-Wallet / QRIS",  channels: pickerChannels.filter((c) => c.category === "qris" || c.category === "ewallet") },
-                              { key: "va",      label: "Virtual Account",  channels: pickerChannels.filter((c) => c.category === "va") },
-                              { key: "retail",  label: "Convenience Store", channels: pickerChannels.filter((c) => c.category === "retail") },
-                            ] as const).filter((g) => g.channels.length > 0).map((group) => {
+                            {(() => {
+                              const qrisAndEwallet = pickerChannels.filter((c) => c.category === "qris" || c.category === "ewallet");
+                              const hasEwallet = qrisAndEwallet.some((c) => c.category === "ewallet");
+                              const hasQris = qrisAndEwallet.some((c) => c.category === "qris");
+                              const ewalletLabel = hasEwallet && hasQris ? "QRIS & E-Wallet" : hasQris ? "QRIS" : "E-Wallet";
+                              return ([
+                                { key: "ewallet", label: ewalletLabel,       channels: qrisAndEwallet },
+                                { key: "va",      label: "Virtual Account",  channels: pickerChannels.filter((c) => c.category === "va") },
+                                { key: "retail",  label: "Convenience Store", channels: pickerChannels.filter((c) => c.category === "retail") },
+                              ] as const).filter((g) => g.channels.length > 0);
+                            })().map((group) => {
                               // Collapse the VA group into a single placeholder row
                               // when every VA option is ineligible (price below the
                               // min-amount). Four disabled rows in a row read as
@@ -1713,7 +1720,11 @@ export default function GameDetailPage() {
                                               )}
                                             </span>
                                             <span style={{ fontSize: ".78rem", fontWeight: 800, color: eligible ? "#1a52b8" : "var(--text-mute)", whiteSpace: "nowrap" }}>
-                                              {eligible ? `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}` : `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`}
+                                              {!eligible
+                                                ? `min Rp ${(c.minAmount! / 1000).toFixed(0)}k`
+                                                : c.feeValue === 0
+                                                ? ""
+                                                : `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}`}
                                             </span>
                                           </button>
                                         );
@@ -1732,7 +1743,7 @@ export default function GameDetailPage() {
                       );
                     })()}
 
-                    {activeTab === "international" && (() => {
+                    {ENABLE_INTERNATIONAL_PAYMENTS && activeTab === "international" && (() => {
                       // Brand logos from /public/payment/. Rendered at 40x24
                       // with object-fit: contain so landscape (wise) and
                       // square-vertical (paypal) layouts both look balanced.
@@ -1818,7 +1829,7 @@ export default function GameDetailPage() {
                       ? ([[`${t("detail.voucher_label")} (${voucherApplied.code})`, `-${fmtIDR(discountAmount)}`]] as [string, string][])
                       : ([] as [string, string][])),
                     ...(paymentMethod === "doku" && currentPickedChannel && currentChannelFee > 0
-                      ? ([[`Admin fee (${currentPickedChannel.label})`, `+${fmtIDR(currentChannelFee)}`]] as [string, string][])
+                      ? ([[`Biaya Admin Bank (${currentPickedChannel.label})`, `+${fmtIDR(currentChannelFee)}`]] as [string, string][])
                       : ([] as [string, string][])),
                   ].map(([k, v]) => {
                     const isDiscount = (voucherApplied && k.startsWith("Voucher")) || k.startsWith("VIP discount");

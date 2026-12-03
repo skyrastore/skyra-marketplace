@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /auth/
+Disallow: /order/
+Disallow: /riwayat
+Disallow: /saldo
+Disallow: /login
+
+Sitemap: https://skyra.id/sitemap.xml

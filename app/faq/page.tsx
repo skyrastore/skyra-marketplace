@@ -41,17 +41,14 @@ function FaqContent() {
 
       <h2>What Payment Methods Are Available?</h2>
       <p>
-        Skyra Store accepts all major Indonesian payment channels through our licensed payment aggregator:
+        Skyra Store processes payments through a licensed Indonesian payment aggregator. The following channels are currently live at checkout:
       </p>
       <ul>
-        <li><strong>QRIS</strong> &mdash; scan the QR code with any Indonesian banking app.</li>
-        <li><strong>E-wallets:</strong> GoPay, OVO, DANA, ShopeePay.</li>
-        <li><strong>Virtual Account:</strong> BCA, Mandiri, BRI, BNI and other participating banks.</li>
-        <li><strong>Retail Outlets:</strong> Alfamart and Indomaret where supported.</li>
-        <li><strong>Credit / Debit Cards:</strong> Visa, Mastercard where enabled.</li>
+        <li><strong>QRIS</strong> &mdash; scan the QR code with any Indonesian banking or e-wallet app.</li>
+        <li><strong>Virtual Account:</strong> BCA, Mandiri, BRI, BNI.</li>
       </ul>
       <p>
-        For international customers, selected products may also be payable via PayPal or Wise through manual confirmation. See the product page for availability.
+        Additional channels (e-wallet, retail, credit / debit card) may be added over time as our aggregator enables them. The checkout page always shows the exact list of methods available for your order.
       </p>
 
       <h2>What Happens if My Order Fails or I Entered the Wrong ID?</h2>

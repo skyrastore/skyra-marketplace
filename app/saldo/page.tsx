@@ -10,6 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { Wallet, Plus, ArrowUpRight, ArrowDownRight, Clock, RefreshCw, Copy } from "lucide-react";
 import { getSettings, computePayPalAmount, fmtUSD } from "@/lib/settings";
 import { DOKU_CHANNELS, computeChannelFee, isChannelEligible } from "@/lib/doku-channels";
+import { ENABLE_INTERNATIONAL_PAYMENTS } from "@/lib/feature-flags";
 
 export const runtime = "edge";
 
@@ -316,7 +317,7 @@ export default function SaldoPage() {
               <div>
                 <h3 style={{ fontFamily: "'Fredoka'", fontSize: "1.2rem", fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>Choose top-up amount</h3>
                 <p style={{ fontSize: ".78rem", color: "var(--text-dim)", fontWeight: 500, margin: 0 }}>
-                  {paymentMethod === "doku" ? "QRIS / E-Wallet / Bank. Balance credits automatically." : "Transfer manually. Admin confirms within 15 minutes."}
+                  {paymentMethod === "doku" ? "QRIS or Bank Transfer (VA). Balance credits automatically." : "Transfer manually. Admin confirms within 15 minutes."}
                 </p>
               </div>
               <button
@@ -328,13 +329,13 @@ export default function SaldoPage() {
               </button>
             </div>
 
-            {/* Payment method tabs — Local (DOKU) / International (PayPal | Wise) */}
-            <div style={{ marginBottom: 14, padding: 4, background: "#f1f5f9", borderRadius: 10, display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 4 }}>
-              {([
-                ["doku", "Local"],
-                ["paypal", "PayPal"],
-                ["wise", "Wise"],
-              ] as const).map(([id, label]) => (
+            {/* Payment method tabs — Local (DOKU) / International (PayPal | Wise).
+                International tabs gated behind ENABLE_INTERNATIONAL_PAYMENTS. */}
+            <div style={{ marginBottom: 14, padding: 4, background: "#f1f5f9", borderRadius: 10, display: "grid", gridTemplateColumns: ENABLE_INTERNATIONAL_PAYMENTS ? "1fr 1fr 1fr" : "1fr", gap: 4 }}>
+              {(ENABLE_INTERNATIONAL_PAYMENTS
+                ? ([["doku", "Local"], ["paypal", "PayPal"], ["wise", "Wise"]] as const)
+                : ([["doku", "Local"]] as const)
+              ).map(([id, label]) => (
                 <button
                   key={id}
                   type="button"

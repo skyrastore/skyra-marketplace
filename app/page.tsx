@@ -343,6 +343,12 @@ function Home() {
       <SiteNav />
 
       <main id="main-content">
+      {/* Visually-hidden h1 for SEO + accessibility. The hero carousel
+          carries the brand mark but no heading-level anchor, so search
+          engines and screen readers get a semantic title here instead. */}
+      <h1 style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0,0,0,0)", whiteSpace: "nowrap", border: 0 }}>
+        Skyra Store — Cheapest & Most Trusted Game Top-Up Marketplace
+      </h1>
       {/* Search input lives in the nav bar now (see site-nav.tsx). Typing
           there writes ?q= to the URL and the home page's search state is
           seeded from that param via useEffect above, so filtering still
@@ -393,7 +399,7 @@ function Home() {
                 <div className="slide-content">
                   <div className="slide-brand">SKYRA STORE</div>
                   <div className="slide-title">{t("slide.default_title")}</div>
-                  <div className="slide-sub">Cheap · Fast · Secure. QRIS, PayPal, Wise — instant processing.</div>
+                  <div className="slide-sub">Cheap · Fast · Secure. QRIS & Bank Transfer — processed in 5–30 minutes.</div>
                 </div>
                 <div className="slide-art"><Gamepad2 size={110} /></div>
               </div>

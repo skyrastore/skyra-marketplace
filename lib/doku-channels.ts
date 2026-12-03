@@ -29,7 +29,11 @@ export type DokuChannel = {
 // still pending onboarding.
 export const DOKU_CHANNELS: DokuChannel[] = [
   // ─── QRIS + e-wallets — PENDING DOKU prod onboarding ───
-  { id: "QRIS",               label: "QRIS",      icon: "/payment/qris.svg",      category: "qris",    feeType: "pct",  feeValue: 0.015, enabled: false },
+  // QRIS fee = 0 per Bank Indonesia PBI 23/6/PBI/2021 Pasal 52(1): no
+  // surcharge pass-through. Merchant absorbs the DOKU MDR via sheet-side
+  // price markup. Future-proof so flipping enabled=true after DOKU
+  // approves QRIS stays compliant without a second code change.
+  { id: "QRIS",               label: "QRIS",      icon: "/payment/qris.svg",      category: "qris",    feeType: "pct",  feeValue: 0,     enabled: false },
   { id: "DIRECT_DEBIT_GOPAY", label: "GoPay",     icon: "/payment/gopay.svg",     category: "ewallet", feeType: "pct",  feeValue: 0.015, enabled: false },
   { id: "EMONEY_SHOPEEPAY",   label: "ShopeePay", icon: "/payment/shopeepay.svg", category: "ewallet", feeType: "pct",  feeValue: 0.015, enabled: false },
   { id: "EMONEY_OVO",         label: "OVO",       icon: "/payment/ovo.svg",       category: "ewallet", feeType: "pct",  feeValue: 0.015, enabled: false },

@@ -34,8 +34,8 @@ const T: Record<string, string> = {
   "sec.game_count": "games",
 
   // ─── Features Grid ───
-  "feat.instant.t": "Instant Delivery",
-  "feat.instant.d": "Auto-processed in under 5 minutes",
+  "feat.instant.t": "Fast Delivery",
+  "feat.instant.d": "Auto-processed in 5–30 minutes",
   "feat.cheap.t": "Lowest Prices",
   "feat.cheap.d": "Multi-supplier price match",
   "feat.refund.t": "100% Refund",
@@ -142,11 +142,11 @@ const T: Record<string, string> = {
   "detail.pay_now": "Pay Now",
   "detail.processing": "Processing…",
   "detail.wa_fallback": "Or order via WhatsApp",
-  "detail.pay_tip": "Click Pay Now → choose QRIS / E-Wallet / Bank Transfer / Card. Processed automatically after payment.",
+  "detail.pay_tip": "Click Pay Now → choose QRIS or Bank Transfer (VA). Processed automatically after payment.",
 
   // ─── Hero Badges ───
   "badge.distributor": "Secure Guarantee",
-  "badge.instant": "Instant Top-Up",
+  "badge.instant": "Fast Top-Up",
   "badge.manual": "Process 0–120 Minutes",
   "badge.scheduled_72h": "Scheduled ±72h Delivery",
   "badge.secure": "Secure Payment",
@@ -212,7 +212,7 @@ const T: Record<string, string> = {
   "pack.gamg": "GAMG",
 
   // ─── Footer ───
-  "foot.desc": "Indonesia's cheapest and most trusted game top-up store — Mobile Legends, Sky, Free Fire, PUBG, Valorant and more. Instant, secure, 24/7, pay via QRIS / Bank / E-Wallet.",
+  "foot.desc": "Indonesia's cheapest and most trusted game top-up store — Mobile Legends, Sky, Free Fire, PUBG, Valorant and more. Instant, secure, 24/7, pay via QRIS or Bank Transfer.",
   "foot.col_service": "Services",
   "foot.col_help": "Help",
   "foot.col_about": "About",

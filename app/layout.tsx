@@ -10,7 +10,7 @@ import { AuthProvider } from "@/components/auth-provider";
 
 export const metadata: Metadata = {
   title: "Skyra Store — Cheapest & Most Trusted Game Top-Up",
-  description: "Top up your favorite games at the lowest prices. QRIS, PayPal, Wise. Instant processing, guaranteed refunds.",
+  description: "Top up your favorite games at the lowest prices. QRIS & Bank Transfer (VA BCA, Mandiri, BRI, BNI). Instant processing, guaranteed refunds.",
   // Favicons from /public (app/icon.png would become a route and the
   // Cloudflare Pages build rejects non-edge routes).
   icons: {
