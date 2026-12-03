@@ -3,22 +3,25 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-// Save + restore scroll position per URL across back/forward navigations.
+// Save + restore scroll position per URL — but only on back/forward.
+//
 // Lenis (SmoothScroll) hijacks native scroll with a transform on <html>,
-// which breaks the browser's default scrollRestoration: back from a game
-// detail page landed users near the bottom of home (Y=2000 → Y=10578 on
-// an 11k-tall doc). This component owns scroll restoration manually:
+// which breaks the browser's default scrollRestoration. We own it manually:
 //
 //   • scrollRestoration = "manual" so the browser stops guessing.
-//   • Continuous throttled scroll listener keeps sessionStorage current —
+//   • Continuous throttled scroll listener keeps sessionStorage current.
 //     React effect cleanup runs AFTER Next.js has already scrolled to top
 //     on route change, so saving in cleanup captures 0 instead of the real
-//     leaving position. (Verified: scroll:/ stored "0" even after
-//     scrolling to Y=2000, because cleanup fired post-reset.)
-//   • On mount of a new pathname, read any saved y and hand it to Lenis
-//     with { immediate, lock, force } — plain window.scrollTo gets
-//     reverted by Lenis's next raf tick. Double-rAF gives the new page's
-//     content time to lay out before we jump to a deep Y.
+//     leaving position.
+//   • Restore only when the pathname change came from a browser back/
+//     forward (popstate). Fresh forward navigations (clicking a game card,
+//     typing in the URL, opening a share link) should land at the top —
+//     before this guard, revisiting a game you had previously scrolled on
+//     silently jumped to that saved Y, which Hera reported as "beberapa
+//     item kalo dibuka malah auto scroll down" (2026-12-03 video).
+//   • Deep Y restores retry until the new page's content has laid out,
+//     because home-style pages fetch the catalog from Supabase after
+//     mount and scrollHeight starts small (~1000px) and grows to ~11k.
 export function ScrollRestore() {
   const pathname = usePathname();
   // pathname inside the scroll listener closure needs to be the live value,
@@ -26,16 +29,23 @@ export function ScrollRestore() {
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
 
-  // Attach the scroll listener once for the whole app lifetime. Lenis
-  // doesn't dispatch native window 'scroll' events (verified: handler
-  // never fired on wheel/touch/programmatic scroll), so we subscribe to
-  // Lenis's own emitter and fall back to window scroll if Lenis isn't up
-  // yet. SmoothScroll mounts before ScrollRestore in layout.tsx so by the
-  // time this effect runs __skyraLenis is already set; the window fallback
-  // is for robustness and dev reloads.
+  // One-shot flag the popstate listener sets. The pathname-change effect
+  // reads + clears it, so it only takes effect for the very next
+  // navigation after a back/forward. A subsequent forward click clears
+  // the flag naturally (the effect reads null), landing at top.
+  const popNavRef = useRef(false);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    // Mark the next pathname change as a back/forward so the restore
+    // effect knows to pull the saved Y. Listener is attached once for
+    // the whole app lifetime.
+    const onPop = () => {
+      popNavRef.current = true;
+    };
+    window.addEventListener("popstate", onPop);
 
     let ticking = false;
     const save = (y: number) => {
@@ -52,26 +62,28 @@ export function ScrollRestore() {
       const onLenisScroll = (e: { scroll: number }) => save(e.scroll);
       lenis.on("scroll", onLenisScroll);
       return () => {
+        window.removeEventListener("popstate", onPop);
         lenis.off("scroll", onLenisScroll);
       };
     }
     const onWindowScroll = () => save(window.scrollY);
     window.addEventListener("scroll", onWindowScroll, { passive: true });
     return () => {
+      window.removeEventListener("popstate", onPop);
       window.removeEventListener("scroll", onWindowScroll);
     };
   }, []);
 
-  // Restore on every pathname change. Pages like home fetch the catalog
-  // from Supabase after mount, so scrollHeight starts small (~1000px) and
-  // grows once data lands (~11kpx). If we call scrollTo(5000) before that,
-  // Lenis clamps to maxScroll of the still-short document — leaving the
-  // user at the bottom of a collapsed page. We retry until scrollHeight
-  // can accommodate the target or 2s has passed (give up).
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const saved = sessionStorage.getItem(`scroll:${pathname}`);
+    // Consume the one-shot popstate flag. Forward navigations (push)
+    // leave it false, so they always land at top. Back/forward sets it
+    // true once; we read + reset immediately.
+    const isPopNav = popNavRef.current;
+    popNavRef.current = false;
+
+    const saved = isPopNav ? sessionStorage.getItem(`scroll:${pathname}`) : null;
     const targetY = saved !== null ? parseInt(saved, 10) : 0;
 
     const doScroll = (y: number) => {
