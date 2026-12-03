@@ -153,6 +153,9 @@ export function SiteFooter() {
         <div className="foot-bottom">
           <div className="foot-copy">© 2026 Skyra Store. All Rights Reserved.</div>
           <div className="foot-legal">
+            <Link href="/about">About Us</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/refund">Refund Policy</Link>
             <Link href="/terms">Website Terms and Conditions</Link>
             <Link href="/user-terms">User Terms &amp; Conditions</Link>
             <Link href="/privacy">Privacy Policy</Link>

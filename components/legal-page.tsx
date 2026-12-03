@@ -43,6 +43,12 @@ export function LegalPage({
           <hr className="legal-divider" />
           <div className="legal-body">{children}</div>
           <div className="legal-foot-nav">
+            <Link href="/about">About Us</Link>
+            <span>·</span>
+            <Link href="/contact">Contact</Link>
+            <span>·</span>
+            <Link href="/refund">Refund Policy</Link>
+            <span>·</span>
             <Link href="/terms">Website Terms and Conditions</Link>
             <span>·</span>
             <Link href="/user-terms">User Terms &amp; Conditions</Link>
