@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { supabase, fmtIDR } from "@/lib/supabase";
 import {
   Clock, Wallet, Settings, CheckCircle2, XCircle, Hourglass, Ban,
-  MessageCircle, Home, ClipboardList, Lightbulb, Zap, Copy,
+  MessageCircle, Home, ClipboardList, Lightbulb, Zap, Copy, Undo2,
   type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
@@ -97,6 +97,12 @@ const STATUS_INFO: Record<string, { label: string; Icon: LucideIcon; color: stri
     color: "#9ca3af",
     desc: "Order cancelled.",
   },
+  refunded: {
+    label: "Refunded",
+    Icon: Undo2,
+    color: "#3b82f6",
+    desc: "Order refunded. If the refund went to your wallet, the balance is already updated; if sent manually, check your WhatsApp for the transfer.",
+  },
 };
 
 export default function OrderStatusPage() {
@@ -136,7 +142,7 @@ export default function OrderStatusPage() {
 
     // Auto-refresh every 5s if not terminal state
     const interval = setInterval(() => {
-      if (order && ["done", "failed", "expired", "cancelled"].includes(order.status)) {
+      if (order && ["done", "failed", "expired", "cancelled", "refunded"].includes(order.status)) {
         clearInterval(interval);
         return;
       }
@@ -230,7 +236,7 @@ export default function OrderStatusPage() {
             {status.desc}
           </div>
 
-          {!["done", "failed", "expired", "cancelled"].includes(order!.status) && (
+          {!["done", "failed", "expired", "cancelled", "refunded"].includes(order!.status) && (
             <div style={{ fontSize: ".75rem", opacity: .6, marginTop: 14 }}>
               {t("status.autorefresh")}
             </div>

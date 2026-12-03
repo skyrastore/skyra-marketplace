@@ -177,6 +177,7 @@ const T: Record<string, string> = {
   "status.label.failed": "Failed",
   "status.label.expired": "Expired",
   "status.label.cancelled": "Cancelled",
+  "status.label.refunded": "Refunded",
   "status.desc.pending_payment": "Please complete the payment so we can process your order.",
   "status.desc.paid": "Payment received! The order is being processed automatically…",
   "status.desc.fulfilling": "Diamonds / items are being delivered to your account…",
@@ -184,6 +185,7 @@ const T: Record<string, string> = {
   "status.desc.failed": "The order failed to process. Contact the admin for a refund or retry.",
   "status.desc.expired": "Payment window has expired. Please create a new order.",
   "status.desc.cancelled": "Order cancelled.",
+  "status.desc.refunded": "Order refunded. If the refund went to your wallet, the balance is already updated; if sent manually, check your WhatsApp for the transfer.",
 
   // ─── Track Page ───
   "track.title": "Track Order",
