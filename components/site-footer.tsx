@@ -7,21 +7,18 @@ import { Shield, Zap, Undo2, Clock } from "lucide-react";
 
 const LOGO_URL = "https://lh3.googleusercontent.com/d/1HmBuyY8D5ccBUUAP-GsCuiTNxpxsaDsu";
 
-// Payment method logos — SVG hosted in /public/payment, sourced from
-// Wikimedia Commons (QRIS, OVO, DANA, BCA, Mandiri, BRI, BNI, Visa,
-// Mastercard, GoPay) and simpleicons.org (ShopeePay).
+// Payment method logos — SVG hosted in /public/payment. Only show channels
+// that are actually live right now; GoPay / OVO / DANA / ShopeePay / cards
+// come back once the gateway activates them (currently inactive in both
+// DOKU + iPaymu merchant dashboards). QRIS is only reliable under iPaymu
+// once verified; keep it listed because that's the gateway we'll flip to
+// on launch.
 const PAYMENT_METHODS: { label: string; src: string }[] = [
   { label: "QRIS",       src: "/payment/qris.svg" },
-  { label: "GoPay",      src: "/payment/gopay.svg" },
-  { label: "OVO",        src: "/payment/ovo.svg" },
-  { label: "DANA",       src: "/payment/dana.svg" },
-  { label: "ShopeePay",  src: "/payment/shopeepay.svg" },
   { label: "BCA",        src: "/payment/bca.svg" },
   { label: "Mandiri",    src: "/payment/mandiri.svg" },
   { label: "BRI",        src: "/payment/bri.svg" },
   { label: "BNI",        src: "/payment/bni.svg" },
-  { label: "Visa",       src: "/payment/visa.svg" },
-  { label: "Mastercard", src: "/payment/mastercard.svg" },
 ];
 
 export function SiteFooter() {
