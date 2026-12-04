@@ -32,6 +32,18 @@ function TermsContent() {
         For the purposes of these Website Terms, &ldquo;Skyra Products&rdquo; means the digital game top-ups, in-game vouchers, platform vouchers, subscription top-ups and other digital goods or digital services made available on the Platform from time to time. The purchase and redemption of Skyra Products are also governed by our User Terms &amp; Conditions and any product-specific terms made available at the point of purchase.
       </p>
 
+      <h2>Business Information</h2>
+      <p>Skyra Store is operated as a sole proprietorship under the following details:</p>
+      <ul>
+        <li><strong>Operator:</strong> Hera Ayu Octaviany (sole proprietorship)</li>
+        <li><strong>Business name:</strong> Skyra Store</li>
+        <li><strong>Address:</strong> Jln. Persatuan 1 No. 101, Wonoplintahan, Prambon, Sidoarjo, Jawa Timur 61264, Indonesia</li>
+        <li><strong>Email:</strong> <a href="mailto:support@skyra.id">support@skyra.id</a></li>
+        <li><strong>WhatsApp:</strong> +62 851-8334-6300</li>
+        <li><strong>Transaction currency:</strong> Indonesian Rupiah (IDR)</li>
+        <li><strong>Payment methods:</strong> QRIS and Virtual Account (BCA, Mandiri, BRI, BNI), via a licensed Indonesian payment aggregator.</li>
+      </ul>
+
       <h2>Changes to These Terms</h2>
       <p>
         Any new features, upgrades, variations or new packages added to the Platform shall also be subject to these Website Terms. Skyra reserves the right to vary, modify, delete, update or suspend these Website Terms, or any part of them, without prior notice, to the extent permitted by applicable law. It is your responsibility to review these Website Terms periodically. Your continued use of the Platform after any revised Website Terms are posted constitutes your acceptance of them.

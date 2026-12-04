@@ -42,6 +42,16 @@ function RefundContent() {
         <li>Transactions flagged as fraudulent, abusive, resold without permission, or in breach of these terms, the User Terms, or applicable law.</li>
       </ul>
 
+      <h2>Order Cancellation</h2>
+      <p>
+        You may cancel an order and avoid the refund process entirely under the following conditions:
+      </p>
+      <ul>
+        <li><strong>Before payment:</strong> simply close the payment page or let it expire. The order will be automatically marked expired and no charge is made.</li>
+        <li><strong>After payment but before processing starts:</strong> contact support immediately via WhatsApp or email with your order code. If the product has not yet been dispatched to the publisher or supplier, we will cancel and refund in full.</li>
+        <li><strong>After the product has been delivered:</strong> cancellation is no longer possible because the digital goods have already been credited to the destination account. In this case the normal refund rules above apply.</li>
+      </ul>
+
       <h2>How to Request a Refund</h2>
       <ol>
         <li>Contact customer support within <strong>7 calendar days</strong> of the transaction date through the channels below.</li>
@@ -59,6 +69,18 @@ function RefundContent() {
         <li>Virtual Account (BCA, Mandiri, BRI, BNI): 3&ndash;7 business days.</li>
         <li>Skyra Wallet credit: instant on approval.</li>
       </ul>
+
+      <h2>Administrative Fees</h2>
+      <p>
+        How payment-gateway and administrative fees are handled when a refund is issued depends on who caused the issue:
+      </p>
+      <ul>
+        <li><strong>Refund due to Skyra&rsquo;s own fault</strong> (system error, wrong product delivered, double-charge, mapping mistake): Skyra absorbs any payment-gateway or administrative fee. You receive the full amount you were originally charged.</li>
+        <li><strong>Refund due to buyer error</strong> (wrong Account ID, wrong server, wrong region, wrong product, duplicate order on your side): payment-gateway processing fees are non-refundable and will be deducted from the amount returned to you. The fee amount is shown on the order summary at the time of purchase.</li>
+      </ul>
+      <p>
+        Where a refund is issued as Skyra Wallet credit instead of to the original payment method, no administrative fee is deducted regardless of cause.
+      </p>
 
       <h2>Partial Refunds</h2>
       <p>

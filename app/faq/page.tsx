@@ -22,6 +22,43 @@ function FaqContent() {
         These answers cover the most common questions about ordering, payment, processing time and account safety on <a href="https://skyra.id">skyra.id</a>. For anything not covered here, please reach our support team &mdash; details at the bottom of this page.
       </p>
 
+      <h2>What Services Does Skyra Store Provide?</h2>
+      <p>
+        Skyra Store is a digital marketplace for <strong>game top-ups and digital vouchers</strong>. We sell:
+      </p>
+      <ul>
+        <li><strong>Game top-ups:</strong> direct crediting of in-game currency or diamonds to your account (Mobile Legends, Free Fire, PUBG Mobile, Sky: Children of the Light, Genshin Impact, Honor of Kings and more).</li>
+        <li><strong>Platform &amp; wallet vouchers:</strong> Google Play, Steam Wallet, Garena Shells, PlayStation Network and similar codes.</li>
+        <li><strong>App &amp; streaming subscriptions:</strong> Canva Pro, Netflix, YouTube Premium, Spotify and other legally-supplied subscription codes.</li>
+        <li><strong>Specialty services:</strong> Sky via Gift, Heartopia top-ups, and manual services for selected titles.</li>
+      </ul>
+      <p>
+        All products are digital. Nothing is shipped physically. The complete list is on the homepage at <a href="https://skyra.id">skyra.id</a>.
+      </p>
+
+      <h2>Are the Products Legal and Official?</h2>
+      <p>
+        Yes. Every top-up and voucher on Skyra Store is sourced from either (i) the publisher&rsquo;s own authorised channel (direct top-up API, official distribution portal), or (ii) licensed supplier partners that have themselves purchased the inventory from the publisher. We do not resell codes obtained through credit-card fraud, chargeback schemes, carding, hacked accounts, or any other unauthorised means.
+      </p>
+      <p>
+        If a transaction is flagged as suspicious or appears to originate from an illicit source, Skyra reserves the right to delay, refuse or reverse the order and cooperate with the publisher and relevant authorities. We also follow the AML/CFT and sanctions-screening requirements applicable to Indonesian e-commerce merchants.
+      </p>
+
+      <h2>How Do You Protect Customer Data?</h2>
+      <p>
+        Skyra Store takes customer-data protection seriously and complies with Indonesian Law No. 27 of 2022 on Personal Data Protection (UU 27/2022 PDP). In summary:
+      </p>
+      <ul>
+        <li><strong>Encryption in transit:</strong> every page on <code>skyra.id</code> is served over HTTPS with modern TLS.</li>
+        <li><strong>No full card data on our servers:</strong> card numbers and card expiry details are collected and processed directly by our licensed payment service provider, never stored by Skyra.</li>
+        <li><strong>Limited access:</strong> customer records (order history, contact details, Account IDs) are accessible only to authorised operations personnel for the purpose of fulfilling and supporting your orders.</li>
+        <li><strong>We never sell your data.</strong> We do not share Account details, purchase history or contact information with advertising networks for their own independent use.</li>
+        <li><strong>Login credentials</strong> (for the small number of products that require them) are stored encrypted, used only to process the specific order, and deleted once the order is complete. We also recommend changing your password afterwards.</li>
+      </ul>
+      <p>
+        The full policy is on our <a href="/privacy">Privacy Policy page</a>, including your rights of access, correction, erasure, data portability and complaint.
+      </p>
+
       <h2>How Do I Place an Order?</h2>
       <ol>
         <li>Open the game or product page on <a href="https://skyra.id">skyra.id</a>.</li>

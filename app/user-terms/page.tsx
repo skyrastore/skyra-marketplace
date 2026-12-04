@@ -29,6 +29,18 @@ function UserTermsContent() {
         For the purposes of these User Terms, &ldquo;Skyra&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to Skyra Store, the operator of the Platform.
       </p>
 
+      <h2>Business Information</h2>
+      <p>Skyra Store is operated as a sole proprietorship under the following details:</p>
+      <ul>
+        <li><strong>Operator:</strong> Hera Ayu Octaviany (sole proprietorship)</li>
+        <li><strong>Business name:</strong> Skyra Store</li>
+        <li><strong>Address:</strong> Jln. Persatuan 1 No. 101, Wonoplintahan, Prambon, Sidoarjo, Jawa Timur 61264, Indonesia</li>
+        <li><strong>Email:</strong> <a href="mailto:support@skyra.id">support@skyra.id</a></li>
+        <li><strong>WhatsApp:</strong> +62 851-8334-6300</li>
+        <li><strong>Transaction currency:</strong> Indonesian Rupiah (IDR)</li>
+        <li><strong>Payment methods:</strong> QRIS and Virtual Account (BCA, Mandiri, BRI, BNI), via a licensed Indonesian payment aggregator.</li>
+      </ul>
+
       <h2>Changes to These Terms</h2>
       <p>
         We may amend these User Terms at any time by posting the amended User Terms on the Platform. Any amendments shall take effect upon posting, unless otherwise stated. Your continued access to or use of the Platform, or continued purchase, redemption or use of Skyra Products, after such amendments are posted constitutes your acceptance of the amended User Terms.
