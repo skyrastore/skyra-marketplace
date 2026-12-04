@@ -29,8 +29,7 @@ function FaqContent() {
       <ul>
         <li><strong>Game top-ups:</strong> direct crediting of in-game currency or diamonds to your account (Mobile Legends, Free Fire, PUBG Mobile, Sky: Children of the Light, Genshin Impact, Honor of Kings and more).</li>
         <li><strong>Platform &amp; wallet vouchers:</strong> Google Play, Steam Wallet, Garena Shells, PlayStation Network and similar codes.</li>
-        <li><strong>App &amp; streaming subscriptions:</strong> Canva Pro, Netflix, YouTube Premium, Spotify and other legally-supplied subscription codes.</li>
-        <li><strong>Specialty services:</strong> Sky via Gift, Heartopia top-ups, and manual services for selected titles.</li>
+        <li><strong>Sky via Gift:</strong> in-game gifts delivered to your Sky: Children of the Light friend list.</li>
       </ul>
       <p>
         All products are digital. Nothing is shipped physically. The complete list is on the homepage at <a href="https://skyra.id">skyra.id</a>.
@@ -111,17 +110,15 @@ function FaqContent() {
 
       <h2>Is It Safe? Do I Need to Share My Account Password?</h2>
       <p>
-        Skyra Store is designed so that <strong>you never share your in-game password</strong> for ordinary top-ups. We only use the information required by the publisher to deliver the credit to your account:
+        Skyra Store is designed so that <strong>you never share your in-game password</strong>. We only use the information required by the publisher to deliver the credit to your account:
       </p>
       <ul>
         <li><strong>Direct Top-Up (most games):</strong> only your public Account ID (and Server / Zone where required). <strong>Password is not requested and should never be shared.</strong></li>
         <li><strong>Voucher &amp; Gift Code products:</strong> we deliver a code that you redeem yourself. Nothing on your account is touched.</li>
         <li><strong>Sky via Gift:</strong> the gift is sent to your in-game friend list. Only your public in-game name is required.</li>
-        <li><strong>Top-Up via Login (Sky via Login, Heartopia 1, Roblox Login):</strong> login details are required to process the purchase, submitted only through the order form and deleted after the order is completed. Please change your password afterwards.</li>
-        <li><strong>Boosting / Specialty services:</strong> login details are required for the duration of the service and only through a dedicated secure handover channel. These services are opt-in and clearly labelled on the product page. Change your password immediately after the service is completed.</li>
       </ul>
       <p>
-        If anyone claiming to represent Skyra asks for your password outside the service types above, please report it immediately through any of the support channels.
+        If anyone claiming to represent Skyra asks for your password, please report it immediately through any of the support channels.
       </p>
 
       <h2>How Do I Contact Support?</h2>

@@ -43,6 +43,40 @@ WHERE slug IN ('sky-via-login', 'heartopia', 'heartopia-adstore', 'roblox-login'
 
 Each of these is a legitimate top-up service with login handover flow documented in the FAQ (section: "Is It Safe? Do I Need to Share My Account Password?"). They were pulled during review because some payment aggregators flag "account access" products as high-risk even when the handling is transparent — safer to not have this on the page while iPaymu reviewers visit.
 
-## 3. Sheet-side
+## 3. App / Joki / PPOB products (hidden 2026-12-04)
+
+CCH audit flagged these as either (i) overclaim in /faq vs live catalog, (ii) stock supply not reliable enough, or (iii) reviewer may flag as high-risk. Hidden via DB migration `hide_app_joki_ppob_for_ipaymu_review`.
+
+| slug | name | category |
+|---|---|---|
+| app-alight-motion | Alight Motion | voucher |
+| app-canva-pro | Canva Pro | voucher |
+| app-capcut-pro | CapCut Pro | voucher |
+| app-netflix | Netflix | voucher |
+| ppob-dana | DANA | ppob |
+| ppob-gopay | GoPay | ppob |
+| ppob-ovo | OVO | ppob |
+| ppob-token-pln | Token PLN | ppob |
+| ppob-tri | Tri | ppob |
+| ppob-xl | XL | ppob |
+| joki-mlbb | Joki Mobile Legends | joki |
+| joki-sky | Joki Sky Service | joki |
+| heart-sky-service | Heart Sky Service | joki |
+
+Restore SQL:
+
+```sql
+UPDATE public.games
+SET is_active = true
+WHERE slug IN (
+  'app-alight-motion','app-canva-pro','app-capcut-pro','app-netflix',
+  'ppob-dana','ppob-gopay','ppob-ovo','ppob-token-pln','ppob-tri','ppob-xl',
+  'joki-mlbb','joki-sky','heart-sky-service'
+);
+```
+
+After restore, also update `/faq` "What Services Does Skyra Store Provide?" and `/about` "What We Sell" to list these product lines back. See commit history for the previous bullet copy.
+
+## 4. Sheet-side
 
 As of 2026-12-04 no GAMES WEB sync tab exists in LAPORAN PENDAPATAN HARIAN — games metadata (slug, is_active) is managed directly in Supabase. If a sync is added later, mirror the is_active toggle in that tab.

@@ -26,13 +26,12 @@ function AboutContent() {
       <ul>
         <li><strong>Game Top-Ups:</strong> Mobile Legends, Free Fire, PUBG Mobile, Roblox, Sky: Children of the Light, Genshin Impact, Honor of Kings and more.</li>
         <li><strong>Platform Vouchers:</strong> Google Play, Steam Wallet, Garena Shells, PlayStation Network and other digital codes.</li>
-        <li><strong>Subscription Vouchers:</strong> Canva Pro, Netflix, YouTube Premium, Spotify and similar monthly services where legally supplied.</li>
-        <li><strong>Specialty Services:</strong> Sky via Gift, Heartopia top-ups, and Joki boosting services for selected titles.</li>
+        <li><strong>Sky via Gift:</strong> in-game gifts delivered to your Sky: Children of the Light friend list.</li>
       </ul>
 
       <h2>How We Work</h2>
       <p>
-        Most orders are processed automatically within minutes through direct supplier integrations and verified publisher channels. Specialty services (Sky gift, Heartopia, and selected manual products) are handled by our team and typically completed within a few hours, with the status visible on your order page in real time.
+        Most orders are processed automatically within minutes through direct supplier integrations and verified publisher channels. Sky via Gift is handled by our team and typically completed within 72 hours (the in-game friend-bracket window), with the status visible on your order page in real time.
       </p>
       <p>
         Every order generates a unique tracking code (<code>SKY-YYYYMMDD-XXXXXX</code>) that you can share with support for fast resolution. Payment is handled through QRIS and Virtual Account via a licensed Indonesian payment gateway, so your financial details never touch our servers directly.
