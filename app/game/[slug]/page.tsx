@@ -829,7 +829,7 @@ export default function GameDetailPage() {
                 }}
               >
                 <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 14 }}>
-                  1. {t("detail.step_input")}
+                  {t("detail.step_input")}
                 </h3>
                 <div style={{ display: "grid", gap: 12 }}>
                   {visibleFields.map((f) => {
@@ -999,7 +999,7 @@ export default function GameDetailPage() {
                   }}
                 >
                   <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 14, display: "flex", alignItems: "center", gap: 6 }}>
-                    {visibleFields.length > 0 ? "2." : "1."} {t("detail.step_pack")}
+                    {t("detail.step_pack")}
                   </h3>
                   {packageError && (
                     <div style={{ marginBottom: 10, fontSize: ".78rem", color: "#dc2626", fontWeight: 700 }}>
@@ -1007,13 +1007,15 @@ export default function GameDetailPage() {
                     </div>
                   )}
 
-                  {/* Category filter pills — only show if 2+ categories */}
+                  {/* Category filter pills — horizontal scroll on mobile
+                      (snap-start each pill) so 10+ categories don't wrap into
+                      5 rows of chrome. Wraps normally on desktop. */}
                   {catList.length > 1 && (
                     <div
+                      className="cat-pill-strip"
                       style={{
                         display: "flex",
                         gap: 8,
-                        flexWrap: "wrap",
                         marginBottom: 16,
                         paddingBottom: 14,
                         borderBottom: "1px solid #f1f5f9",
@@ -1635,9 +1637,9 @@ export default function GameDetailPage() {
                 return (
                   <div style={{ marginTop: 14 }}>
                     <div style={{ display: "grid", gridTemplateColumns: ENABLE_INTERNATIONAL_PAYMENTS ? "1fr 1fr 1fr" : "1fr 1fr", gap: 4, background: "#f1f5f9", padding: 4, borderRadius: 10 }}>
-                      {tabBtn("local", "Local")}
+                      {tabBtn("local", "QRIS / Bank Transfer")}
                       {ENABLE_INTERNATIONAL_PAYMENTS && tabBtn("international", "International")}
-                      {tabBtn("wallet", `Wallet${user && walletBalance !== null ? " · " + fmtIDR(walletBalance) : ""}`, !!walletReady)}
+                      {tabBtn("wallet", `Pay with Saldo${user && walletBalance !== null ? " · " + fmtIDR(walletBalance) : ""}`, !!walletReady)}
                     </div>
 
                     {activeTab === "local" && (() => {
@@ -1666,10 +1668,12 @@ export default function GameDetailPage() {
                                 { key: "retail",  label: "Convenience Store", channels: pickerChannels.filter((c) => c.category === "retail") },
                               ] as const).filter((g) => g.channels.length > 0);
                             })().map((group) => {
-                              // Collapse the VA group into a single placeholder row
-                              // when every VA option is ineligible (price below the
-                              // min-amount). Four disabled rows in a row read as
-                              // noise; one line reads as "this isn't for this order".
+                              // When every VA option is ineligible (price below
+                              // min-amount), show the list anyway in a disabled
+                              // state with a min-amount hint above it, so the
+                              // buyer immediately sees BCA/Mandiri/BRI/BNI exist
+                              // and understands the gate, instead of seeing an
+                              // empty "bank transfer not available" placeholder.
                               const allIneligible = group.channels.every((c) => !isEligibleDto(c, finalPrice));
                               const minAmount = group.channels[0]?.minAmount ?? 0;
                               return (
@@ -1677,14 +1681,14 @@ export default function GameDetailPage() {
                                   <div style={{ fontSize: ".66rem", fontWeight: 800, letterSpacing: ".08em", color: "#64748b", textTransform: "uppercase", marginBottom: 8, marginLeft: 2 }}>
                                     {group.label}
                                   </div>
-                                  {group.key === "va" && allIneligible ? (
-                                    <div style={{ padding: "12px 14px", borderRadius: 10, border: "1.5px dashed #e2e8ff", background: "#f8fafc", display: "flex", alignItems: "center", gap: 10, color: "var(--text-mute)", fontSize: ".82rem", fontWeight: 600 }}>
-                                      <span aria-hidden style={{ fontSize: "1rem" }}>🏦</span>
-                                      <span>Add Rp {(minAmount - finalPrice).toLocaleString("id-ID")} to use bank transfer (min Rp {(minAmount / 1000).toFixed(0)}k)</span>
+                                  {group.key === "va" && allIneligible && selected && (
+                                    <div style={{ padding: "10px 12px", borderRadius: 8, background: "#fef3c7", border: "1px solid #fde68a", display: "flex", alignItems: "center", gap: 8, color: "#78350f", fontSize: ".74rem", fontWeight: 700, marginBottom: 8 }}>
+                                      <span aria-hidden style={{ fontSize: ".95rem" }}>🏦</span>
+                                      <span>Add Rp {(minAmount - finalPrice).toLocaleString("id-ID")} to unlock bank transfer (min Rp {(minAmount / 1000).toFixed(0)}k)</span>
                                     </div>
-                                  ) : (
-                                    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                                      {group.channels.map((c) => {
+                                  )}
+                                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                    {group.channels.map((c) => {
                                         const eligible = isEligibleDto(c, finalPrice);
                                         const active = dokuChannel === c.id && eligible;
                                         // "Most used" highlight tracks whichever
@@ -1726,11 +1730,10 @@ export default function GameDetailPage() {
                                                 ? ""
                                                 : `+${c.feeType === "flat" ? `Rp ${c.feeValue.toLocaleString("id-ID")}` : `${(c.feeValue * 100).toFixed(1)}%`}`}
                                             </span>
-                                          </button>
-                                        );
-                                      })}
-                                    </div>
-                                  )}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
                                 </div>
                               );
                             })}
@@ -1862,15 +1865,17 @@ export default function GameDetailPage() {
                 </div>
               )}
 
-              {/* Primary: pay button (DOKU Checkout or Wallet). Always
-                  clickable; validateInputs + inline errors handle the
-                  "nothing selected yet" case on click. Hidden on mobile
-                  (<=768px) because the sticky-pay-bar below carries the
-                  same action in thumb reach — showing both is redundant. */}
+              {/* Primary: pay button (DOKU Checkout or Wallet). Disabled
+                  visually until a package AND payment method are picked, so
+                  the solid blue button no longer looks clickable before the
+                  form is complete. Hidden on mobile (<=768px) because the
+                  sticky-pay-bar below carries the same action in thumb reach
+                  — showing both is redundant. */}
               <button
                 onClick={handlePayNow}
-                disabled={paying}
+                disabled={paying || !paymentPicked}
                 className="inline-pay-btn"
+                title={!paymentPicked ? (selected ? "Pick a payment method first" : "Pick a package first") : undefined}
                 style={{
                   marginTop: 16,
                   width: "100%",
@@ -1879,14 +1884,16 @@ export default function GameDetailPage() {
                   borderRadius: 12,
                   background: paying
                     ? "#e2e8ff"
-                    : "linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary),#4a8dff)",
-                  color: paying ? "var(--text-dim)" : "#fff",
+                    : !paymentPicked
+                      ? "#e2e8f0"
+                      : "linear-gradient(135deg,var(--brand-primary-dark),var(--brand-primary),#4a8dff)",
+                  color: (paying || !paymentPicked) ? "var(--text-dim)" : "#fff",
                   fontFamily: "'Fredoka'",
                   fontSize: ".98rem",
                   fontWeight: 600,
-                  cursor: paying ? "wait" : "pointer",
+                  cursor: paying ? "wait" : !paymentPicked ? "not-allowed" : "pointer",
                   letterSpacing: ".3px",
-                  boxShadow: paying ? "none" : "0 6px 24px rgba(34,114,220,.5)",
+                  boxShadow: (paying || !paymentPicked) ? "none" : "0 6px 24px rgba(34,114,220,.5)",
                   transition: ".2s",
                 }}
               >
@@ -1937,9 +1944,10 @@ export default function GameDetailPage() {
         </div>
         <button
           onClick={handlePayNow}
-          disabled={paying}
+          disabled={paying || !paymentPicked}
           className="sticky-pay-btn"
           aria-label="Pay now"
+          title={!paymentPicked ? (selected ? "Pick a payment method first" : "Pick a package first") : undefined}
         >
           {paying ? <Clock size={16} /> : <CreditCard size={16} />}
           <span>Pay</span>
@@ -1947,6 +1955,26 @@ export default function GameDetailPage() {
       </div>
 
       <style jsx global>{`
+        /* Package category pills — horizontal scroll with snap on mobile so
+           10+ categories don't wrap into 5 rows of chrome. Wraps normally
+           on desktop where the extra width exists. */
+        .cat-pill-strip {
+          flex-wrap: wrap;
+        }
+        .cat-pill-strip > button { flex-shrink: 0; }
+        @media (max-width: 768px) {
+          .cat-pill-strip {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 6px;
+          }
+          .cat-pill-strip::-webkit-scrollbar { display: none; }
+          .cat-pill-strip > button { scroll-snap-align: start; }
+        }
+
         .sticky-pay-bar {
           display: none;
         }
@@ -2017,8 +2045,9 @@ export default function GameDetailPage() {
           transition: transform .12s ease;
         }
         .sticky-pay-btn:disabled {
-          background: #cbd5e1; color: #1e293b;
-          cursor: wait; box-shadow: none;
+          background: #cbd5e1; color: #64748b;
+          cursor: not-allowed; box-shadow: none;
+          opacity: .75;
         }
         .sticky-pay-btn:active:not(:disabled) { transform: scale(0.97); }
 

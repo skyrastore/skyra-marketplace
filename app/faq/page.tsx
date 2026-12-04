@@ -17,7 +17,7 @@ export default function FaqPage() {
 
 function FaqContent() {
   return (
-    <LegalPage title="Frequently Asked Questions" updated="2026-12-03">
+    <LegalPage title="Frequently Asked Questions" updated="2026-12-04">
       <p>
         These answers cover the most common questions about ordering, payment, processing time and account safety on <a href="https://skyra.id">skyra.id</a>. For anything not covered here, please reach our support team &mdash; details at the bottom of this page.
       </p>
