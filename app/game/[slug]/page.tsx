@@ -836,7 +836,7 @@ export default function GameDetailPage() {
                 <h3 style={{ fontFamily: "'Fredoka'", fontWeight: 600, fontSize: "1.1rem", marginBottom: 14 }}>
                   {t("detail.step_input")}
                 </h3>
-                <div style={{ display: "grid", gap: 12 }}>
+                <div style={{ display: "grid", gap: 12, gridTemplateColumns: "minmax(0, 1fr)" }}>
                   {visibleFields.map((f) => {
                     const err = fieldError(f);
                     const dynLabel = resolveLabel(f);
