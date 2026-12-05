@@ -1692,7 +1692,17 @@ export default function GameDetailPage() {
                                       <span>Add Rp {(minAmount - finalPrice).toLocaleString("id-ID")} to unlock bank transfer (min Rp {(minAmount / 1000).toFixed(0)}k)</span>
                                     </div>
                                   )}
-                                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                  <div
+                                    style={
+                                      group.key === "va"
+                                        ? {
+                                            display: "grid",
+                                            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                                            gap: 8,
+                                          }
+                                        : { display: "flex", flexDirection: "column", gap: 8 }
+                                    }
+                                  >
                                     {group.channels.map((c) => {
                                         const eligible = isEligibleDto(c, finalPrice);
                                         const active = dokuChannel === c.id && eligible;
