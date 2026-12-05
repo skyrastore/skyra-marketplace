@@ -786,8 +786,13 @@ export default function GameDetailPage() {
           </div>
         )}
 
-        <div style={{ display: "grid", gap: 20 }}>
-          <div>
+        {/* minmax(0, 1fr) is the fix for CSS grid's default behaviour of
+            expanding to the max-content size of the widest child. Without
+            it, a wide element inside (e.g. a wrapping rule / long chip /
+            inline svg) blows the single column past the viewport on mobile
+            and every input and card overflows the right edge. */}
+        <div style={{ display: "grid", gap: 20, gridTemplateColumns: "minmax(0, 1fr)" }}>
+          <div style={{ minWidth: 0 }}>
             {/* No fields expected: either the game has no input_fields
                 defined (e.g. app-capcut-pro, app-alight-motion) or the
                 selected product filters all conditional fields away
